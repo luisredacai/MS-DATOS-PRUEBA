@@ -1,4 +1,4 @@
-# ms.on.bss.customerservice.d
+# ms.on.masterbase.d
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin http://gitlab.optical.pe/BSS/ms.on.bss.customerservice.d.git
+git remote add origin http://gitlab.optical.pe/ProyectosBase/Backend/ms.on.masterbase.d.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](http://gitlab.optical.pe/BSS/ms.on.bss.customerservice.d/-/settings/integrations)
+- [ ] [Set up project integrations](http://gitlab.optical.pe/ProyectosBase/Backend/ms.on.masterbase.d/-/settings/integrations)
 
 ## Collaborate with your team
 
