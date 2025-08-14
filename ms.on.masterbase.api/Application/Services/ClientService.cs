@@ -70,7 +70,7 @@ public class ClientService : IClientService
         throw new NotImplementedException();
     }
 
-    public async Task<ClientValidationResponseDto?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento)
+    public async Task<ClientValidation?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento)
     {
         return await clientRepository.ValidateClientByNumeroDocumentoAsync(numeroDocumento);
     }

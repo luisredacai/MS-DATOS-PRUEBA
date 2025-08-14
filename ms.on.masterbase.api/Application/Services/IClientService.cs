@@ -12,6 +12,6 @@ public interface IClientService
     Task<OperationResult> UpdateClientAsync(ClientUpdateRequestDto request);
     Task<ClientItemListResponseDto> DeleteClientAsync(int id);
     Task<ClientDetailListResponseDto?> GetClientByNumeroDocumentoAsync(string numeroDocumento);
-    Task<ClientValidationResponseDto?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento);
+    Task<ClientValidation?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento);
     Task<OperationResult> UpdatePotentialClientAsync(PotentialClientUpdateRequestDto request);
 }

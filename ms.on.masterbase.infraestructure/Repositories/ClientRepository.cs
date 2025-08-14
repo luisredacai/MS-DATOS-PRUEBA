@@ -1,94 +1,180 @@
+using Domain.Common;
 using Domain.Entities;
 using Domain.RepositoriesInterfaces;
 using Infrastructure.Persistence;
+using Infrastructure.Utils;
+using Infrastructure.Exceptions;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
 
 namespace Infrastructure.Repositories;
 
-public class ClientRepository : IClientRepository
+public sealed class ClientRepository : IClientRepository
 {
+    private const string StoredProcedureName = "usp_cliente";
+    private const int GetClientsIndex = 10;
+    private const int GetClientByDocumentIndex = 20;
+    private const int CreateClientIndex = 30;
+    private const int UpdateClientIndex = 40;
+    private const int ValidateClientIndex = 50;
+    private const int UpdatePotentialClientIndex = 60;
+
     private readonly IDapperWrapper dapperWrapper;
 
     public ClientRepository(IDapperWrapper dapperWrapper)
     {
-        this.dapperWrapper = dapperWrapper;
+        this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
     public async Task<(List<ClientDetail> clients, int totalRecords)> GetClientsListAsync(ClientFilter filter)
     {
-        string parametros = $"{filter.numeroDocumento ?? ""}|{filter.razonSocial ?? ""}|{filter.idTerritorio?.ToString() ?? ""}|{filter.idEstadoCliente?.ToString() ?? ""}|{filter.idTipoCliente?.ToString() ?? ""}|{filter.idUsuario?.ToString() ?? ""}|{filter.Page}|{filter.PageSize}";
-        int indice = 10;
+        ArgumentNullException.ThrowIfNull(filter);
 
-        var parameters = new
+        var parametros = StoredProcedureUtil.FormatParameters(
+            filter.numeroDocumento ?? "",
+            filter.razonSocial ?? "",
+            filter.idTerritorio?.ToString() ?? "",
+            filter.idEstadoCliente?.ToString() ?? "",
+            filter.idTipoCliente?.ToString() ?? "",
+            filter.idUsuario?.ToString() ?? "",
+            filter.Page,
+            filter.PageSize
+        );
+
+        var parameters = new { parametros, indice = GetClientsIndex };
+
+        try
         {
-            parametros,
-            indice
-        };
+            (IEnumerable<ClientDetail> clients, IEnumerable<int> countResult) =
+                await dapperWrapper.QueryMultipleAsync<ClientDetail, int>(StoredProcedureName, parameters);
 
-        (IEnumerable<ClientDetail> clients, IEnumerable<int> countResult) =
-            await dapperWrapper.QueryMultipleAsync<ClientDetail, int>("usp_cliente", parameters);
-
-        List<ClientDetail> clientList = clients.ToList();
-        int totalRecords = countResult.FirstOrDefault();
-
-        return (clientList, totalRecords);
+            return (clients?.ToList() ?? new List<ClientDetail>(), countResult?.FirstOrDefault() ?? 0);
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetClients, ex);
+        }
     }
 
     public async Task<ClientDetail?> GetClientByNumeroDocumentoAsync(string numeroDocumento)
     {
-        string parametros = numeroDocumento;
-        int indice = 20;
-        var parameters = new { parametros, indice };
-        IEnumerable<ClientDetail> result = await dapperWrapper.QueryAsync<ClientDetail>("usp_cliente", parameters);
-        return result.FirstOrDefault();
+        ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
+
+        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
+        var parameters = new { parametros, indice = GetClientByDocumentIndex };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<ClientDetail>(StoredProcedureName, parameters);
+            return result?.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetClient, ex);
+        }
     }
 
     public async Task<OperationResult> CreateClientAsync(Client client)
     {
-        string parametros = $"{client.idTipoDocumento}|{client.numeroDocumento}|{client.razonSocial}|{client.nombreComercial}|{client.idTipoCliente}|{client.idSector}|{client.idTerritorio}|{client.idCategoria}|{client.idEstadoCliente}|{client.idGrupoEconomico}|{client.usuarioCreacion}";
-        int indice = 30;
-        var parameters = new { parametros, indice };
-        var result = await dapperWrapper.QueryAsync<OperationResult>("usp_cliente", parameters);
-        return result.FirstOrDefault() ?? new OperationResult { cod_resultado = 0, des_resultado = "Error desconocido" };
-    }
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
+        ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
 
-    public Task<Client?> GetClientByIdAsync(int id)
-    {
-        throw new NotImplementedException();
+        var parametros = StoredProcedureUtil.FormatParameters(
+            client.idTipoDocumento,
+            client.numeroDocumento,
+            client.razonSocial,
+            client.nombreComercial,
+            client.idTipoCliente,
+            client.idSector,
+            client.idTerritorio,
+            client.idCategoria,
+            client.idEstadoCliente,
+            client.idGrupoEconomico,
+            client.usuarioCreacion
+        );
+
+        var parameters = new { parametros, indice = CreateClientIndex };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateClient, ex);
+        }
     }
 
     public async Task<OperationResult> UpdateClientAsync(Client client)
     {
-        // Orden exacto requerido por el SP para update
-        string parametros = $"{client.idCliente}|{client.idTipoDocumento}|{client.numeroDocumento}|{client.razonSocial}|{client.nombreComercial}|{client.idTipoCliente}|{client.idSector}|{client.idTerritorio}|{client.idCategoria}|{client.idEstadoCliente}|{client.idGrupoEconomico}|{client.usuarioModificacion}";
-        int indice = 40;
-        var parameters = new { parametros, indice };
-        var result = await dapperWrapper.QueryAsync<OperationResult>("usp_cliente", parameters);
-        return result.FirstOrDefault() ?? new OperationResult { cod_resultado = 0, des_resultado = "Error desconocido" };
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
+        ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
+
+        var parametros = StoredProcedureUtil.FormatParameters(
+            client.idCliente,
+            client.idTipoDocumento,
+            client.numeroDocumento,
+            client.razonSocial,
+            client.nombreComercial,
+            client.idTipoCliente,
+            client.idSector,
+            client.idTerritorio,
+            client.idCategoria,
+            client.idEstadoCliente,
+            client.idGrupoEconomico,
+            client.usuarioModificacion
+        );
+
+        var parameters = new { parametros, indice = UpdateClientIndex };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateClient, ex);
+        }
     }
 
-    public Task<bool> DeleteClientAsync(int id, int usuarioModificacion)
+    public async Task<ClientValidation?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento)
     {
-        throw new NotImplementedException();
-    }
+        ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
 
-    public async Task<ClientValidationResponseDto?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento)
-    {
-        string parametros = numeroDocumento;
-        int indice = 50;
-        var parameters = new { parametros, indice };
-        var result = await dapperWrapper.QueryAsync<ClientValidationResponseDto>("usp_cliente", parameters);
-        return result.FirstOrDefault();
+        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
+        var parameters = new { parametros, indice = ValidateClientIndex };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<ClientValidation>(StoredProcedureName, parameters);
+            return result?.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ValidateClient, ex);
+        }
     }
 
     public async Task<OperationResult> UpdatePotentialClientAsync(int idEstadoCliente, int usuarioModificacion, string numeroDocumento)
     {
-        string parametros = $"{numeroDocumento}|{idEstadoCliente}|{usuarioModificacion}";
-        int indice = 60;
-        var parameters = new { parametros, indice };
-        var result = await dapperWrapper.QueryAsync<OperationResult>("usp_cliente", parameters);
-        return result.FirstOrDefault() ?? new OperationResult { cod_resultado = 0, des_resultado = "Error desconocido" };
+        ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
+
+        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento, idEstadoCliente, usuarioModificacion);
+        var parameters = new { parametros, indice = UpdatePotentialClientIndex };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdatePotentialClient, ex);
+        }
     }
 }

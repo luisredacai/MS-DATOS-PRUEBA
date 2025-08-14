@@ -19,9 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Application\DTO\" />
     <Folder Include="Application\Mapping\" />
-    <Folder Include="Application\Services\" />
     <Folder Include="Extensions\" />
   </ItemGroup>
 

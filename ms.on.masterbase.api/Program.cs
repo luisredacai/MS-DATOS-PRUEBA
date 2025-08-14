@@ -35,10 +35,12 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
     options.SuppressConsumesConstraintForFormFileParameters = true;
 });
 
+// Configurar routing para ser case-insensitive
 builder.Services.AddRouting(options =>
 {
     options.LowercaseUrls = true;
     options.LowercaseQueryStrings = true;
+    options.AppendTrailingSlash = false;
 });
 
 builder.Services.AddSwaggerGen(c =>

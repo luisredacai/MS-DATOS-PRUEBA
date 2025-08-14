@@ -30,11 +30,40 @@ public class DapperWrapper : IDapperWrapper
 
     public async Task<(IEnumerable<T1> first, IEnumerable<T2> second)> QueryMultipleAsync<T1, T2>(string storedProcedure, object? parameters = null)
     {
-        using SqlConnection connection = await GetSqlConnectionAsync();
-        using SqlMapper.GridReader gridReader = await connection.QueryMultipleAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
-        IEnumerable<T1> first = await gridReader.ReadAsync<T1>();
-        IEnumerable<T2> second = await gridReader.ReadAsync<T2>();
-        return (first, second);
+        using var connection = await GetSqlConnectionAsync();
+        var firstResult = new List<T1>();
+        var secondResult = new List<T2>();
+
+        try
+        {
+            using var multi = await connection.QueryMultipleAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+
+            // Intentar leer el primer conjunto de resultados si está disponible
+            if (!multi.IsConsumed)
+            {
+                firstResult = (await multi.ReadAsync<T1>()).AsList();
+            }
+
+            // Intentar leer el segundo conjunto de resultados si está disponible
+            if (!multi.IsConsumed)
+            {
+                secondResult = (await multi.ReadAsync<T2>()).AsList();
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log del error si es necesario
+            throw new InvalidOperationException($"Error al leer resultados múltiples del SP {storedProcedure}: {ex.Message}", ex);
+        }
+        finally
+        {
+            if (connection.State == ConnectionState.Open)
+            {
+                await connection.CloseAsync();
+            }
+        }
+
+        return (firstResult, secondResult);
     }
 
     public async Task<int> ExecuteAsync(string storedProcedure, object? parameters = null)
@@ -43,7 +72,7 @@ public class DapperWrapper : IDapperWrapper
         return await connection.ExecuteAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<T> ExecuteScalarAsync<T>(string storedProcedure, object? parameters = null)
+    public async Task<T?> ExecuteScalarAsync<T>(string storedProcedure, object? parameters = null)
     {
         using SqlConnection connection = await GetSqlConnectionAsync();
         return await connection.ExecuteScalarAsync<T>(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
@@ -104,4 +133,4 @@ public class DapperWrapper : IDapperWrapper
         }
         return connectionString;
     }
-} 
+}

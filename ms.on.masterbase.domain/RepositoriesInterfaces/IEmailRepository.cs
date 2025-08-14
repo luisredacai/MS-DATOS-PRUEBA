@@ -1,0 +1,12 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Domain.Entities;
+
+namespace Domain.RepositoriesInterfaces;
+
+public interface IEmailRepository
+{
+    Task<(List<EmailList> emails, int totalRecords)> GetEmailsByContactAsync(EmailByContactFilter filter);
+    Task<OperationResult> CreateEmailAsync(EmailCreate request);
+    Task<OperationResult> DeleteEmailAsync(EmailDelete request);
+}

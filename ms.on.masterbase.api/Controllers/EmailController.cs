@@ -1,0 +1,51 @@
+using Domain.Entities;
+using Application.DTO.Email;
+using Application.Services;
+using lib.on.middleware.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Controllers;
+
+[ApiController]
+[Route("api/emails")]
+[Tags("4. Emails")]
+public class EmailController : ControllerBase
+{
+    private readonly IEmailService emailService;
+
+    public EmailController(IEmailService emailService)
+    {
+        this.emailService = emailService;
+    }
+
+    [AllowAnonymous]
+    [HttpGet("by-contact-id")]
+    [ProducesResponseType(typeof(PaginatedResponse<EmailList>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ListPhonesByContact([FromQuery] EmailByContactFilterRequestDto request)
+    {
+        return Ok(await emailService.GetEmailsByContactAsync(request));
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreateEmail([FromBody] EmailCreate request)
+    {
+        var result = await emailService.CreateEmailAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpDelete("delete")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteEmail([FromBody] EmailDelete request)
+    {
+        var result = await emailService.DeleteEmailAsync(request);
+        return Ok(result);
+    }
+}
