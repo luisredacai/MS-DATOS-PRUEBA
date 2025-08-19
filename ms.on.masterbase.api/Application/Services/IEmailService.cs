@@ -6,7 +6,7 @@ namespace Application.Services;
 
 public interface IEmailService
 {
-    Task<PaginatedResponse<EmailList>> GetEmailsByContactAsync(EmailByContactFilterRequestDto filter);
+    Task<PaginatedResponse<EmailList>> GetEmailsByContactIdAsync(EmailByContactFilterRequestDto filter);
     Task<OperationResult> CreateEmailAsync(EmailCreate request);
     Task<OperationResult> DeleteEmailAsync(EmailDelete request);
 }

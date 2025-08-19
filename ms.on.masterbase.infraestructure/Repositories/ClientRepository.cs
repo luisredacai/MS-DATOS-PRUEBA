@@ -4,22 +4,12 @@ using Domain.RepositoriesInterfaces;
 using Infrastructure.Persistence;
 using Infrastructure.Utils;
 using Infrastructure.Exceptions;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq;
+using static Infrastructure.Utils.StoredProcedureNames;
 
 namespace Infrastructure.Repositories;
 
 public sealed class ClientRepository : IClientRepository
 {
-    private const string StoredProcedureName = "usp_cliente";
-    private const int GetClientsIndex = 10;
-    private const int GetClientByDocumentIndex = 20;
-    private const int CreateClientIndex = 30;
-    private const int UpdateClientIndex = 40;
-    private const int ValidateClientIndex = 50;
-    private const int UpdatePotentialClientIndex = 60;
-
     private readonly IDapperWrapper dapperWrapper;
 
     public ClientRepository(IDapperWrapper dapperWrapper)
@@ -42,12 +32,12 @@ public sealed class ClientRepository : IClientRepository
             filter.PageSize
         );
 
-        var parameters = new { parametros, indice = GetClientsIndex };
+        var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<ClientDetail> clients, IEnumerable<int> countResult) =
-                await dapperWrapper.QueryMultipleAsync<ClientDetail, int>(StoredProcedureName, parameters);
+                await dapperWrapper.QueryMultipleAsync<ClientDetail, int>(ClientStore.SpFilterClient, parameters);
 
             return (clients?.ToList() ?? new List<ClientDetail>(), countResult?.FirstOrDefault() ?? 0);
         }
@@ -57,16 +47,19 @@ public sealed class ClientRepository : IClientRepository
         }
     }
 
-    public async Task<ClientDetail?> GetClientByNumeroDocumentoAsync(string numeroDocumento)
+    public async Task<ClientDetail?> GetClientByIdAsync(int idCliente)
     {
-        ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
+        if (idCliente <= 0)
+        {
+            throw new ArgumentException("El ID del cliente debe ser mayor que 0", nameof(idCliente));
+        }
 
-        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
-        var parameters = new { parametros, indice = GetClientByDocumentIndex };
+        var parametros = StoredProcedureUtil.FormatParameters(idCliente);
+        var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<ClientDetail>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<ClientDetail>(ClientStore.SpClientSearchById, parameters);
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
@@ -95,11 +88,11 @@ public sealed class ClientRepository : IClientRepository
             client.usuarioCreacion
         );
 
-        var parameters = new { parametros, indice = CreateClientIndex };
+        var parameters = new { parametros, indice = Indexes.Index10 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -129,11 +122,11 @@ public sealed class ClientRepository : IClientRepository
             client.usuarioModificacion
         );
 
-        var parameters = new { parametros, indice = UpdateClientIndex };
+        var parameters = new { parametros, indice = Indexes.Index20 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -147,11 +140,11 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
 
         var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
-        var parameters = new { parametros, indice = ValidateClientIndex };
+        var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<ClientValidation>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<ClientValidation>(ClientStore.SpValidateClient, parameters);
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
@@ -165,11 +158,11 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
 
         var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento, idEstadoCliente, usuarioModificacion);
-        var parameters = new { parametros, indice = UpdatePotentialClientIndex };
+        var parameters = new { parametros, indice = Indexes.Index30 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)

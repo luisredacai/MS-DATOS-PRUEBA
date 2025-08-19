@@ -17,7 +17,7 @@ public class EmailService : IEmailService
         this.mapper = mapper;
     }
 
-    public async Task<PaginatedResponse<EmailList>> GetEmailsByContactAsync(EmailByContactFilterRequestDto filter)
+    public async Task<PaginatedResponse<EmailList>> GetEmailsByContactIdAsync(EmailByContactFilterRequestDto filter)
     {
         var domainFilter = new EmailByContactFilter
         {
@@ -25,7 +25,7 @@ public class EmailService : IEmailService
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (emails, totalRecords) = await emailRepository.GetEmailsByContactAsync(domainFilter);
+        var (emails, totalRecords) = await emailRepository.GetEmailsByContactIdAsync(domainFilter);
         return new PaginatedResponse<EmailList>
         {
             List = emails,

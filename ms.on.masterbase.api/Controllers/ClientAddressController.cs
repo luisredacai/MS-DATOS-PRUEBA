@@ -10,7 +10,7 @@ namespace Controllers;
 [ApiController]
 [Route("api/addresses")]
 [Tags("2. Addresses")]
-public class ClientAddressController : ControllerBase
+public sealed class ClientAddressController : ControllerBase
 {
     private readonly IAddressService addressService;
 
@@ -20,19 +20,19 @@ public class ClientAddressController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpGet("by-document-number")]
+    [HttpGet("by-client-id")]
     [ProducesResponseType(typeof(PaginatedResponse<AddressList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> ListAddresses([FromQuery] AddressFilterRequestDto request)
+    public async Task<IActionResult> GetAddressesByClientId([FromQuery] AddressFilterRequestDto request)
     {
-        return Ok(await addressService.GetAddressesListAsync(request));
+        return Ok(await addressService.GetAddressesByClientIdAsync(request));
     }
 
     [AllowAnonymous]
     [HttpGet("by-address-id")]
     [ProducesResponseType(typeof(PaginatedResponse<AddressByIdList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> ListAddressesById([FromQuery] AddressByIdFilterRequestDto request)
+    public async Task<IActionResult> GetAddressesById([FromQuery] AddressByIdFilterRequestDto request)
     {
         return Ok(await addressService.GetAddressesByIdAsync(request));
     }

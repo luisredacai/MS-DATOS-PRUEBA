@@ -1,7 +1,7 @@
-using Domain.Entities;
 using Application.DTO.Address;
 using lib.on.middleware.Models;
 using Domain.RepositoriesInterfaces;
+using Domain.Entities;
 using AutoMapper;
 
 namespace Application.Services;
@@ -17,15 +17,16 @@ public class AddressService : IAddressService
         this.mapper = mapper;
     }
 
-    public async Task<PaginatedResponse<AddressList>> GetAddressesListAsync(AddressFilterRequestDto filter)
+    public async Task<PaginatedResponse<AddressList>> GetAddressesByClientIdAsync(AddressFilterRequestDto filter)
     {
         var domainFilter = new AddressFilter
         {
-            numeroDocumento = filter.numeroDocumento,
+            idCliente = filter.idCliente,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (addresses, totalRecords) = await addressRepository.GetAddressesListAsync(domainFilter);
+
+        var (addresses, totalRecords) = await addressRepository.GetAddressesByClientIdAsync(domainFilter);
         return new PaginatedResponse<AddressList>
         {
             List = addresses,
@@ -41,6 +42,7 @@ public class AddressService : IAddressService
             page = filter.page,
             pageSize = filter.pageSize
         };
+
         var (addresses, totalRecords) = await addressRepository.GetAddressesByIdAsync(domainFilter);
         return new PaginatedResponse<AddressByIdList>
         {

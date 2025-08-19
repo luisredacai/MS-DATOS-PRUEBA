@@ -6,7 +6,7 @@ namespace Domain.RepositoriesInterfaces;
 
 public interface IAddressRepository
 {
-    Task<(List<AddressList> addresses, int totalRecords)> GetAddressesListAsync(AddressFilter filter);
+    Task<(List<AddressList> addresses, int totalRecords)> GetAddressesByClientIdAsync(AddressFilter filter);
     Task<(List<AddressByIdList> addresses, int totalRecords)> GetAddressesByIdAsync(AddressByIdFilter filter);
     Task<OperationResult> CreateAddressAsync(AddressCreate request);
     Task<OperationResult> UpdateAddressAsync(AddressUpdate request);

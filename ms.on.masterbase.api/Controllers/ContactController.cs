@@ -25,7 +25,7 @@ public class ContactController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ListContacts([FromQuery] ContactFilterRequestDto request)
     {
-        return Ok(await contactService.GetContactsListAsync(request));
+        return Ok(await contactService.GetContactsByClientIdAsync(request));
     }
 
     [AllowAnonymous]

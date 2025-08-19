@@ -17,15 +17,15 @@ public class ContactService : IContactService
         this.mapper = mapper;
     }
 
-    public async Task<PaginatedResponse<ContactList>> GetContactsListAsync(ContactFilterRequestDto filter)
+    public async Task<PaginatedResponse<ContactList>> GetContactsByClientIdAsync(ContactFilterRequestDto filter)
     {
         var domainFilter = new ContactFilter
         {
-            numeroDocumento = filter.numeroDocumento,
+            idCliente = filter.idCliente,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (contacts, totalRecords) = await contactRepository.GetContactsListAsync(domainFilter);
+        var (contacts, totalRecords) = await contactRepository.GetContactsByClientIdAsync(domainFilter);
         return new PaginatedResponse<ContactList>
         {
             List = contacts,

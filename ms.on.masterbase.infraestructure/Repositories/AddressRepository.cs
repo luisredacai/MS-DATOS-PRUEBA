@@ -1,24 +1,15 @@
 using Domain.Common;
 using Domain.Entities;
 using Domain.RepositoriesInterfaces;
+using Infrastructure.Exceptions;
 using Infrastructure.Persistence;
 using Infrastructure.Utils;
-using Infrastructure.Exceptions;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Linq;
+using static Infrastructure.Utils.StoredProcedureNames;
 
 namespace Infrastructure.Repositories;
 
 public sealed class AddressRepository : IAddressRepository
 {
-    private const string StoredProcedureName = "usp_direccion";
-    private const int GetAddressesIndex = 10;
-    private const int GetAddressByIdIndex = 20;
-    private const int CreateAddressIndex = 30;
-    private const int UpdateAddressIndex = 40;
-    private const int DeleteAddressIndex = 50;
-
     private readonly IDapperWrapper dapperWrapper;
 
     public AddressRepository(IDapperWrapper dapperWrapper)
@@ -26,17 +17,21 @@ public sealed class AddressRepository : IAddressRepository
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
-    public async Task<(List<AddressList> addresses, int totalRecords)> GetAddressesListAsync(AddressFilter filter)
+    public async Task<(List<AddressList> addresses, int totalRecords)> GetAddressesByClientIdAsync(AddressFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(filter.numeroDocumento, filter.page, filter.pageSize);
-        var parameters = new { parametros, indice = GetAddressesIndex };
+        var parametros = StoredProcedureUtil.FormatParameters(
+            filter.idCliente,
+            filter.page,
+            filter.pageSize
+        );
+        var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<AddressList> addresses, IEnumerable<int> countResult) =
-                await dapperWrapper.QueryMultipleAsync<AddressList, int>(StoredProcedureName, parameters);
+                await dapperWrapper.QueryMultipleAsync<AddressList, int>(AddressStore.SpAddressByClientId, parameters);
 
             return (addresses?.ToList() ?? new List<AddressList>(), countResult?.FirstOrDefault() ?? 0);
         }
@@ -50,13 +45,17 @@ public sealed class AddressRepository : IAddressRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(filter.idDireccion, filter.page, filter.pageSize);
-        var parameters = new { parametros, indice = GetAddressByIdIndex };
+        var parametros = StoredProcedureUtil.FormatParameters(
+            filter.idDireccion,
+            filter.page,
+            filter.pageSize
+        );
+        var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<AddressByIdList> addresses, IEnumerable<int> countResult) =
-                await dapperWrapper.QueryMultipleAsync<AddressByIdList, int>(StoredProcedureName, parameters);
+                await dapperWrapper.QueryMultipleAsync<AddressByIdList, int>(AddressStore.SpAddressById, parameters);
 
             return (addresses?.ToList() ?? new List<AddressByIdList>(), countResult?.FirstOrDefault() ?? 0);
         }
@@ -89,11 +88,11 @@ public sealed class AddressRepository : IAddressRepository
             request.estadoDetalle
         );
 
-        var parameters = new { parametros, indice = CreateAddressIndex };
+        var parameters = new { parametros, indice = Indexes.Index10 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(AddressStore.SpAddress, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -124,11 +123,11 @@ public sealed class AddressRepository : IAddressRepository
             request.usuarioModificacion
         );
 
-        var parameters = new { parametros, indice = UpdateAddressIndex };
+        var parameters = new { parametros, indice = Indexes.Index20 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(AddressStore.SpAddress, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -142,11 +141,11 @@ public sealed class AddressRepository : IAddressRepository
         ArgumentNullException.ThrowIfNull(request);
 
         var parametros = StoredProcedureUtil.FormatParameters(request.idDireccion, request.usuarioModificacion);
-        var parameters = new { parametros, indice = DeleteAddressIndex };
+        var parameters = new { parametros, indice = Indexes.Index30 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(StoredProcedureName, parameters);
+            var result = await dapperWrapper.QueryAsync<OperationResult>(AddressStore.SpAddress, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)

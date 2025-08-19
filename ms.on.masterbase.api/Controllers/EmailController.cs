@@ -25,7 +25,7 @@ public class EmailController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ListPhonesByContact([FromQuery] EmailByContactFilterRequestDto request)
     {
-        return Ok(await emailService.GetEmailsByContactAsync(request));
+        return Ok(await emailService.GetEmailsByContactIdAsync(request));
     }
 
     [AllowAnonymous]

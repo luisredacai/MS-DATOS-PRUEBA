@@ -17,7 +17,7 @@ public class PhoneService : IPhoneService
         this.mapper = mapper;
     }
 
-    public async Task<PaginatedResponse<PhoneList>> GetPhonesByContactAsync(PhoneByContactFilterRequestDto filter)
+    public async Task<PaginatedResponse<PhoneList>> GetPhonesByContactIdAsync(PhoneByContactFilterRequestDto filter)
     {
         var domainFilter = new PhoneByContactFilter
         {
@@ -25,7 +25,7 @@ public class PhoneService : IPhoneService
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (phones, totalRecords) = await phoneRepository.GetPhonesByContactAsync(domainFilter);
+        var (phones, totalRecords) = await phoneRepository.GetPhonesByContactIdAsync(domainFilter);
         return new PaginatedResponse<PhoneList>
         {
             List = phones,

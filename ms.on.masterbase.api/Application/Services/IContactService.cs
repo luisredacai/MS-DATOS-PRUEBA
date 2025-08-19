@@ -6,7 +6,7 @@ namespace Application.Services;
 
 public interface IContactService
 {
-    Task<PaginatedResponse<ContactList>> GetContactsListAsync(ContactFilterRequestDto filter);
+    Task<PaginatedResponse<ContactList>> GetContactsByClientIdAsync(ContactFilterRequestDto filter);
     Task<PaginatedResponse<ContactByIdList>> GetContactsByIdAsync(ContactByIdFilterRequestDto filter);
     Task<OperationResult> CreateContactAsync(ContactCreate request);
     Task<OperationResult> UpdateContactAsync(ContactUpdate request);

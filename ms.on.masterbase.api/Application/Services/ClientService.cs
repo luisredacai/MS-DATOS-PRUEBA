@@ -49,13 +49,29 @@ public class ClientService : IClientService
 
     public async Task<ClientDetailListResponseDto?> GetClientByNumeroDocumentoAsync(string numeroDocumento)
     {
-        var clientDetail = await clientRepository.GetClientByNumeroDocumentoAsync(numeroDocumento);
+        // Primero buscamos el cliente usando el filtro
+        var domainFilter = new ClientFilter
+        {
+            numeroDocumento = numeroDocumento,
+            Page = 1,
+            PageSize = 1
+        };
+
+        var (clients, _) = await clientRepository.GetClientsListAsync(domainFilter);
+        var client = clients.FirstOrDefault();
+
+        if (client == null)
+            return null;
+
+        // Ahora obtenemos los detalles usando el idCliente
+        var clientDetail = await clientRepository.GetClientByIdAsync(client.idCliente);
         return clientDetail == null ? null : mapper.Map<ClientDetailListResponseDto>(clientDetail);
     }
 
-    public Task<ClientItemListResponseDto?> GetClientByIdAsync(int id)
+    public async Task<ClientItemListResponseDto?> GetClientByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        var clientDetail = await clientRepository.GetClientByIdAsync(id);
+        return clientDetail == null ? null : mapper.Map<ClientItemListResponseDto>(clientDetail);
     }
 
     public async Task<OperationResult> UpdateClientAsync(ClientUpdateRequestDto request)

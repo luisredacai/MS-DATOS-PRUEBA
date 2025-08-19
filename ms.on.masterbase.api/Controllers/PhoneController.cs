@@ -25,7 +25,7 @@ public class PhoneController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ListPhonesByContact([FromQuery] PhoneByContactFilterRequestDto request)
     {
-        return Ok(await phoneService.GetPhonesByContactAsync(request));
+        return Ok(await phoneService.GetPhonesByContactIdAsync(request));
     }
 
     [AllowAnonymous]
