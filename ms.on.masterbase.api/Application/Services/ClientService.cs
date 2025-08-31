@@ -64,14 +64,27 @@ public class ClientService : IClientService
             return null;
 
         // Ahora obtenemos los detalles usando el idCliente
-        var clientDetail = await clientRepository.GetClientByIdAsync(client.idCliente);
+        var domainFilter2 = new ClientFilter
+        {
+            idCliente = client.idCliente,
+            Page = 1,
+            PageSize = 1
+        };
+        var clientDetail = await clientRepository.GetClientByIdAsync(domainFilter2);
         return clientDetail == null ? null : mapper.Map<ClientDetailListResponseDto>(clientDetail);
     }
 
-    public async Task<ClientItemListResponseDto?> GetClientByIdAsync(int id)
+    public async Task<ClientDetailListResponseDto?> GetClientByIdAsync(ClientFilterRequestDto filter)
     {
-        var clientDetail = await clientRepository.GetClientByIdAsync(id);
-        return clientDetail == null ? null : mapper.Map<ClientItemListResponseDto>(clientDetail);
+        var domainFilter = new ClientFilter
+        {
+            idCliente = filter.idCliente,
+            Page = 1,
+            PageSize = 1
+        };
+
+        var clientDetail = await clientRepository.GetClientByIdAsync(domainFilter);
+        return clientDetail == null ? null : mapper.Map<ClientDetailListResponseDto>(clientDetail);
     }
 
     public async Task<OperationResult> UpdateClientAsync(ClientUpdateRequestDto request)

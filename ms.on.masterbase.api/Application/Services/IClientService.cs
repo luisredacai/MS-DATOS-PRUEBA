@@ -8,7 +8,7 @@ public interface IClientService
 {
     Task<PaginatedResponse<ClientDetailListResponseDto>> GetClientsListAsync(ClientFilterRequestDto filter);
     Task<OperationResult> CreateClientAsync(ClientRequestDto request);
-    Task<ClientItemListResponseDto?> GetClientByIdAsync(int id);
+    Task<ClientDetailListResponseDto?> GetClientByIdAsync(ClientFilterRequestDto filter);
     Task<OperationResult> UpdateClientAsync(ClientUpdateRequestDto request);
     Task<ClientItemListResponseDto> DeleteClientAsync(int id);
     Task<ClientDetailListResponseDto?> GetClientByNumeroDocumentoAsync(string numeroDocumento);

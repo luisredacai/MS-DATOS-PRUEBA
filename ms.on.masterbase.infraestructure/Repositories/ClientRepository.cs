@@ -47,14 +47,11 @@ public sealed class ClientRepository : IClientRepository
         }
     }
 
-    public async Task<ClientDetail?> GetClientByIdAsync(int idCliente)
+    public async Task<ClientDetail?> GetClientByIdAsync(ClientFilter filter)
     {
-        if (idCliente <= 0)
-        {
-            throw new ArgumentException("El ID del cliente debe ser mayor que 0", nameof(idCliente));
-        }
-
-        var parametros = StoredProcedureUtil.FormatParameters(idCliente);
+        var parametros = StoredProcedureUtil.FormatParameters(
+            filter.idCliente
+        );
         var parameters = new { parametros, indice = Indexes.IndexNull };
 
         try

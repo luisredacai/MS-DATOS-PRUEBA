@@ -31,12 +31,12 @@ public class ClientController : ControllerBase
 
     // 2. Listar cliente por ID (listarClienteById)
     [AllowAnonymous]
-    [HttpGet("{numeroDocumento}")]
+    [HttpGet("pageId")]
     [ProducesResponseType(typeof(ClientDetailListResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> ListarClienteById(string numeroDocumento)
+    public async Task<IActionResult> ListarClienteById([FromQuery] ClientFilterRequestDto request)
     {
-        var result = await clientService.GetClientByNumeroDocumentoAsync(numeroDocumento);
+        var result = await clientService.GetClientByIdAsync(request);
         if (result == null)
             return NotFound();
         return Ok(result);

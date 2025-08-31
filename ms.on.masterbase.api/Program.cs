@@ -12,7 +12,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Configuración específica para solucionar el bug de .NET 9
 AppContext.SetSwitch("Microsoft.AspNetCore.Mvc.ApiExplorer.EnableEnhancedModelMetadata", true);
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy => policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 // Configurar MVC sin ApiExplorer problemático
 builder.Services.AddMvc(options =>
 {
@@ -88,7 +95,7 @@ if (app.Environment.IsDevelopment())
         c.RoutePrefix = "swagger";
     });
 }
-
+app.UseCors("AllowFrontend");
 app.UseHttpsRedirection();
 app.UseWinMiddleware();
 

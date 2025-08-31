@@ -2,6 +2,7 @@ namespace Domain.Entities;
 
 public class ClientFilter
 {
+    public int? idCliente { get; set; }
     public string? numeroDocumento { get; set; }
     public string? razonSocial { get; set; }
     public int? idTerritorio { get; set; }

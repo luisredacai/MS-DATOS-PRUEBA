@@ -18,7 +18,6 @@ public class MappingProfile : Profile
 
         // Mapeo de Client a ClientItemListResponseDto
         CreateMap<Client, ClientItemListResponseDto>();
-
         // Mapeo de DTOs a entidades
         CreateMap<ClientRequestDto, Client>();
         CreateMap<ClientUpdateRequestDto, Client>();
