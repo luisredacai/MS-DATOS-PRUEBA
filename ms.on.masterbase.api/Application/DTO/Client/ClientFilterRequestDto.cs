@@ -9,6 +9,6 @@ public class ClientFilterRequestDto
     public int? idTipoCliente { get; set; }
     public int? idUsuario { get; set; }
     public int? idCliente { get; set; }
-    public int Page { get; set; } = 1;
-    public int PageSize { get; set; } = 50;
+    public int page { get; set; } = 1;
+    public int size { get; set; } = 50;
 }

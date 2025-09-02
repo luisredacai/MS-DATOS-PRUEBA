@@ -28,15 +28,15 @@ public class ClientService : IClientService
             idEstadoCliente = filter.idEstadoCliente,
             idTipoCliente = filter.idTipoCliente,
             idUsuario = filter.idUsuario,
-            Page = filter.Page,
-            PageSize = filter.PageSize
+            page = filter.page,
+            size = filter.size
         };
         var (clients, totalRecords) = await clientRepository.GetClientsListAsync(domainFilter);
         var clientDtos = mapper.Map<List<ClientDetailListResponseDto>>(clients);
         return new PaginatedResponse<ClientDetailListResponseDto>
         {
             List = clientDtos,
-            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
+            Pagination = new Pagination(totalRecords, filter.page, filter.size)
         };
     }
 
@@ -53,8 +53,8 @@ public class ClientService : IClientService
         var domainFilter = new ClientFilter
         {
             numeroDocumento = numeroDocumento,
-            Page = 1,
-            PageSize = 1
+            page = 1,
+            size = 1
         };
 
         var (clients, _) = await clientRepository.GetClientsListAsync(domainFilter);
@@ -67,8 +67,8 @@ public class ClientService : IClientService
         var domainFilter2 = new ClientFilter
         {
             idCliente = client.idCliente,
-            Page = 1,
-            PageSize = 1
+            page = 1,
+            size = 1
         };
         var clientDetail = await clientRepository.GetClientByIdAsync(domainFilter2);
         return clientDetail == null ? null : mapper.Map<ClientDetailListResponseDto>(clientDetail);
@@ -79,8 +79,8 @@ public class ClientService : IClientService
         var domainFilter = new ClientFilter
         {
             idCliente = filter.idCliente,
-            Page = 1,
-            PageSize = 1
+            page = 1,
+            size = 1
         };
 
         var clientDetail = await clientRepository.GetClientByIdAsync(domainFilter);

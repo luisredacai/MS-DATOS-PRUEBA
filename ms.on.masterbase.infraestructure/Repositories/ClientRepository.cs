@@ -28,8 +28,8 @@ public sealed class ClientRepository : IClientRepository
             filter.idEstadoCliente?.ToString() ?? "",
             filter.idTipoCliente?.ToString() ?? "",
             filter.idUsuario?.ToString() ?? "",
-            filter.Page,
-            filter.PageSize
+            filter.page,
+            filter.size
         );
 
         var parameters = new { parametros, indice = Indexes.IndexNull };
