@@ -20,7 +20,7 @@ public class ContactController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpGet("by-num-documento")]
+    [HttpGet("by-client-id")]
     [ProducesResponseType(typeof(PaginatedResponse<ContactList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> ListContacts([FromQuery] ContactFilterRequestDto request)
