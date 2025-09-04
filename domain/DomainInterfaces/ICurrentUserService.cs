@@ -1,4 +1,4 @@
-namespace ms.on.domain.ServicesDomain;
+namespace domain.ServicesDomain;
 
 public interface ICurrentUserService
 {

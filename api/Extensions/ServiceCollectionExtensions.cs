@@ -2,7 +2,7 @@ using Application.Services;
 using Infrastructure.Services;
 using Infrastructure.Repositories;
 using Infrastructure.Persistence;
-using ms.on.domain.ServicesDomain;
+using domain.ServicesDomain;
 using Domain.RepositoriesInterfaces;
 
 namespace Extensions;

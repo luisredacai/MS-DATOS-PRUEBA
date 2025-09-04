@@ -2,11 +2,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36301.6
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ms.on.api", "ms.on.masterbase.api\ms.on.api.csproj", "{CC3FD6CB-4F12-4CAB-9891-2882CDBC51E7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "api", "api\api.csproj", "{CC3FD6CB-4F12-4CAB-9891-2882CDBC51E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ms.on.domain", "ms.on.masterbase.domain\ms.on.domain.csproj", "{FC099421-A6C5-4572-B46F-35A37168100D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "domain", "domain\domain.csproj", "{FC099421-A6C5-4572-B46F-35A37168100D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ms.on.infraestructure", "ms.on.masterbase.infraestructure\ms.on.infraestructure.csproj", "{0D3891FB-1CC6-47A3-8B62-AA26229060AB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "infrastructure", "infrastructure\infrastructure.csproj", "{0D3891FB-1CC6-47A3-8B62-AA26229060AB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

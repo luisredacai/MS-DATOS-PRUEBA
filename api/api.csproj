@@ -24,8 +24,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ms.on.masterbase.domain\ms.on.domain.csproj" />
-    <ProjectReference Include="..\ms.on.masterbase.infraestructure\ms.on.infraestructure.csproj" />
+    <ProjectReference Include="..\domain\domain.csproj" />
+    <ProjectReference Include="..\infrastructure\infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

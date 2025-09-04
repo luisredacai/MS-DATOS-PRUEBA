@@ -82,7 +82,7 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddApplicationServices();
 
 // Configurar WinMiddleware para logging estructurado
-builder.Services.AddWinMiddleware("ms.on.masterbase.d", builder.Environment.IsDevelopment());
+builder.Services.AddWinMiddleware("ms.on.customerservice.d", builder.Environment.IsDevelopment());
 
 var app = builder.Build();
 
