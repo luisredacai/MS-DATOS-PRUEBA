@@ -3,22 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
-public class HealthController : ControllerBase
+[Route("api/ms-on-bss-customerservice-d/health")]
+public sealed class HealthController : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get()
-    {
-        return Ok(new { 
-            status = "healthy", 
-            timestamp = DateTime.UtcNow,
-            version = "1.0.0"
-        });
-    }
-
-    [HttpGet("ping")]
-    public IActionResult Ping()
-    {
-        return Ok("pong");
-    }
-} 
+    public IActionResult HealthCheck() => Ok(new { message = "healthcheck ok", timestamp = DateTime.UtcNow });
+}

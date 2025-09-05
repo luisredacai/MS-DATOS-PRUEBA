@@ -8,7 +8,7 @@ using lib.on.middleware.Models;
 namespace Controllers;
 
 [ApiController]
-[Route("api/clients")]
+[Route("api/ms-on-bss-customerservice-d/clients")]
 [Tags("1. Clients")]
 public class ClientController : ControllerBase
 {

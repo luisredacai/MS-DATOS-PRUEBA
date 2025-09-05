@@ -471,8 +471,6 @@ packer_cache/
 
 # Local development
 local.settings.json
-appsettings.Development.json
-appsettings.Local.json
 
 # API Keys and Secrets (never commit these!)
 *.key
@@ -480,7 +478,7 @@ appsettings.Local.json
 *.p12
 *.pfx
 secrets.json
-appsettings.Production.json
+
 
 # Performance and profiling
 *.perf

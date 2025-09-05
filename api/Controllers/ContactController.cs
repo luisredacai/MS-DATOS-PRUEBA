@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Controllers;
 
 [ApiController]
-[Route("api/contacts")]
+[Route("api/ms-on-bss-customerservice-d/contacts")]
 [Tags("3. Contacts")]
 public class ContactController : ControllerBase
 {
