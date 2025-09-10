@@ -29,7 +29,8 @@ public class ClientService : IClientService
             idTipoCliente = filter.idTipoCliente,
             idUsuario = filter.idUsuario,
             page = filter.page,
-            size = filter.size
+            size = filter.size,
+            correoUsuario = filter.correoUsuario,
         };
         var (clients, totalRecords) = await clientRepository.GetClientsListAsync(domainFilter);
         var clientDtos = mapper.Map<List<ClientDetailListResponseDto>>(clients);
