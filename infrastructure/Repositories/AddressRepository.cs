@@ -21,12 +21,12 @@ public sealed class AddressRepository : IAddressRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             filter.idCliente,
             filter.page,
             filter.pageSize
         );
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
