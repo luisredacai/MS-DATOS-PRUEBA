@@ -2,7 +2,6 @@ using Application.DTO.Client;
 using lib.on.middleware.Models;
 using Domain.RepositoriesInterfaces;
 using Domain.Entities;
-using Infrastructure.Repositories;
 using AutoMapper;
 
 namespace Application.Services;

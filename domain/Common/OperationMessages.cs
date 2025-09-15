@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using Domain.Entities;
-
 namespace Domain.Common;
 
 public static class OperationMessages
@@ -60,7 +57,7 @@ public static class OperationMessages
             cod_resultado = code,
             des_resultado = ErrorMessages.TryGetValue(code, out string? message) 
                 ? message 
-                : ErrorMessages[0] // Mensaje por defecto si no se encuentra el código
+                : ErrorMessages[0]
         };
     }
 
