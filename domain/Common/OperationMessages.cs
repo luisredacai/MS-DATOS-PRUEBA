@@ -48,6 +48,12 @@ public static class OperationMessages
         public const string UpdateClient = "Error al actualizar el cliente";
         public const string ValidateClient = "Error al validar el cliente";
         public const string UpdatePotentialClient = "Error al actualizar el cliente potencial";
+
+        // Factibilidades
+        public const string GetFeasibilites = "Error al obtener las factibilidades";
+        public const string CreateFactibility = "Error al crear la factibilidad";
+        public const string UpdateFactibility = "Error al actualizar la factibilidad";
+
     }
 
     public static OperationResult GetOperationResult(int code)
