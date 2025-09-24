@@ -1,5 +1,3 @@
-using System;
-
 namespace Infrastructure.Exceptions;
 
 public class RepositoryException : Exception

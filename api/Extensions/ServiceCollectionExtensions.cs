@@ -13,7 +13,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IDapperWrapper, DapperWrapper>();
-        
+        services.AddScoped<IMongoWrapper, MongoWrapper>();
         // Client services
         services.AddScoped<IClientService, ClientService>();
         services.AddScoped<IClientRepository, ClientRepository>();
@@ -33,7 +33,11 @@ public static class ServiceCollectionExtensions
         // Phone services
         services.AddScoped<IPhoneService, PhoneService>();
         services.AddScoped<IPhoneRepository, PhoneRepository>();
-        
+
+        // Factibility services
+        services.AddScoped<IFactibilityService, FactibilityService>();
+        services.AddScoped<IFactibilityRepository, FactibilityRepository>();
+
         return services;
     }
 }
