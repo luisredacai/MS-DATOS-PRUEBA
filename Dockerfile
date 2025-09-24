@@ -1,27 +1,28 @@
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+# Build (Alpine)
+FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine AS build
 WORKDIR /src
 
-# Copias por proyecto para cachear el restore
+# Cacheo de restore por proyectos
 COPY api/*.csproj api/
 COPY domain/*.csproj domain/
 COPY infrastructure/*.csproj infrastructure/
 RUN dotnet restore api/api.csproj
 
-# Copia del resto y publish
+# Copia y publish (sin símbolos ni apphost)
 COPY . .
-RUN dotnet publish api/api.csproj -c Release -o /out /p:UseAppHost=false
+RUN dotnet publish api/api.csproj -c Release -o /out \
+  /p:UseAppHost=false \
+  /p:DebugType=None \
+  /p:DebugSymbols=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+# Runtime (Alpine)
+FROM mcr.microsoft.com/dotnet/aspnet:9.0-alpine AS final
 WORKDIR /app
-COPY --from=build /out ./
 
-# Usuario no-root y puerto 8080
-RUN if id -u app >/dev/null 2>&1; then \
-      echo "user app exists"; \
-    else \
-      adduser --disabled-password --gecos "" --uid 10001 app; \
-    fi \
-    && chown -R app:app /app
+# Copia con propietario por nombre (sin hardcodear UID)
+COPY --chown=app:app --from=build /out ./
+
+# Ejecutar como usuario no root por nombre
 USER app
 
 EXPOSE 8080
