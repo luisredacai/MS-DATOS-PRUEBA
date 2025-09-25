@@ -37,7 +37,18 @@ public class FactibilityService : IFactibilityService
     {
         return await factibilityRepository.CreateFactibilityAsync(request);
     }
-
+    public async Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request)
+    {
+        return await factibilityRepository.UpdateTicketFactibilityAsync(request);
+    }
+    public async Task<OperationResult> UpdateFactibilityResponseGponAsync(FactibilityUpdateGpon request)
+    {
+        return await factibilityRepository.UpdateFactibilityResponseGponAsync(request);
+    }
+    public async Task<OperationResult> UpdateFactibilityResponseOpticoreAsync(FactibilityUpdateOpticore request)
+    {
+        return await factibilityRepository.UpdateFactibilityResponseOpticoreAsync(request);
+    }
     public async Task<List<FactibilityListPending>> GetFeasibilitiesPending(FactibilityCreate request)
     {
         var (feasibilities, totalRecords) = await factibilityRepository.GetFeasibilitiesPending(request);

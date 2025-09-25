@@ -46,10 +46,26 @@ public class FactibilityController : ControllerBase
     [AllowAnonymous]
     [HttpPost("update-ticket")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
-    public async Task<IActionResult> UpdateTicketFactibility([FromBody] FactibilityCreate request)
+    public async Task<IActionResult> UpdateTicketFactibility([FromBody] FactibilityUpdateTicket request)
     {
-        var result = await factibilityService.CreateFactibilityAsync(request);
+        var result = await factibilityService.UpdateTicketFactibilityAsync(request);
         return StatusCode(201, result);
     }
 
+    [AllowAnonymous]
+    [HttpPost("update-response-gpon")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateFactibilityResponseGpon([FromBody] FactibilityUpdateGpon request)
+    {
+        var result = await factibilityService.UpdateFactibilityResponseGponAsync(request);
+        return StatusCode(201, result);
+    }
+    [AllowAnonymous]
+    [HttpPost("update-response-opticore")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateFactibilityResponseOpticore([FromBody] FactibilityUpdateOpticore request)
+    {
+        var result = await factibilityService.UpdateFactibilityResponseOpticoreAsync(request);
+        return StatusCode(201, result);
+    }
 }

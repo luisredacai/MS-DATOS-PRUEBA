@@ -72,7 +72,9 @@ public static class StoredProcedureNames
         public const string SpFeasibilitiesBySimulatorId = "eq_biz_bss.usp_listar_resultado_simulacion";
         public const string SpFeasibilitiesPending = "eq_biz_bss.usp_listar_detalle_simulacion_pendientes";
         public const string SpCreateFactibility = "eq_biz_bss.usp_insertar_resultado_simulacion";
-        public const string SpUpdateFactibility = "eq_biz_bss.usp_actualizar_resultado_simulacion";
+        public const string SpUpdateTicketFactibility = "eq_biz_bss.usp_actualizar_ticket_opticore";
+        public const string SpUpdateFactibilityResponseGpon = "eq_biz_bss.usp_actualizar_respuesta_marcablanca";
+        public const string SpUpdateFactibilityResponseOpticore = "eq_biz_bss.usp_actualizar_respuesta_opticore";
     }
 
 }
