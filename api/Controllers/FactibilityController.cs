@@ -44,7 +44,7 @@ public class FactibilityController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpPost("update-ticket")]
+    [HttpPut("update-ticket")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateTicketFactibility([FromBody] FactibilityUpdateTicket request)
     {
@@ -53,7 +53,7 @@ public class FactibilityController : ControllerBase
     }
 
     [AllowAnonymous]
-    [HttpPost("update-response-gpon")]
+    [HttpPut("update-response-gpon")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateFactibilityResponseGpon([FromBody] FactibilityUpdateGpon request)
     {
@@ -61,7 +61,7 @@ public class FactibilityController : ControllerBase
         return StatusCode(201, result);
     }
     [AllowAnonymous]
-    [HttpPost("update-response-opticore")]
+    [HttpPut("update-response-opticore")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateFactibilityResponseOpticore([FromBody] FactibilityUpdateOpticore request)
     {
