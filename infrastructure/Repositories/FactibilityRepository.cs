@@ -101,7 +101,8 @@ public sealed class FactibilityRepository : IFactibilityRepository
                 lease = null,
                 payload = new Payload
                 {
-                    InIdResultadoAsignacion = f.InIdAsignacionSimulacion,
+                    InIdSimulator = f.InIdSimulacion,
+                    InIdResultadoAsignacion = f.InIdResultadoAsignacionCliente,
                     InIdTipoTecnologia = f.InIdTipoTecnologia,
                     InIdServicio = f.InIdServicio,
                     VcNombreServicio = f.VcNombreServicio,
