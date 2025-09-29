@@ -16,6 +16,7 @@ public class BatchDetail
 
 public class Payload
 {
+    public int? InIdSimulator { get; set; }
     public int? InIdResultadoAsignacion { get; set; }
     public int? InIdTipoTecnologia { get; set; }
     public int? InIdServicio { get; set; }
