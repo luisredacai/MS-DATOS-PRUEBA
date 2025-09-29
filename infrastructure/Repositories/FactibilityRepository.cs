@@ -15,6 +15,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
 {
     private readonly IDapperWrapper dapperWrapper;
     private readonly IMongoCollection<BatchProcess> _collection;
+    private readonly IMongoCollection<BatchConfig> _collectionConfig;
     private readonly IMongoCollection<BatchDetail> _collectionItem;
     private readonly IMongoCollection<Counter> counters;
     public FactibilityRepository(IDapperWrapper dapperWrapper, IMongoWrapper mongoWrapper)
@@ -23,6 +24,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
         if (mongoWrapper == null) throw new ArgumentNullException(nameof(mongoWrapper));
         // Inicializamos la colección de Mongo
         _collection = mongoWrapper.GetCollection<BatchProcess>("batch_process");
+        _collectionConfig = mongoWrapper.GetCollection<BatchConfig>("batch_config");
         _collectionItem = mongoWrapper.GetCollection<BatchDetail>("batch_detail");
         counters = mongoWrapper.GetCollection<Counter>("counters");
     }
@@ -69,61 +71,75 @@ public sealed class FactibilityRepository : IFactibilityRepository
             (IEnumerable<FactibilityListPending> feasibilities, IEnumerable<int> countResult) =
               await dapperWrapper.QueryMultipleAsync<FactibilityListPending, int>(FactibilityStore.SpFeasibilitiesPending, parameters);
 
-            var firstItem = feasibilities.FirstOrDefault();
-            if (firstItem == null)
-            {
+            if (!feasibilities.Any())
                 return OperationMessages.DefaultError;
-            }
-            string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
-            var process = new BatchProcess
-            {
-                batch_id = batchId,
-                transaction_id = Guid.NewGuid().ToString(), // puede ser Guid o ObjectId
-                job_type_id = 1,
-                size = 3,
-                status = "pending",
-                attempts = 0,
-                created_at = DateTime.UtcNow,
-                updated_at = DateTime.UtcNow,
-                ready_at = DateTime.UtcNow
-            };
 
-            int nextId = await FactibilityRepository.GetNextItemIdAsync(counters, 1);
-            // ---- ITEMS (varios detalles asociados al mismo Kind)
-            var detalle = feasibilities.Select((f, index) => new BatchDetail
+            var batchConfig = await _collectionConfig
+           .Find(x => x.JobTypeId == 1) // o el que corresponda según request
+           .FirstOrDefaultAsync();
+
+            int lotSize = batchConfig?.Count ?? 10;
+
+            var groups = feasibilities
+            .Select((f, index) => new { f, index })
+            .GroupBy(x => x.index / lotSize)
+            .Select(g => g.Select(x => x.f).ToList())
+            .ToList();
+            foreach (var group in groups)
             {
-                job_type_id = 1,
-                item_id = nextId + index,
-                batch_id = batchId,
-                status = "pending",
-                attempts = 0,
-                next_attempt_at = DateTime.UtcNow,
-                lease = null,
-                payload = new Payload
+                string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+                var itemIds = await FactibilityRepository
+                .GetNextItemIdBatchAsync(counters, 1, group.Count);
+                var process = new BatchProcess
                 {
-                    InIdSimulator = f.InIdSimulacion,
-                    InIdResultadoAsignacion = f.InIdResultadoAsignacionCliente,
-                    InIdTipoTecnologia = f.InIdTipoTecnologia,
-                    InIdServicio = f.InIdServicio,
-                    VcNombreServicio = f.VcNombreServicio,
-                    VcAlias = f.VcAlias,
-                    DeLatitud = f.DeLatitud,
-                    DeLongitud = f.DeLongitud,
-                    VcUsuarioCreacion = f.VcUsuarioCreacion,
-                    BiEsProvincia = f.BiEsProvincia,
-                    VcMedioFisico = f.VcMedioFisico,
-                    VcNombreProvincia = f.VcNombreProvincia,
-                    InTieneHilo = f.InTieneHilo,
-                    InTipoInstalacion = f.InTipoInstalacion
-                },
-                created_at = DateTime.UtcNow,
-                updated_at = DateTime.UtcNow
-            }).ToList();
+                    batch_id = batchId,
+                    transaction_id = Guid.NewGuid().ToString(), 
+                    job_type_id = 1,
+                    size = group.Count,
+                    status = "pending",
+                    attempts = 0,
+                    created_at = DateTime.UtcNow,
+                    updated_at = DateTime.UtcNow,
+                    ready_at = DateTime.UtcNow
+                };
 
-            // ---- Inserciones en Mongo
-            await _collection.InsertOneAsync(process);
-            await _collectionItem.InsertManyAsync(detalle);
-            return  OperationMessages.DefaultError;
+                // ---- ITEMS (varios detalles asociados al mismo Kind)
+                var detalle = group.Select((f, index) => new BatchDetail
+                {
+                    job_type_id = 1,
+                    item_id = itemIds[index],
+                    batch_id = batchId,
+                    status = "pending",
+                    attempts = 0,
+                    next_attempt_at = DateTime.UtcNow,
+                    lease = null,
+                    payload = new Payload
+                    {
+                        InIdSimulator = f.InIdSimulacion,
+                        InIdResultadoAsignacion = f.InIdResultadoAsignacionCliente,
+                        InIdTipoTecnologia = f.InIdTipoTecnologia,
+                        InIdServicio = f.InIdServicio,
+                        VcNombreServicio = f.VcNombreServicio,
+                        VcAlias = f.VcAlias,
+                        DeLatitud = f.DeLatitud,
+                        DeLongitud = f.DeLongitud,
+                        VcUsuarioCreacion = f.VcUsuarioCreacion,
+                        BiEsProvincia = f.BiEsProvincia,
+                        VcMedioFisico = f.VcMedioFisico,
+                        VcNombreProvincia = f.VcNombreProvincia,
+                        InTieneHilo = f.InTieneHilo,
+                        InTipoInstalacion = f.InTipoInstalacion
+                    },
+                    created_at = DateTime.UtcNow,
+                    updated_at = DateTime.UtcNow
+                }).ToList();
+
+                // ---- Inserciones en Mongo
+                await _collection.InsertOneAsync(process);
+                await _collectionItem.InsertManyAsync(detalle);
+            }
+
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
         {
@@ -153,24 +169,31 @@ public sealed class FactibilityRepository : IFactibilityRepository
         }
     }
 
-    public static async Task<int> GetNextItemIdAsync(IMongoCollection<Counter> counters, int jobTypeId)
+    public static async Task<List<int>> GetNextItemIdBatchAsync(
+            IMongoCollection<Counter> counters, int jobTypeId, int requestedSize)
     {
         string key = $"item_id:{jobTypeId}";
 
-        // Inicializar contador si no existe
-        var filter = Builders<Counter>.Filter.Eq(c => c._id, key);
-        var initUpdate = Builders<Counter>.Update.SetOnInsert(c => c.seq, 99999);
-        await counters.UpdateOneAsync(filter, initUpdate, new UpdateOptions { IsUpsert = true });
+        // 🔹 Siempre redondeamos a múltiplos de 10 (ej. si pides 3, reservamos 10; si pides 12, reservamos 20)
+        int batchSize = ((requestedSize + 9) / 10) * 10;
 
-        // Incrementar y devolver valor actualizado
-        var incUpdate = Builders<Counter>.Update.Inc(c => c.seq, 1);
+        var filter = Builders<Counter>.Filter.Eq(c => c._id, key);
+        var update = Builders<Counter>.Update.Inc(c => c.seq, batchSize);
+
         var options = new FindOneAndUpdateOptions<Counter>
         {
+            IsUpsert = true,
             ReturnDocument = ReturnDocument.After
         };
 
-        var result = await counters.FindOneAndUpdateAsync(filter, incUpdate, options);
-        return result.seq;
+        // 🔹 Operación atómica en Mongo
+        var counter = await counters.FindOneAndUpdateAsync(filter, update, options);
+
+        int lastSeq = counter.seq;
+        int firstSeq = lastSeq - batchSize + 1;
+
+        // 🔹 Devolvemos toda la secuencia reservada
+        return Enumerable.Range(firstSeq, batchSize).ToList();
     }
     public async Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request)
     {
