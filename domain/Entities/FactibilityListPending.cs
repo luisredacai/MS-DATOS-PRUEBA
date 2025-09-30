@@ -17,4 +17,5 @@ public class FactibilityListPending
     public string VcNombreProvincia { get; set; } = string.Empty;
     public int? InTieneHilo { get; set; }
     public int? InTipoInstalacion { get; set; }
+    public string VcTicketReenvio { get; set; } = string.Empty;
 }

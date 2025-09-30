@@ -128,7 +128,8 @@ public sealed class FactibilityRepository : IFactibilityRepository
                         VcMedioFisico = f.VcMedioFisico,
                         VcNombreProvincia = f.VcNombreProvincia,
                         InTieneHilo = f.InTieneHilo,
-                        InTipoInstalacion = f.InTipoInstalacion
+                        InTipoInstalacion = f.InTipoInstalacion,
+                        VcTicketReenvio = f.VcTicketReenvio
                     },
                     created_at = DateTime.UtcNow,
                     updated_at = DateTime.UtcNow
