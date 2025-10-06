@@ -19,94 +19,106 @@ public class DapperWrapper : IDapperWrapper
     public async Task<IEnumerable<T>> QueryAsync<T>(string storedProcedure, object? parameters = null)
     {
         using SqlConnection connection = await GetSqlConnectionAsync();
-        return await connection.QueryAsync<T>(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+        return await connection.QueryAsync<T>(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure
+        );
     }
 
     public async Task<T?> QueryFirstOrDefaultAsync<T>(string storedProcedure, object? parameters = null)
     {
         using SqlConnection connection = await GetSqlConnectionAsync();
-        return await connection.QueryFirstOrDefaultAsync<T>(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+        return await connection.QueryFirstOrDefaultAsync<T>(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure
+        );
     }
 
     public async Task<(IEnumerable<T1> first, IEnumerable<T2> second)> QueryMultipleAsync<T1, T2>(string storedProcedure, object? parameters = null)
     {
-        using var connection = await GetSqlConnectionAsync();
-        var firstResult = new List<T1>();
-        var secondResult = new List<T2>();
+        using SqlConnection connection = await GetSqlConnectionAsync();
+        using SqlMapper.GridReader gridReader = await connection.QueryMultipleAsync(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure
+        );
 
-        try
-        {
-            using var multi = await connection.QueryMultipleAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+        IEnumerable<T1> first = await gridReader.ReadAsync<T1>();
+        IEnumerable<T2> second = await gridReader.ReadAsync<T2>();
 
-            // Intentar leer el primer conjunto de resultados si está disponible
-            if (!multi.IsConsumed)
-            {
-                firstResult = (await multi.ReadAsync<T1>()).AsList();
-            }
+        return (first, second);
+    }
 
-            // Intentar leer el segundo conjunto de resultados si está disponible
-            if (!multi.IsConsumed)
-            {
-                secondResult = (await multi.ReadAsync<T2>()).AsList();
-            }
-        }
-        catch (Exception ex)
-        {
-            // Log del error si es necesario
-            throw new InvalidOperationException($"Error al leer resultados múltiples del SP {storedProcedure}: {ex.Message}", ex);
-        }
-        finally
-        {
-            if (connection.State == ConnectionState.Open)
-            {
-                await connection.CloseAsync();
-            }
-        }
-
-        return (firstResult, secondResult);
+    [CLSCompliant(false)]
+    public async Task<TResult> UseGridReaderAsync<TResult>(
+    string storedProcedure,
+    object? parameters,
+    Func<SqlMapper.GridReader, Task<TResult>> consume,
+    int? commandTimeoutSeconds = null)
+    {
+        using SqlConnection connection = await GetSqlConnectionAsync();
+        using SqlMapper.GridReader grid = await connection.QueryMultipleAsync(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure,
+            commandTimeout: commandTimeoutSeconds
+        );
+        return await consume(grid);
     }
 
     public async Task<int> ExecuteAsync(string storedProcedure, object? parameters = null)
     {
         using SqlConnection connection = await GetSqlConnectionAsync();
-        return await connection.ExecuteAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+        return await connection.ExecuteAsync(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure
+        );
     }
 
     public async Task<T?> ExecuteScalarAsync<T>(string storedProcedure, object? parameters = null)
     {
         using SqlConnection connection = await GetSqlConnectionAsync();
-        return await connection.ExecuteScalarAsync<T>(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+        return await connection.ExecuteScalarAsync<T>(
+            storedProcedure,
+            parameters,
+            commandType: CommandType.StoredProcedure
+        );
     }
 
-    public async Task<T> ExecuteInTransactionAsync<T>(Func<IDbTransaction, Task<T>> operation)
+    public async Task<T> ExecuteInTransactionAsync<T>(
+    Func<IDbConnection, IDbTransaction, Task<T>> operation)
     {
-        using SqlConnection connection = await GetSqlConnectionAsync();
+        await using SqlConnection connection = await GetSqlConnectionAsync();
         using IDbTransaction transaction = connection.BeginTransaction();
         try
         {
-            T result = await operation(transaction);
+            T result = await operation(connection, transaction);
             transaction.Commit();
             return result;
         }
         catch
         {
-            transaction.Rollback();
+            try { transaction.Rollback(); } catch { }
             throw;
         }
     }
 
-    public async Task ExecuteInTransactionAsync(Func<IDbTransaction, Task> operation)
+    public async Task ExecuteInTransactionAsync(
+        Func<IDbConnection, IDbTransaction, Task> operation)
     {
-        using SqlConnection connection = await GetSqlConnectionAsync();
+        await using SqlConnection connection = await GetSqlConnectionAsync();
         using IDbTransaction transaction = connection.BeginTransaction();
         try
         {
-            await operation(transaction);
+            await operation(connection, transaction);
             transaction.Commit();
         }
         catch
         {
-            transaction.Rollback();
+            try { transaction.Rollback(); } catch { }
             throw;
         }
     }
