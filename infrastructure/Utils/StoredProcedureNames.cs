@@ -1,0 +1,80 @@
+namespace Infrastructure.Utils;
+
+public static class StoredProcedureNames
+{
+    public static class Indexes
+    {
+        public const int IndexNull = 0;
+        public const int Index10 = 10;
+        public const int Index20 = 20;
+        public const int Index30 = 30;
+        public const int Index40 = 40;
+        public const int Index50 = 50;
+        public const int Index60 = 60;
+        public const int Index70 = 70;
+        public const int Index80 = 80;
+    }
+
+    public static class ClientStore
+    {
+        //SP para Cliente
+        public const string SpClient = "usp_cliente";
+
+        //SP para Filtrar Cliente
+        public const string SpFilterClient = "usp_filtrar_cliente";
+
+        //SP para Buscar Cliente por idCliente
+        public const string SpClientSearchById = "usp_cliente_buscar_por_id";
+
+        //SP para Validar Cliente
+        public const string SpValidateClient = "usp_validar_cliente";
+    }
+
+    public static class AddressStore
+    {
+        //SP para Dirección
+        public const string SpAddress = "usp_direccion";
+
+        //SP para Dirección por idCliente
+        public const string SpAddressByClientId = "usp_ls_direccion_por_id_cliente";
+
+        //SP para Dirección por id
+        public const string SpAddressById = "usp_listar_direccion_por_id";
+    }
+
+    public static class ContactStore
+    {
+        //SP para Contacto
+        public const string SpContact = "usp_contacto";
+
+        //SP para contacto por idCliente
+        public const string SpContactByClientId = "usp_ls_contacto_por_id_cliente";
+
+        //SP para contacto por id
+        public const string SpContactById = "usp_ls_contacto_por_id";
+
+    }
+
+    public static class PhoneStore
+    {
+        //Sp para telefono por idContacto
+        public const string SpPhoneByContactId = "usp_ls_telefono_por_id_contacto";
+    }
+
+    public static class EmailStore
+    {
+        //SP para correo por idContacto
+        public const string SpEmailByContactId = "usp_ls_correo_por_id_contacto";
+    }
+    public static class FactibilityStore
+    {
+        //SP para correo por idSimulator
+        public const string SpFeasibilitiesBySimulatorId = "eq_biz_bss.usp_listar_resultado_simulacion";
+        public const string SpFeasibilitiesPending = "eq_biz_bss.usp_listar_detalle_simulacion_pendientes";
+        public const string SpCreateFactibility = "eq_biz_bss.usp_insertar_resultado_simulacion";
+        public const string SpUpdateTicketFactibility = "eq_biz_bss.usp_actualizar_ticket_opticore";
+        public const string SpUpdateFactibilityResponseGpon = "eq_biz_bss.usp_actualizar_respuesta_marcablanca";
+        public const string SpUpdateFactibilityResponseOpticore = "eq_biz_bss.usp_actualizar_respuesta_opticore";
+    }
+
+}

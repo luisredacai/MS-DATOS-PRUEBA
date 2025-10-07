@@ -1,8 +1,0 @@
-namespace Domain.Entities;
-
-public class ContactoByIdFilter
-{
-    public int idContacto { get; set; }
-    public int page { get; set; }
-    public int pageSize { get; set; }
-}
