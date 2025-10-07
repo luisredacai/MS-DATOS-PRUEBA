@@ -19,6 +19,14 @@ RUN dotnet publish api/api.csproj -c Release -o /out \
 FROM mcr.microsoft.com/dotnet/aspnet:9.0-alpine AS final
 WORKDIR /app
 
+# Instalar ICU para soporte de globalization
+RUN apk add --no-cache icu-libs
+
+# Desactivar Globalization Invariant Mode
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+ENV DOTNET_RUNNING_IN_DOCKER=true
+
 # Copia con propietario por nombre (sin hardcodear UID)
 COPY --chown=app:app --from=build /out ./
 
@@ -28,5 +36,4 @@ USER app
 EXPOSE 8080
 ENV ASPNETCORE_URLS=http://+:8080
 ENV DOTNET_ENVIRONMENT=Development
-ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 ENTRYPOINT ["dotnet", "api.dll"]
