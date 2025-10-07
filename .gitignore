@@ -437,11 +437,6 @@ Temporary Items
 .env.test.local
 .env.production.local
 
-# Docker
-.dockerignore
-Dockerfile
-docker-compose.yml
-docker-compose.override.yml
 
 # Kubernetes
 *.kubeconfig
@@ -472,8 +467,6 @@ packer_cache/
 
 # Local development
 local.settings.json
-appsettings.Development.json
-appsettings.Local.json
 
 # API Keys and Secrets (never commit these!)
 *.key
@@ -481,7 +474,7 @@ appsettings.Local.json
 *.p12
 *.pfx
 secrets.json
-appsettings.Production.json
+
 
 # Performance and profiling
 *.perf

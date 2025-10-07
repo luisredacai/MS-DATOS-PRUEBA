@@ -1,0 +1,171 @@
+using Domain.Common;
+using Domain.Entities;
+using Domain.RepositoriesInterfaces;
+using Infrastructure.Exceptions;
+using Infrastructure.Persistence;
+using Infrastructure.Utils;
+using static Infrastructure.Utils.StoredProcedureNames;
+
+namespace Infrastructure.Repositories;
+
+public sealed class ContactRepository : IContactRepository
+{
+    private readonly IDapperWrapper dapperWrapper;
+
+    public ContactRepository(IDapperWrapper dapperWrapper)
+    {
+        this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
+    }
+
+    public async Task<(List<ContactList> contacts, int totalRecords)> GetContactsByClientIdAsync(ContactFilter filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+
+        var parametros = StoredProcedureUtil.FormatParameters(
+            filter.idCliente,
+            filter.page,
+            filter.pageSize
+        );
+        var parameters = new { parametros, indice = Indexes.IndexNull };
+
+        try
+        {
+            (IEnumerable<ContactList> contacts, IEnumerable<int> countResult) =
+                await dapperWrapper.QueryMultipleAsync<ContactList, int>(ContactStore.SpContactByClientId, parameters);
+
+            return (contacts?.ToList() ?? new List<ContactList>(), countResult?.FirstOrDefault() ?? 0);
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetContacts, ex);
+        }
+    }
+
+    public async Task<(List<ContactByIdList> contacts, int totalRecords)> GetContactsByIdAsync(ContactByIdFilter filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+
+        var parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        var parameters = new { parametros, indice = Indexes.IndexNull };
+
+        try
+        {
+            (IEnumerable<ContactByIdList> contacts, IEnumerable<int> countResult) =
+                await dapperWrapper.QueryMultipleAsync<ContactByIdList, int>(ContactStore.SpContactById, parameters);
+
+            return (contacts?.ToList() ?? new List<ContactByIdList>(), countResult?.FirstOrDefault() ?? 0);
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetContacts, ex);
+        }
+    }
+
+    public async Task<OperationResult> CreateContactAsync(ContactCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
+
+        var parametros = StoredProcedureUtil.FormatParameters(
+            request.idTipoContacto,
+            request.idTipoCargo,
+            request.idTipoDocumento,
+            request.numeroDocumento,
+            request.primerNombre,
+            request.segundoNombre,
+            request.apellidoPaterno,
+            request.apellidoMaterno,
+            request.fechaNacimiento.ToString("yyyy-MM-dd"),
+            request.esAutorizado,
+            request.usuarioCreacion,
+            request.idCliente,
+            request.estado
+        );
+
+        var parameters = new { parametros, indice = Indexes.Index10 };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateContact, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateContactAsync(ContactUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
+
+        var parametros = StoredProcedureUtil.FormatParameters(
+            request.idContacto,
+            request.idTipoContacto,
+            request.idTipoCargo,
+            request.idTipoDocumento,
+            request.numeroDocumento,
+            request.primerNombre,
+            request.segundoNombre,
+            request.apellidoPaterno,
+            request.apellidoMaterno,
+            request.fechaNacimiento.ToString("yyyy-MM-dd"),
+            request.esAutorizado,
+            request.usuarioModificacion
+        );
+
+        var parameters = new { parametros, indice = Indexes.Index20 };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateContact, ex);
+        }
+    }
+
+    public async Task<OperationResult> DeleteContactAsync(ContactDelete request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var parametros = StoredProcedureUtil.FormatParameters(request.idContacto, request.usuarioModificacion);
+        var parameters = new { parametros, indice = Indexes.Index30 };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteContact, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateContactAuthorizedAsync(ContactAuthorized request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        var parametros = StoredProcedureUtil.FormatParameters(
+            request.idContacto,
+            request.esAutorizado,
+            request.usuarioModificacion
+        );
+
+        var parameters = new { parametros, indice = Indexes.Index40 };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateContactAuthorized, ex);
+        }
+    }
+}

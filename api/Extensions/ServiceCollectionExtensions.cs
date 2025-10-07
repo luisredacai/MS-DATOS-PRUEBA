@@ -1,0 +1,43 @@
+using Application.Services;
+using Infrastructure.Services;
+using Infrastructure.Repositories;
+using Infrastructure.Persistence;
+using domain.ServicesDomain;
+using Domain.RepositoriesInterfaces;
+
+namespace Extensions;
+
+public static class ServiceCollectionExtensions
+{
+    public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+    {
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddScoped<IDapperWrapper, DapperWrapper>();
+        services.AddScoped<IMongoWrapper, MongoWrapper>();
+        // Client services
+        services.AddScoped<IClientService, ClientService>();
+        services.AddScoped<IClientRepository, ClientRepository>();
+        
+        // Contact services
+        services.AddScoped<IContactService, ContactService>();
+        services.AddScoped<IContactRepository, ContactRepository>();
+        
+        // Email services
+        services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<IEmailRepository, EmailRepository>();
+        
+        // Address services
+        services.AddScoped<IAddressService, AddressService>();
+        services.AddScoped<IAddressRepository, AddressRepository>();
+        
+        // Phone services
+        services.AddScoped<IPhoneService, PhoneService>();
+        services.AddScoped<IPhoneRepository, PhoneRepository>();
+
+        // Factibility services
+        services.AddScoped<IFactibilityService, FactibilityService>();
+        services.AddScoped<IFactibilityRepository, FactibilityRepository>();
+
+        return services;
+    }
+}
