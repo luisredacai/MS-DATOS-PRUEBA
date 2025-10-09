@@ -18,4 +18,6 @@ public class FactibilityListPending
     public int? InTieneHilo { get; set; }
     public int? InTipoInstalacion { get; set; }
     public string VcTicketReenvio { get; set; } = string.Empty;
+    public string VcRazonSocial { get; set; } = string.Empty;
+    public string VcNumeroDocumento { get; set; } = string.Empty;
 }

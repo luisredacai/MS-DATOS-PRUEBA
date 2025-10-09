@@ -75,6 +75,8 @@ public static class StoredProcedureNames
         public const string SpUpdateTicketFactibility = "eq_biz_bss.usp_actualizar_ticket_opticore";
         public const string SpUpdateFactibilityResponseGpon = "eq_biz_bss.usp_actualizar_respuesta_marcablanca";
         public const string SpUpdateFactibilityResponseOpticore = "eq_biz_bss.usp_actualizar_respuesta_opticore";
+        public const string SpCreateForwardingFactibility = "eq_biz_bss.usp_insertar_reenvio_simulacion";
+        public const string SpFeasibilitiesForwardingPending = "eq_biz_bss.usp_listar_detalle_simulacion_reenvio";
     }
 
 }

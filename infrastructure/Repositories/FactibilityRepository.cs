@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics.Metrics;
+using System.Text.Json;
 using System.Transactions;
+using domain.Entities.Factibility;
 using Domain.Common;
 using Domain.Entities;
 using Domain.RepositoriesInterfaces;
@@ -129,7 +131,9 @@ public sealed class FactibilityRepository : IFactibilityRepository
                         VcNombreProvincia = f.VcNombreProvincia,
                         InTieneHilo = f.InTieneHilo,
                         InTipoInstalacion = f.InTipoInstalacion,
-                        VcTicketReenvio = f.VcTicketReenvio
+                        VcTicketReenvio = f.VcTicketReenvio,
+                        VcRazonSocial = f.VcRazonSocial,
+                        VcNumeroDocumento = f.VcNumeroDocumento
                     },
                     created_at = DateTime.UtcNow,
                     updated_at = DateTime.UtcNow
@@ -252,7 +256,8 @@ public sealed class FactibilityRepository : IFactibilityRepository
             request.InNumeroDia,
             request.DeCosto,
             request.DeTipoCambio,
-            request.VcObservacion
+            request.VcObservacion,
+            request.VcUsuarioRespuesta
         );
         var parameters = new
         {
@@ -267,6 +272,100 @@ public sealed class FactibilityRepository : IFactibilityRepository
         catch (Exception ex)
         {
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+    public async Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        string parametros = JsonSerializer.Serialize(request.Data);
+        var parameters = new
+        {
+            parametros
+        };
+
+        try
+        {
+            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpCreateForwardingFactibility, parameters);
+
+            (IEnumerable<FactibilityListPending> feasibilities, IEnumerable<int> countResult) =
+              await dapperWrapper.QueryMultipleAsync<FactibilityListPending, int>(FactibilityStore.SpFeasibilitiesForwardingPending, parameters);
+
+            if (!feasibilities.Any())
+                return OperationMessages.DefaultError;
+
+            var batchConfig = await _collectionConfig
+           .Find(x => x.JobTypeId == 1) // o el que corresponda según request
+           .FirstOrDefaultAsync();
+
+            int lotSize = batchConfig?.Count ?? 10;
+
+            var groups = feasibilities
+            .Select((f, index) => new { f, index })
+            .GroupBy(x => x.index / lotSize)
+            .Select(g => g.Select(x => x.f).ToList())
+            .ToList();
+            foreach (var group in groups)
+            {
+                string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+                var itemIds = await FactibilityRepository
+                .GetNextItemIdBatchAsync(counters, 1, group.Count);
+                var process = new BatchProcess
+                {
+                    batch_id = batchId,
+                    transaction_id = Guid.NewGuid().ToString(),
+                    job_type_id = 1,
+                    size = group.Count,
+                    status = "pending",
+                    attempts = 0,
+                    created_at = DateTime.UtcNow,
+                    updated_at = DateTime.UtcNow,
+                    ready_at = DateTime.UtcNow
+                };
+
+                // ---- ITEMS (varios detalles asociados al mismo Kind)
+                var detalle = group.Select((f, index) => new BatchDetail
+                {
+                    job_type_id = 1,
+                    item_id = itemIds[index],
+                    batch_id = batchId,
+                    status = "pending",
+                    attempts = 0,
+                    next_attempt_at = DateTime.UtcNow,
+                    lease = null,
+                    payload = new Payload
+                    {
+                        InIdSimulator = f.InIdSimulacion,
+                        InIdResultadoAsignacion = f.InIdResultadoAsignacionCliente,
+                        InIdTipoTecnologia = f.InIdTipoTecnologia,
+                        InIdServicio = f.InIdServicio,
+                        VcNombreServicio = f.VcNombreServicio,
+                        VcAlias = f.VcAlias,
+                        DeLatitud = f.DeLatitud,
+                        DeLongitud = f.DeLongitud,
+                        VcUsuarioCreacion = f.VcUsuarioCreacion,
+                        BiEsProvincia = f.BiEsProvincia,
+                        VcMedioFisico = f.VcMedioFisico,
+                        VcNombreProvincia = f.VcNombreProvincia,
+                        InTieneHilo = f.InTieneHilo,
+                        InTipoInstalacion = f.InTipoInstalacion,
+                        VcTicketReenvio = f.VcTicketReenvio,
+                        VcRazonSocial = f.VcRazonSocial,
+                        VcNumeroDocumento  = f.VcNumeroDocumento
+                    },
+                    created_at = DateTime.UtcNow,
+                    updated_at = DateTime.UtcNow
+                }).ToList();
+
+                // ---- Inserciones en Mongo
+                await _collection.InsertOneAsync(process);
+                await _collectionItem.InsertManyAsync(detalle);
+            }
+
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateFactibility, ex);
         }
     }
 }
