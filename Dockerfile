@@ -34,6 +34,4 @@ COPY --chown=app:app --from=build /out ./
 USER app
 
 EXPOSE 8080
-ENV ASPNETCORE_URLS=http://+:8080
-ENV DOTNET_ENVIRONMENT=Development
 ENTRYPOINT ["dotnet", "api.dll"]

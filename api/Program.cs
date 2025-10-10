@@ -82,11 +82,11 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddApplicationServices();
 
 // Configurar WinMiddleware para logging estructurado
-builder.Services.AddWinMiddleware("ms.on.customerservice.d", builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Local"));
+builder.Services.AddWinMiddleware("ms.on.bss.customerservice.d", builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Local") || builder.Environment.IsEnvironment("Staging") || builder.Environment.IsEnvironment("Production"));
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local"))
+if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local") || builder.Environment.IsEnvironment("Staging") || builder.Environment.IsEnvironment("Production"))
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
