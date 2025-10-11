@@ -1,6 +1,7 @@
 ﻿using lib.on.middleware.Models;
 using Domain.Entities;
 using Application.DTO.Factibility;
+using domain.Entities.Factibility;
 namespace Application.Services;
 
 public interface IFactibilityService
@@ -11,4 +12,5 @@ public interface IFactibilityService
     Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request);
     Task<OperationResult> UpdateFactibilityResponseGponAsync(FactibilityUpdateGpon request);
     Task<OperationResult> UpdateFactibilityResponseOpticoreAsync(FactibilityUpdateOpticore request);
+    Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request);
 }

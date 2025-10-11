@@ -8,4 +8,5 @@ public class FactibilityUpdateOpticore
     public decimal? DeCosto { get; set; }
     public decimal? DeTipoCambio { get; set; }
     public string VcObservacion { get; set; } = String.Empty;
+    public string VcUsuarioRespuesta { get; set; } = String.Empty;
 }
