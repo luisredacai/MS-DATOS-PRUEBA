@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using domain.Entities.Factibility;
+using Domain.Entities;
 
 namespace Domain.RepositoriesInterfaces;
 
@@ -10,4 +11,5 @@ public interface IFactibilityRepository
     Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request);
     Task<OperationResult> UpdateFactibilityResponseGponAsync(FactibilityUpdateGpon request);
     Task<OperationResult> UpdateFactibilityResponseOpticoreAsync(FactibilityUpdateOpticore request);
+    Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request);
 }

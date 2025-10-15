@@ -467,6 +467,7 @@ packer_cache/
 
 # Local development
 local.settings.json
+appsettings.Local.json
 
 # API Keys and Secrets (never commit these!)
 *.key

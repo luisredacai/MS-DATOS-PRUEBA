@@ -3,6 +3,7 @@ using lib.on.middleware.Models;
 using Domain.RepositoriesInterfaces;
 using Domain.Entities;
 using AutoMapper;
+using domain.Entities.Factibility;
 
 namespace Application.Services;
 
@@ -54,5 +55,8 @@ public class FactibilityService : IFactibilityService
         var (feasibilities, totalRecords) = await factibilityRepository.GetFeasibilitiesPending(request);
         return feasibilities;
     }
-
+    public async Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request)
+    {
+        return await factibilityRepository.CreateForwardingFactibilityAsync(request);
+    }
 }

@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System;
 using System.Text.Json.Nodes;
+using domain.Entities.Factibility;
 
 namespace Controllers;
 
@@ -66,6 +67,14 @@ public class FactibilityController : ControllerBase
     public async Task<IActionResult> UpdateFactibilityResponseOpticore([FromBody] FactibilityUpdateOpticore request)
     {
         var result = await factibilityService.UpdateFactibilityResponseOpticoreAsync(request);
+        return StatusCode(201, result);
+    }
+    [AllowAnonymous]
+    [HttpPost("create-forwarding-factibility")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateForwardingFactibility([FromBody] FactibilityForwardingRequestDto request)
+    {
+        var result = await factibilityService.CreateForwardingFactibilityAsync(request);
         return StatusCode(201, result);
     }
 }
