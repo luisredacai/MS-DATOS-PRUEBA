@@ -42,7 +42,7 @@ public sealed class ClientAddressController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> CreateAddress([FromBody] AddressCreate request)
     {
-        var result = await addressService.CreateAddressAsync(request);
+        OperationResult result = await addressService.CreateAddressAsync(request);
         return StatusCode(201, result);
     }
 
@@ -53,7 +53,7 @@ public sealed class ClientAddressController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> UpdateAddress([FromBody] AddressUpdate request)
     {
-        var result = await addressService.UpdateAddressAsync(request);
+        OperationResult result = await addressService.UpdateAddressAsync(request);
         return Ok(result);
     }
 
@@ -63,7 +63,7 @@ public sealed class ClientAddressController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteAddress([FromBody] AddressDelete request)
     {
-        var result = await addressService.DeleteAddressAsync(request);
+        OperationResult result = await addressService.DeleteAddressAsync(request);
         return Ok(result);
     }
 }

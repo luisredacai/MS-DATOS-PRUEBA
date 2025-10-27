@@ -6,7 +6,7 @@ namespace Domain.RepositoriesInterfaces;
 
 public interface IPhoneRepository
 {
-    Task<(List<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter);
+    Task<(IEnumerable<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter);
     Task<OperationResult> CreatePhoneAsync(PhoneCreate request);
     Task<OperationResult> DeletePhoneAsync(PhoneDelete request);
 }

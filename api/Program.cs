@@ -8,7 +8,7 @@ using System.Text;
 using lib.on.middleware.Extensions;
 using lib.on.middleware.Middleware;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Configuración específica para solucionar el bug de .NET 9
 AppContext.SetSwitch("Microsoft.AspNetCore.Mvc.ApiExplorer.EnableEnhancedModelMetadata", true);
@@ -84,7 +84,7 @@ builder.Services.AddApplicationServices();
 // Configurar WinMiddleware para logging estructurado
 builder.Services.AddWinMiddleware("ms.on.bss.customerservice.d", builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Local") || builder.Environment.IsEnvironment("Staging") || builder.Environment.IsEnvironment("Production"));
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local") || builder.Environment.IsEnvironment("Staging") || builder.Environment.IsEnvironment("Production"))
 {

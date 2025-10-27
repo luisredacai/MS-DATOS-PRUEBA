@@ -35,7 +35,7 @@ public class PhoneController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> CreatePhone([FromBody] PhoneCreate request)
     {
-        var result = await phoneService.CreatePhoneAsync(request);
+        OperationResult result = await phoneService.CreatePhoneAsync(request);
         return StatusCode(201, result);
     }
 
@@ -45,7 +45,7 @@ public class PhoneController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeletePhone([FromBody] PhoneDelete request)
     {
-        var result = await phoneService.DeletePhoneAsync(request);
+        OperationResult result = await phoneService.DeletePhoneAsync(request);
         return Ok(result);
     }
 }

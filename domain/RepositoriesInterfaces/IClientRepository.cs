@@ -6,7 +6,7 @@ namespace Domain.RepositoriesInterfaces;
 
 public interface IClientRepository
 {
-    Task<(List<ClientDetail> clients, int totalRecords)> GetClientsListAsync(ClientFilter filter);
+    Task<(IEnumerable<ClientDetail> clients, int totalRecords)> GetClientsListAsync(ClientFilter filter);
     Task<OperationResult> CreateClientAsync(Client client);
     Task<OperationResult> UpdateClientAsync(Client client);
     Task<ClientDetail?> GetClientByIdAsync(ClientFilter filter);

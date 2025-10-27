@@ -7,7 +7,7 @@ namespace Application.Services;
 public interface IFactibilityService
 {
     Task<PaginatedResponse<FactibilityList>> GetFeasibilitiesBySimulatorIdAsync(FactibilityByIdSimulatorFilterRequestDto filter);
-    Task<List<FactibilityListPending>>GetFeasibilitiesPending(FactibilityCreate filter);
+    Task<IEnumerable<FactibilityListPending>> GetFeasibilitiesPending(FactibilityCreate filter);
     Task<OperationResult> CreateFactibilityAsync(FactibilityCreate request);
     Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request);
     Task<OperationResult> UpdateFactibilityResponseGponAsync(FactibilityUpdateGpon request);

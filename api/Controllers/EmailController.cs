@@ -35,7 +35,7 @@ public class EmailController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> CreateEmail([FromBody] EmailCreate request)
     {
-        var result = await emailService.CreateEmailAsync(request);
+        OperationResult result = await emailService.CreateEmailAsync(request);
         return StatusCode(201, result);
     }
 
@@ -45,7 +45,7 @@ public class EmailController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteEmail([FromBody] EmailDelete request)
     {
-        var result = await emailService.DeleteEmailAsync(request);
+        OperationResult result = await emailService.DeleteEmailAsync(request);
         return Ok(result);
     }
 }

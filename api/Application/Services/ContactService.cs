@@ -19,32 +19,34 @@ public class ContactService : IContactService
 
     public async Task<PaginatedResponse<ContactList>> GetContactsByClientIdAsync(ContactFilterRequestDto filter)
     {
-        var domainFilter = new ContactFilter
+        ContactFilter domainFilter = new ContactFilter
         {
             idCliente = filter.idCliente,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (contacts, totalRecords) = await contactRepository.GetContactsByClientIdAsync(domainFilter);
+        (IEnumerable<ContactList> contacts, int totalRecords) = await contactRepository.GetContactsByClientIdAsync(domainFilter);
+        List<ContactList> contactList = contacts?.ToList() ?? new List<ContactList>();
         return new PaginatedResponse<ContactList>
         {
-            List = contacts,
+            List = contactList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }
 
     public async Task<PaginatedResponse<ContactByIdList>> GetContactsByIdAsync(ContactByIdFilterRequestDto filter)
     {
-        var domainFilter = new ContactByIdFilter
+        ContactByIdFilter domainFilter = new ContactByIdFilter
         {
             idContacto = filter.idContacto,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (contacts, totalRecords) = await contactRepository.GetContactsByIdAsync(domainFilter);
+        (IEnumerable<ContactByIdList> contacts, int totalRecords) = await contactRepository.GetContactsByIdAsync(domainFilter);
+        List<ContactByIdList> contactList = contacts?.ToList() ?? new List<ContactByIdList>();
         return new PaginatedResponse<ContactByIdList>
         {
-            List = contacts,
+            List = contactList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }

@@ -30,13 +30,13 @@ public class DapperWrapper : IDapperWrapper
 
     public async Task<(IEnumerable<T1> first, IEnumerable<T2> second)> QueryMultipleAsync<T1, T2>(string storedProcedure, object? parameters = null)
     {
-        using var connection = await GetSqlConnectionAsync();
-        var firstResult = new List<T1>();
-        var secondResult = new List<T2>();
+        using SqlConnection connection = await GetSqlConnectionAsync();
+        List<T1> firstResult = new List<T1>();
+        List<T2> secondResult = new List<T2>();
 
         try
         {
-            using var multi = await connection.QueryMultipleAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
+            using SqlMapper.GridReader multi = await connection.QueryMultipleAsync(storedProcedure, parameters, commandType: CommandType.StoredProcedure);
 
             // Intentar leer el primer conjunto de resultados si está disponible
             if (!multi.IsConsumed)

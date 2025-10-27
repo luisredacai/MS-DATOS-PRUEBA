@@ -18,19 +18,19 @@ public sealed class PhoneRepository : IPhoneRepository
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
-    public async Task<(List<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter)
+    public async Task<(IEnumerable<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<PhoneList> phones, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<PhoneList, int>(PhoneStore.SpPhoneByContactId, parameters);
 
-            return (phones?.ToList() ?? new List<PhoneList>(), countResult?.FirstOrDefault() ?? 0);
+            return (phones ?? Enumerable.Empty<PhoneList>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -43,7 +43,7 @@ public sealed class PhoneRepository : IPhoneRepository
         ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrEmpty(request.numeroTelefono);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             request.numeroTelefono,
             request.idTipoTelefono,
             request.estado,
@@ -51,11 +51,11 @@ public sealed class PhoneRepository : IPhoneRepository
             request.idContacto
         );
         
-        var parameters = new { parametros, indice = Indexes.Index50 };
+        object parameters = new { parametros, indice = Indexes.Index50 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -68,12 +68,12 @@ public sealed class PhoneRepository : IPhoneRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var parametros = StoredProcedureUtil.FormatParameters(request.idTelefono, request.usuarioModificacion);
-        var parameters = new { parametros, indice = Indexes.Index60 };
+        string parametros = StoredProcedureUtil.FormatParameters(request.idTelefono, request.usuarioModificacion);
+        object parameters = new { parametros, indice = Indexes.Index60 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)

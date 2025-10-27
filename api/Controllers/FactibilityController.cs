@@ -40,7 +40,7 @@ public class FactibilityController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> CreateFactibility([FromBody] FactibilityCreate request)
     {
-        var result = await factibilityService.CreateFactibilityAsync(request);
+        OperationResult result = await factibilityService.CreateFactibilityAsync(request);
         return StatusCode(201, result);
     }
 
@@ -49,7 +49,7 @@ public class FactibilityController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateTicketFactibility([FromBody] FactibilityUpdateTicket request)
     {
-        var result = await factibilityService.UpdateTicketFactibilityAsync(request);
+        OperationResult result = await factibilityService.UpdateTicketFactibilityAsync(request);
         return StatusCode(201, result);
     }
 
@@ -58,23 +58,25 @@ public class FactibilityController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateFactibilityResponseGpon([FromBody] FactibilityUpdateGpon request)
     {
-        var result = await factibilityService.UpdateFactibilityResponseGponAsync(request);
+        OperationResult result = await factibilityService.UpdateFactibilityResponseGponAsync(request);
         return StatusCode(201, result);
     }
+    
     [AllowAnonymous]
     [HttpPut("update-response-opticore")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> UpdateFactibilityResponseOpticore([FromBody] FactibilityUpdateOpticore request)
     {
-        var result = await factibilityService.UpdateFactibilityResponseOpticoreAsync(request);
+        OperationResult result = await factibilityService.UpdateFactibilityResponseOpticoreAsync(request);
         return StatusCode(201, result);
     }
+    
     [AllowAnonymous]
     [HttpPost("create-forwarding-factibility")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> CreateForwardingFactibility([FromBody] FactibilityForwardingRequestDto request)
     {
-        var result = await factibilityService.CreateForwardingFactibilityAsync(request);
+        OperationResult result = await factibilityService.CreateForwardingFactibilityAsync(request);
         return StatusCode(201, result);
     }
 }

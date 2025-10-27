@@ -44,7 +44,7 @@ public class ContactController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> CreateContact([FromBody] ContactCreate request)
     {
-        var result = await contactService.CreateContactAsync(request);
+        OperationResult result = await contactService.CreateContactAsync(request);
         return StatusCode(201, result);
     }
 
@@ -55,7 +55,7 @@ public class ContactController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> UpdateContact([FromBody] ContactUpdate request)
     {
-        var result = await contactService.UpdateContactAsync(request);
+        OperationResult result = await contactService.UpdateContactAsync(request);
         return Ok(result);
     }
 
@@ -65,7 +65,7 @@ public class ContactController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteContact([FromBody] ContactDelete request)
     {
-        var result = await contactService.DeleteContactAsync(request);
+        OperationResult result = await contactService.DeleteContactAsync(request);
         return Ok(result);
     }
 
@@ -74,7 +74,7 @@ public class ContactController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> UpdateContactAuthorized([FromBody] ContactAuthorized request)
     {
-        var result = await contactService.UpdateContactAuthorizedAsync(request);
+        OperationResult result = await contactService.UpdateContactAuthorizedAsync(request);
         return Ok(result);
     }
 }

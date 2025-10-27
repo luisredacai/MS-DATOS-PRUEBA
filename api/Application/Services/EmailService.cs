@@ -19,16 +19,17 @@ public class EmailService : IEmailService
 
     public async Task<PaginatedResponse<EmailList>> GetEmailsByContactIdAsync(EmailByContactFilterRequestDto filter)
     {
-        var domainFilter = new EmailByContactFilter
+        EmailByContactFilter domainFilter = new EmailByContactFilter
         {
             idContacto = filter.idContacto,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (emails, totalRecords) = await emailRepository.GetEmailsByContactIdAsync(domainFilter);
+        (IEnumerable<EmailList> emails, int totalRecords) = await emailRepository.GetEmailsByContactIdAsync(domainFilter);
+        List<EmailList> emailList = emails?.ToList() ?? new List<EmailList>();
         return new PaginatedResponse<EmailList>
         {
-            List = emails,
+            List = emailList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }

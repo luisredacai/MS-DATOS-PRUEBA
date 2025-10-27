@@ -6,7 +6,7 @@ namespace Domain.RepositoriesInterfaces;
 
 public interface IEmailRepository
 {
-    Task<(List<EmailList> emails, int totalRecords)> GetEmailsByContactIdAsync(EmailByContactFilter filter);
+    Task<(IEnumerable<EmailList> emails, int totalRecords)> GetEmailsByContactIdAsync(EmailByContactFilter filter);
     Task<OperationResult> CreateEmailAsync(EmailCreate request);
     Task<OperationResult> DeleteEmailAsync(EmailDelete request);
 }

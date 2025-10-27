@@ -17,11 +17,11 @@ public sealed class ClientRepository : IClientRepository
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
-    public async Task<(List<ClientDetail> clients, int totalRecords)> GetClientsListAsync(ClientFilter filter)
+    public async Task<(IEnumerable<ClientDetail> clients, int totalRecords)> GetClientsListAsync(ClientFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             filter.numeroDocumento ?? "",
             filter.razonSocial ?? "",
             filter.idTerritorio?.ToString() ?? "",
@@ -33,14 +33,14 @@ public sealed class ClientRepository : IClientRepository
             filter.correoUsuario?.ToString() ?? ""
         );
 
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<ClientDetail> clients, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<ClientDetail, int>(ClientStore.SpFilterClient, parameters);
 
-            return (clients?.ToList() ?? new List<ClientDetail>(), countResult?.FirstOrDefault() ?? 0);
+            return (clients ?? Enumerable.Empty<ClientDetail>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -50,14 +50,14 @@ public sealed class ClientRepository : IClientRepository
 
     public async Task<ClientDetail?> GetClientByIdAsync(ClientFilter filter)
     {
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             filter.idCliente
         );
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<ClientDetail>(ClientStore.SpClientSearchById, parameters);
+            IEnumerable<ClientDetail> result = await dapperWrapper.QueryAsync<ClientDetail>(ClientStore.SpClientSearchById, parameters);
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
@@ -72,7 +72,7 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
         ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             client.idTipoDocumento,
             client.numeroDocumento,
             client.razonSocial,
@@ -86,11 +86,11 @@ public sealed class ClientRepository : IClientRepository
             client.usuarioCreacion
         );
 
-        var parameters = new { parametros, indice = Indexes.Index10 };
+        object parameters = new { parametros, indice = Indexes.Index10 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -105,7 +105,7 @@ public sealed class ClientRepository : IClientRepository
         ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
         ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             client.idCliente,
             client.idTipoDocumento,
             client.numeroDocumento,
@@ -120,11 +120,11 @@ public sealed class ClientRepository : IClientRepository
             client.usuarioModificacion
         );
 
-        var parameters = new { parametros, indice = Indexes.Index20 };
+        object parameters = new { parametros, indice = Indexes.Index20 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -137,12 +137,12 @@ public sealed class ClientRepository : IClientRepository
     {
         ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
 
-        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        string parametros = StoredProcedureUtil.FormatParameters(numeroDocumento);
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<ClientValidation>(ClientStore.SpValidateClient, parameters);
+            IEnumerable<ClientValidation> result = await dapperWrapper.QueryAsync<ClientValidation>(ClientStore.SpValidateClient, parameters);
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
@@ -155,12 +155,12 @@ public sealed class ClientRepository : IClientRepository
     {
         ArgumentException.ThrowIfNullOrEmpty(numeroDocumento);
 
-        var parametros = StoredProcedureUtil.FormatParameters(numeroDocumento, idEstadoCliente, usuarioModificacion);
-        var parameters = new { parametros, indice = Indexes.Index30 };
+        string parametros = StoredProcedureUtil.FormatParameters(numeroDocumento, idEstadoCliente, usuarioModificacion);
+        object parameters = new { parametros, indice = Indexes.Index30 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ClientStore.SpClient, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
