@@ -1,10 +1,10 @@
-using domain.Common;
-using domain.Entities;
-using domain.RepositoriesInterfaces;
-using infrastructure.Persistence;
-using infrastructure.Utils;
 using infrastructure.Exceptions;
 using static infrastructure.Utils.StoredProcedureNames;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using domain.Common;
+using infrastructure.Persistence;
+using infrastructure.Utils;
 
 namespace infrastructure.Repositories;
 
