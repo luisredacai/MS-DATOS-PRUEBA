@@ -1,10 +1,10 @@
-using Domain.Entities;
-using Application.DTO.Phone;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
 using AutoMapper;
+using api.Application.DTO.Phone;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class PhoneService : IPhoneService
 {

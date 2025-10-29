@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
-using domain.ServicesDomain;
+using domain.DomainInterfaces;
 
-namespace Infrastructure.Services;
+namespace infrastructure.DomainServices;
 
 public class CurrentUserService : ICurrentUserService
 {

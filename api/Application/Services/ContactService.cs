@@ -1,10 +1,10 @@
-using Domain.Entities;
-using Application.DTO.Contact;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
 using AutoMapper;
+using api.Application.DTO.Contact;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class ContactService : IContactService
 {

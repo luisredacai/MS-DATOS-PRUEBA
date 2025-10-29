@@ -1,17 +1,16 @@
 ﻿using System.Diagnostics.Metrics;
 using System.Text.Json;
 using System.Transactions;
-using domain.Entities.Factibility;
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Exceptions;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
+using domain.Common;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+using infrastructure.Exceptions;
 using MongoDB.Driver;
-using static Infrastructure.Utils.StoredProcedureNames;
+using static infrastructure.Utils.StoredProcedureNames;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class FactibilityRepository : IFactibilityRepository
 {
@@ -91,8 +90,8 @@ public sealed class FactibilityRepository : IFactibilityRepository
             foreach (List<FactibilityListPending> group in groups)
             {
                 string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-                List<int> itemIds = await FactibilityRepository
-                .GetNextItemIdBatchAsync(counters, 1, group.Count);
+                List<int> itemIds = await
+                GetNextItemIdBatchAsync(counters, 1, group.Count);
                 BatchProcess process = new BatchProcess
                 {
                     batch_id = batchId,
@@ -181,7 +180,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
         string key = $"item_id:{jobTypeId}";
 
         // 🔹 Siempre redondeamos a múltiplos de 10 (ej. si pides 3, reservamos 10; si pides 12, reservamos 20)
-        int batchSize = ((requestedSize + 9) / 10) * 10;
+        int batchSize = (requestedSize + 9) / 10 * 10;
 
         FilterDefinition<Counter> filter = Builders<Counter>.Filter.Eq(c => c._id, key);
         UpdateDefinition<Counter> update = Builders<Counter>.Update.Inc(c => c.seq, batchSize);
@@ -313,8 +312,8 @@ public sealed class FactibilityRepository : IFactibilityRepository
             foreach (List<FactibilityListPending> group in groups)
             {
                 string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-                List<int> itemIds = await FactibilityRepository
-                .GetNextItemIdBatchAsync(counters, 1, group.Count);
+                List<int> itemIds = await
+                GetNextItemIdBatchAsync(counters, 1, group.Count);
                 BatchProcess process = new BatchProcess
                 {
                     batch_id = batchId,

@@ -1,10 +1,10 @@
-using Application.DTO.Client;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
-using Domain.Entities;
 using AutoMapper;
+using api.Application.DTO.Client;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class ClientService : IClientService
 {

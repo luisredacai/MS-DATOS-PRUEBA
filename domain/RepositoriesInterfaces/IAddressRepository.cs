@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Domain.Entities;
+using domain.Entities;
 
-namespace Domain.RepositoriesInterfaces;
+namespace domain.RepositoriesInterfaces;
 
 public interface IAddressRepository
 {

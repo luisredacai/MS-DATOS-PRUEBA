@@ -1,7 +1,7 @@
 ﻿using MongoDB.Driver;
 using Microsoft.Extensions.Configuration;
 
-namespace Infrastructure.Persistence;
+namespace infrastructure.Persistence;
 
 public class MongoWrapper : IMongoWrapper
 {

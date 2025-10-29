@@ -1,12 +1,12 @@
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
-using Infrastructure.Exceptions;
-using static Infrastructure.Utils.StoredProcedureNames;
+using infrastructure.Exceptions;
+using static infrastructure.Utils.StoredProcedureNames;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using domain.Common;
+using infrastructure.Persistence;
+using infrastructure.Utils;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class ClientRepository : IClientRepository
 {

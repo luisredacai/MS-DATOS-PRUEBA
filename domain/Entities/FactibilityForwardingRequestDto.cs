@@ -1,4 +1,4 @@
-﻿namespace domain.Entities.Factibility;
+﻿namespace domain.Entities;
 
 public class FactibilityForwardingRequestDto
 {

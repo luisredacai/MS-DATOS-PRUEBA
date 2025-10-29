@@ -1,17 +1,16 @@
-﻿using Application.DTO.Factibility;
-using Application.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using lib.on.middleware.Models;
-using Domain.Entities;
 using System.Net;
 using System.Text;
 using System.Text.Json;
 using System;
 using System.Text.Json.Nodes;
-using domain.Entities.Factibility;
+using api.Application.Services;
+using api.Application.DTO.Factibility;
+using domain.Entities;
 
-namespace Controllers;
+namespace api.Controllers;
 
 [ApiController]
 [Route("api/ms-on-bss-customerservice-d/factibility")]

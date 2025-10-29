@@ -1,11 +1,11 @@
-using Application.Services;
-using Infrastructure.Services;
-using Infrastructure.Repositories;
-using Infrastructure.Persistence;
-using domain.ServicesDomain;
-using Domain.RepositoriesInterfaces;
+using api.Application.Services;
+using domain.RepositoriesInterfaces;
+using domain.DomainInterfaces;
+using infrastructure.DomainServices;
+using infrastructure.Repositories;
+using infrastructure.Persistence;
 
-namespace Extensions;
+namespace api.Extensions;
 
 public static class ServiceCollectionExtensions
 {

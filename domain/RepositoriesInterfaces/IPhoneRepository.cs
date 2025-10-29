@@ -1,8 +1,8 @@
 using System.Threading.Tasks;
 using System.Collections.Generic;
-using Domain.Entities;
+using domain.Entities;
 
-namespace Domain.RepositoriesInterfaces;
+namespace domain.RepositoriesInterfaces;
 
 public interface IPhoneRepository
 {

@@ -1,13 +1,13 @@
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Exceptions;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
+using domain.Common;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+using infrastructure.Exceptions;
 using System;
-using static Infrastructure.Utils.StoredProcedureNames;
+using static infrastructure.Utils.StoredProcedureNames;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class PhoneRepository : IPhoneRepository
 {

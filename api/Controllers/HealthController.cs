@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Controllers;
+namespace api.Controllers;
 
 [ApiController]
 [Route("api/ms-on-bss-customerservice-d/health")]

@@ -1,10 +1,10 @@
-using Application.DTO.Address;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
-using Domain.Entities;
 using AutoMapper;
+using api.Application.DTO.Address;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class AddressService : IAddressService
 {

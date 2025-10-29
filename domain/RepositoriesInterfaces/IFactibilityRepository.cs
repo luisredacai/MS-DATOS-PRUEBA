@@ -1,7 +1,6 @@
-﻿using domain.Entities.Factibility;
-using Domain.Entities;
+﻿using domain.Entities;
 
-namespace Domain.RepositoriesInterfaces;
+namespace domain.RepositoriesInterfaces;
 
 public interface IFactibilityRepository
 {

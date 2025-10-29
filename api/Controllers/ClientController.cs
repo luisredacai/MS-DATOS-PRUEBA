@@ -1,11 +1,11 @@
-using Application.DTO.Client;
-using Domain.Entities;
-using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using lib.on.middleware.Models;
+using api.Application.Services;
+using api.Application.DTO.Client;
+using domain.Entities;
 
-namespace Controllers;
+namespace api.Controllers;
 
 [ApiController]
 [Route("api/ms-on-bss-customerservice-d/clients")]

@@ -1,4 +1,4 @@
-namespace Infrastructure.Utils;
+namespace infrastructure.Utils;
 
 public static class StoredProcedureNames
 {

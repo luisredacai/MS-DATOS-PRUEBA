@@ -1,8 +1,8 @@
-using Application.DTO.Address;
 using lib.on.middleware.Models;
-using Domain.Entities;
+using api.Application.DTO.Address;
+using domain.Entities;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public interface IAddressService
 {

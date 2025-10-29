@@ -1,11 +1,10 @@
-﻿using Application.DTO.Factibility;
-using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
-using Domain.Entities;
+﻿using lib.on.middleware.Models;
 using AutoMapper;
-using domain.Entities.Factibility;
+using api.Application.DTO.Factibility;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class FactibilityService : IFactibilityService
 {

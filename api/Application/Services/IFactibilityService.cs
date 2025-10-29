@@ -1,8 +1,7 @@
 ﻿using lib.on.middleware.Models;
-using Domain.Entities;
-using Application.DTO.Factibility;
-using domain.Entities.Factibility;
-namespace Application.Services;
+using api.Application.DTO.Factibility;
+using domain.Entities;
+namespace api.Application.Services;
 
 public interface IFactibilityService
 {

@@ -1,4 +1,4 @@
-namespace Domain.Common;
+namespace domain.Common;
 
 public static class OperationMessages
 {
