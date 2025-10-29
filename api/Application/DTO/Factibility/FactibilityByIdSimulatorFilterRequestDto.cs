@@ -1,4 +1,4 @@
-﻿namespace Application.DTO.Factibility;
+﻿namespace api.Application.DTO.Factibility;
 public class FactibilityByIdSimulatorFilterRequestDto
 {
     public int InIdSimulator { get; set; }

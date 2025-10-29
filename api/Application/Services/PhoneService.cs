@@ -1,10 +1,10 @@
-using Domain.Entities;
-using Application.DTO.Phone;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
 using AutoMapper;
+using api.Application.DTO.Phone;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class PhoneService : IPhoneService
 {
@@ -19,16 +19,17 @@ public class PhoneService : IPhoneService
 
     public async Task<PaginatedResponse<PhoneList>> GetPhonesByContactIdAsync(PhoneByContactFilterRequestDto filter)
     {
-        var domainFilter = new PhoneByContactFilter
+        PhoneByContactFilter domainFilter = new PhoneByContactFilter
         {
             idContacto = filter.idContacto,
             page = filter.page,
             pageSize = filter.pageSize
         };
-        var (phones, totalRecords) = await phoneRepository.GetPhonesByContactIdAsync(domainFilter);
+        (IEnumerable<PhoneList> phones, int totalRecords) = await phoneRepository.GetPhonesByContactIdAsync(domainFilter);
+        List<PhoneList> phoneList = phones?.ToList() ?? new List<PhoneList>();
         return new PaginatedResponse<PhoneList>
         {
-            List = phones,
+            List = phoneList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }

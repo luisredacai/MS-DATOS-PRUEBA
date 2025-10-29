@@ -1,4 +1,4 @@
-namespace Application.DTO.Phone;
+namespace api.Application.DTO.Phone;
 
 public class PhoneByContactFilterRequestDto
 {

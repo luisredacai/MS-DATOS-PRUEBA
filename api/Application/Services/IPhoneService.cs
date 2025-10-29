@@ -1,8 +1,8 @@
-using Domain.Entities;
-using Application.DTO.Phone;
 using lib.on.middleware.Models;
+using api.Application.DTO.Phone;
+using domain.Entities;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public interface IPhoneService
 {

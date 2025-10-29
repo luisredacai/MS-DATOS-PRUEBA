@@ -1,17 +1,16 @@
 ﻿using System.Diagnostics.Metrics;
 using System.Text.Json;
 using System.Transactions;
-using domain.Entities.Factibility;
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Exceptions;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
+using domain.Common;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+using infrastructure.Exceptions;
 using MongoDB.Driver;
-using static Infrastructure.Utils.StoredProcedureNames;
+using static infrastructure.Utils.StoredProcedureNames;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class FactibilityRepository : IFactibilityRepository
 {
@@ -31,7 +30,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
         counters = mongoWrapper.GetCollection<Counter>("counters");
     }
 
-    public async Task<(List<FactibilityList> feasibilities, int totalRecords)> GetFeasibilitiesBySimulatorIdAsync(FactibilityFilter filter)
+    public async Task<(IEnumerable<FactibilityList> feasibilities, int totalRecords)> GetFeasibilitiesBySimulatorIdAsync(FactibilityFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
@@ -48,7 +47,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
             (IEnumerable<FactibilityList> feasibilities, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<FactibilityList, int>(FactibilityStore.SpFeasibilitiesBySimulatorId, parameters);
 
-            return (feasibilities?.ToList() ?? new List<FactibilityList>(), countResult?.FirstOrDefault() ?? 0);
+            return (feasibilities ?? Enumerable.Empty<FactibilityList>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -62,13 +61,13 @@ public sealed class FactibilityRepository : IFactibilityRepository
         string parametros = StoredProcedureUtil.FormatParameters(
             request.InIdSimulator
         );
-        var parameters = new {
+        object parameters = new {
             parametros
         };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpCreateFactibility, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpCreateFactibility, parameters);
 
             (IEnumerable<FactibilityListPending> feasibilities, IEnumerable<int> countResult) =
               await dapperWrapper.QueryMultipleAsync<FactibilityListPending, int>(FactibilityStore.SpFeasibilitiesPending, parameters);
@@ -76,23 +75,24 @@ public sealed class FactibilityRepository : IFactibilityRepository
             if (!feasibilities.Any())
                 return OperationMessages.DefaultError;
 
-            var batchConfig = await _collectionConfig
+            BatchConfig? batchConfig = await _collectionConfig
            .Find(x => x.JobTypeId == 1) // o el que corresponda según request
            .FirstOrDefaultAsync();
 
             int lotSize = batchConfig?.Count ?? 10;
 
-            var groups = feasibilities
+            List<List<FactibilityListPending>> groups = feasibilities
             .Select((f, index) => new { f, index })
             .GroupBy(x => x.index / lotSize)
             .Select(g => g.Select(x => x.f).ToList())
             .ToList();
-            foreach (var group in groups)
+            
+            foreach (List<FactibilityListPending> group in groups)
             {
                 string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-                var itemIds = await FactibilityRepository
-                .GetNextItemIdBatchAsync(counters, 1, group.Count);
-                var process = new BatchProcess
+                List<int> itemIds = await
+                GetNextItemIdBatchAsync(counters, 1, group.Count);
+                BatchProcess process = new BatchProcess
                 {
                     batch_id = batchId,
                     transaction_id = Guid.NewGuid().ToString(), 
@@ -106,7 +106,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
                 };
 
                 // ---- ITEMS (varios detalles asociados al mismo Kind)
-                var detalle = group.Select((f, index) => new BatchDetail
+                List<BatchDetail> detalle = group.Select((f, index) => new BatchDetail
                 {
                     job_type_id = 1,
                     item_id = itemIds[index],
@@ -152,7 +152,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
         }
     }
 
-    public async Task<(List<FactibilityListPending> feasibilities, int totalRecords)> GetFeasibilitiesPending(FactibilityCreate filter)
+    public async Task<(IEnumerable<FactibilityListPending> feasibilities, int totalRecords)> GetFeasibilitiesPending(FactibilityCreate filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
@@ -166,7 +166,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
             (IEnumerable<FactibilityListPending> feasibilities, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<FactibilityListPending, int>(FactibilityStore.SpFeasibilitiesPending, parameters);
 
-            return (feasibilities?.ToList() ?? new List<FactibilityListPending>(), countResult?.FirstOrDefault() ?? 0);
+            return (feasibilities ?? Enumerable.Empty<FactibilityListPending>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -180,19 +180,19 @@ public sealed class FactibilityRepository : IFactibilityRepository
         string key = $"item_id:{jobTypeId}";
 
         // 🔹 Siempre redondeamos a múltiplos de 10 (ej. si pides 3, reservamos 10; si pides 12, reservamos 20)
-        int batchSize = ((requestedSize + 9) / 10) * 10;
+        int batchSize = (requestedSize + 9) / 10 * 10;
 
-        var filter = Builders<Counter>.Filter.Eq(c => c._id, key);
-        var update = Builders<Counter>.Update.Inc(c => c.seq, batchSize);
+        FilterDefinition<Counter> filter = Builders<Counter>.Filter.Eq(c => c._id, key);
+        UpdateDefinition<Counter> update = Builders<Counter>.Update.Inc(c => c.seq, batchSize);
 
-        var options = new FindOneAndUpdateOptions<Counter>
+        FindOneAndUpdateOptions<Counter> options = new FindOneAndUpdateOptions<Counter>
         {
             IsUpsert = true,
             ReturnDocument = ReturnDocument.After
         };
 
         // 🔹 Operación atómica en Mongo
-        var counter = await counters.FindOneAndUpdateAsync(filter, update, options);
+        Counter counter = await counters.FindOneAndUpdateAsync(filter, update, options);
 
         int lastSeq = counter.seq;
         int firstSeq = lastSeq - batchSize + 1;
@@ -200,6 +200,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
         // 🔹 Devolvemos toda la secuencia reservada
         return Enumerable.Range(firstSeq, batchSize).ToList();
     }
+    
     public async Task<OperationResult> UpdateTicketFactibilityAsync(FactibilityUpdateTicket request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -208,14 +209,14 @@ public sealed class FactibilityRepository : IFactibilityRepository
             request.InIdResultadoAsignacion,
             request.VcNumeroTicket
         );
-        var parameters = new
+        object parameters = new
         {
             parametros
         };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateTicketFactibility, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateTicketFactibility, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -223,6 +224,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
         }
     }
+    
     public async Task<OperationResult> UpdateFactibilityResponseGponAsync(FactibilityUpdateGpon request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -232,14 +234,14 @@ public sealed class FactibilityRepository : IFactibilityRepository
             request.VcEstadoFactibilidad,
             request.VcObservacion
         );
-        var parameters = new
+        object parameters = new
         {
             parametros
         };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateFactibilityResponseGpon, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateFactibilityResponseGpon, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -247,6 +249,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
         }
     }
+    
     public async Task<OperationResult> UpdateFactibilityResponseOpticoreAsync(FactibilityUpdateOpticore request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -259,14 +262,14 @@ public sealed class FactibilityRepository : IFactibilityRepository
             request.VcObservacion,
             request.VcUsuarioRespuesta
         );
-        var parameters = new
+        object parameters = new
         {
             parametros
         };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateFactibilityResponseOpticore, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpUpdateFactibilityResponseOpticore, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -274,18 +277,19 @@ public sealed class FactibilityRepository : IFactibilityRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
         }
     }
+    
     public async Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request)
     {
         ArgumentNullException.ThrowIfNull(request);
         string parametros = JsonSerializer.Serialize(request.Data);
-        var parameters = new
+        object parameters = new
         {
             parametros
         };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpCreateForwardingFactibility, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(FactibilityStore.SpCreateForwardingFactibility, parameters);
 
             (IEnumerable<FactibilityListPending> feasibilities, IEnumerable<int> countResult) =
               await dapperWrapper.QueryMultipleAsync<FactibilityListPending, int>(FactibilityStore.SpFeasibilitiesForwardingPending, parameters);
@@ -293,23 +297,24 @@ public sealed class FactibilityRepository : IFactibilityRepository
             if (!feasibilities.Any())
                 return OperationMessages.DefaultError;
 
-            var batchConfig = await _collectionConfig
+            BatchConfig? batchConfig = await _collectionConfig
            .Find(x => x.JobTypeId == 1) // o el que corresponda según request
            .FirstOrDefaultAsync();
 
             int lotSize = batchConfig?.Count ?? 10;
 
-            var groups = feasibilities
+            List<List<FactibilityListPending>> groups = feasibilities
             .Select((f, index) => new { f, index })
             .GroupBy(x => x.index / lotSize)
             .Select(g => g.Select(x => x.f).ToList())
             .ToList();
-            foreach (var group in groups)
+            
+            foreach (List<FactibilityListPending> group in groups)
             {
                 string batchId = "BATCH-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-                var itemIds = await FactibilityRepository
-                .GetNextItemIdBatchAsync(counters, 1, group.Count);
-                var process = new BatchProcess
+                List<int> itemIds = await
+                GetNextItemIdBatchAsync(counters, 1, group.Count);
+                BatchProcess process = new BatchProcess
                 {
                     batch_id = batchId,
                     transaction_id = Guid.NewGuid().ToString(),
@@ -323,7 +328,7 @@ public sealed class FactibilityRepository : IFactibilityRepository
                 };
 
                 // ---- ITEMS (varios detalles asociados al mismo Kind)
-                var detalle = group.Select((f, index) => new BatchDetail
+                List<BatchDetail> detalle = group.Select((f, index) => new BatchDetail
                 {
                     job_type_id = 1,
                     item_id = itemIds[index],

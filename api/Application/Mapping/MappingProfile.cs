@@ -1,8 +1,8 @@
 using AutoMapper;
-using Application.DTO.Client;
-using Domain.Entities;
+using api.Application.DTO.Client;
+using domain.Entities;
 
-namespace Application.Mapping;
+namespace api.Application.Mapping;
 
 public class MappingProfile : Profile
 {

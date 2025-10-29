@@ -1,9 +1,7 @@
-﻿
-
-using MongoDB.Bson;
+﻿using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace Domain.Entities
+namespace domain.Entities
 {
     public class BatchConfig
     {

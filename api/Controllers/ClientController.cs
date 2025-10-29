@@ -1,11 +1,11 @@
-using Application.DTO.Client;
-using Domain.Entities;
-using Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using lib.on.middleware.Models;
+using api.Application.Services;
+using api.Application.DTO.Client;
+using domain.Entities;
 
-namespace Controllers;
+namespace api.Controllers;
 
 [ApiController]
 [Route("api/ms-on-bss-customerservice-d/clients")]
@@ -36,7 +36,7 @@ public class ClientController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ListarClienteById([FromQuery] ClientFilterRequestDto request)
     {
-        var result = await clientService.GetClientByIdAsync(request);
+        ClientDetailListResponseDto? result = await clientService.GetClientByIdAsync(request);
         if (result == null)
             return NotFound();
         return Ok(result);
@@ -50,7 +50,7 @@ public class ClientController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> CrearClienteBss([FromBody] ClientRequestDto request)
     {
-        var result = await clientService.CreateClientAsync(request);
+        OperationResult result = await clientService.CreateClientAsync(request);
         return StatusCode(201, result);
     }
 
@@ -63,7 +63,7 @@ public class ClientController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> EditarClienteBss([FromBody] ClientUpdateRequestDto request)
     {
-        var result = await clientService.UpdateClientAsync(request);
+        OperationResult result = await clientService.UpdateClientAsync(request);
         return Ok(result);
     }
 
@@ -74,7 +74,7 @@ public class ClientController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ValidarCliente(string numeroDocumento)
     {
-        var result = await clientService.ValidateClientByNumeroDocumentoAsync(numeroDocumento);
+        ClientValidation? result = await clientService.ValidateClientByNumeroDocumentoAsync(numeroDocumento);
         if (result == null)
             return NotFound();
         return Ok(result);
@@ -86,7 +86,7 @@ public class ClientController : ControllerBase
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> RegistrarClientePotencial([FromBody] PotentialClientUpdateRequestDto request)
     {
-        var result = await clientService.UpdatePotentialClientAsync(request);
+        OperationResult result = await clientService.UpdatePotentialClientAsync(request);
         return Ok(result);
     }
 }

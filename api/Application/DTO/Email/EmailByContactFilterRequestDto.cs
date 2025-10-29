@@ -1,4 +1,4 @@
-namespace Application.DTO.Email;
+namespace api.Application.DTO.Email;
 
 public class EmailByContactFilterRequestDto
 {

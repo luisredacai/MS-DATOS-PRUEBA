@@ -1,6 +1,6 @@
 using System.Data;
 
-namespace Infrastructure.Persistence;
+namespace infrastructure.Persistence;
 
 public interface IDapperWrapper
 {

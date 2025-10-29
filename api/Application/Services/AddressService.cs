@@ -1,10 +1,10 @@
-using Application.DTO.Address;
 using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
-using Domain.Entities;
 using AutoMapper;
+using api.Application.DTO.Address;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class AddressService : IAddressService
 {
@@ -19,34 +19,36 @@ public class AddressService : IAddressService
 
     public async Task<PaginatedResponse<AddressList>> GetAddressesByClientIdAsync(AddressFilterRequestDto filter)
     {
-        var domainFilter = new AddressFilter
+        AddressFilter domainFilter = new AddressFilter
         {
             idCliente = filter.idCliente,
             page = filter.page,
             pageSize = filter.pageSize
         };
 
-        var (addresses, totalRecords) = await addressRepository.GetAddressesByClientIdAsync(domainFilter);
+        (IEnumerable<AddressList> addresses, int totalRecords) = await addressRepository.GetAddressesByClientIdAsync(domainFilter);
+        List<AddressList> addressList = addresses?.ToList() ?? new List<AddressList>();
         return new PaginatedResponse<AddressList>
         {
-            List = addresses,
+            List = addressList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }
 
     public async Task<PaginatedResponse<AddressByIdList>> GetAddressesByIdAsync(AddressByIdFilterRequestDto filter)
     {
-        var domainFilter = new AddressByIdFilter
+        AddressByIdFilter domainFilter = new AddressByIdFilter
         {
             idDireccion = filter.idDireccion,
             page = filter.page,
             pageSize = filter.pageSize
         };
 
-        var (addresses, totalRecords) = await addressRepository.GetAddressesByIdAsync(domainFilter);
+        (IEnumerable<AddressByIdList> addresses, int totalRecords) = await addressRepository.GetAddressesByIdAsync(domainFilter);
+        List<AddressByIdList> addressList = addresses?.ToList() ?? new List<AddressByIdList>();
         return new PaginatedResponse<AddressByIdList>
         {
-            List = addresses,
+            List = addressList,
             Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
         };
     }

@@ -1,8 +1,8 @@
-using Application.DTO.Client;
-using Domain.Entities;
+using api.Application.DTO.Client;
+using domain.Entities;
 using lib.on.middleware.Models;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public interface IClientService
 {

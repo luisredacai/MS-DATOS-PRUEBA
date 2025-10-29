@@ -1,11 +1,10 @@
-﻿using Application.DTO.Factibility;
-using lib.on.middleware.Models;
-using Domain.RepositoriesInterfaces;
-using Domain.Entities;
+﻿using lib.on.middleware.Models;
 using AutoMapper;
-using domain.Entities.Factibility;
+using api.Application.DTO.Factibility;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
 
-namespace Application.Services;
+namespace api.Application.Services;
 
 public class FactibilityService : IFactibilityService
 {
@@ -20,16 +19,17 @@ public class FactibilityService : IFactibilityService
 
     public async Task<PaginatedResponse<FactibilityList>> GetFeasibilitiesBySimulatorIdAsync(FactibilityByIdSimulatorFilterRequestDto filter)
     {
-        var domainFilter = new FactibilityFilter
+        FactibilityFilter domainFilter = new FactibilityFilter
         {
             InIdSimulator = filter.InIdSimulator,
             InIdTypeSimulator = filter.InIdTypeSimulator
         };
 
-        var (feasibilities, totalRecords) = await factibilityRepository.GetFeasibilitiesBySimulatorIdAsync(domainFilter);
+        (IEnumerable<FactibilityList> feasibilities, int totalRecords) = await factibilityRepository.GetFeasibilitiesBySimulatorIdAsync(domainFilter);
+        List<FactibilityList> feasList = feasibilities?.ToList() ?? new List<FactibilityList>();
         return new PaginatedResponse<FactibilityList>
         {
-            List = feasibilities,
+            List = feasList,
             Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
@@ -50,10 +50,11 @@ public class FactibilityService : IFactibilityService
     {
         return await factibilityRepository.UpdateFactibilityResponseOpticoreAsync(request);
     }
-    public async Task<List<FactibilityListPending>> GetFeasibilitiesPending(FactibilityCreate request)
+    public async Task<IEnumerable<FactibilityListPending>> GetFeasibilitiesPending(FactibilityCreate request)
     {
-        var (feasibilities, totalRecords) = await factibilityRepository.GetFeasibilitiesPending(request);
-        return feasibilities;
+        (IEnumerable<FactibilityListPending> feasibilities, int totalRecords) = await factibilityRepository.GetFeasibilitiesPending(request);
+        IEnumerable<FactibilityListPending> list = feasibilities ?? Enumerable.Empty<FactibilityListPending>();
+        return list;
     }
     public async Task<OperationResult> CreateForwardingFactibilityAsync(FactibilityForwardingRequestDto request)
     {

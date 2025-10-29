@@ -1,12 +1,12 @@
 using System.Threading.Tasks;
 using System.Collections.Generic;
-using Domain.Entities;
+using domain.Entities;
 
-namespace Domain.RepositoriesInterfaces;
+namespace domain.RepositoriesInterfaces;
 
 public interface IPhoneRepository
 {
-    Task<(List<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter);
+    Task<(IEnumerable<PhoneList> phones, int totalRecords)> GetPhonesByContactIdAsync(PhoneByContactFilter filter);
     Task<OperationResult> CreatePhoneAsync(PhoneCreate request);
     Task<OperationResult> DeletePhoneAsync(PhoneDelete request);
 }

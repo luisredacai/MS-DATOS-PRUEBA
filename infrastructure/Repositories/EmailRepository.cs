@@ -1,13 +1,13 @@
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Exceptions;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
+using domain.Common;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+using infrastructure.Exceptions;
 using System;
-using static Infrastructure.Utils.StoredProcedureNames;
+using static infrastructure.Utils.StoredProcedureNames;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class EmailRepository : IEmailRepository
 {
@@ -18,19 +18,19 @@ public sealed class EmailRepository : IEmailRepository
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
-    public async Task<(List<EmailList> emails, int totalRecords)> GetEmailsByContactIdAsync(EmailByContactFilter filter)
+    public async Task<(IEnumerable<EmailList> emails, int totalRecords)> GetEmailsByContactIdAsync(EmailByContactFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<EmailList> emails, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<EmailList, int>(EmailStore.SpEmailByContactId, parameters);
 
-            return (emails?.ToList() ?? new List<EmailList>(), countResult?.FirstOrDefault() ?? 0);
+            return (emails ?? Enumerable.Empty<EmailList>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -43,7 +43,7 @@ public sealed class EmailRepository : IEmailRepository
         ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrEmpty(request.direccionCorreo);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             request.direccionCorreo,
             request.idTipoCorreo,
             request.estado,
@@ -51,11 +51,11 @@ public sealed class EmailRepository : IEmailRepository
             request.idContacto
         );
 
-        var parameters = new { parametros, indice = Indexes.Index70 };
+        object parameters = new { parametros, indice = Indexes.Index70 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -68,12 +68,12 @@ public sealed class EmailRepository : IEmailRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var parametros = StoredProcedureUtil.FormatParameters(request.idCorreo, request.usuarioModificacion);
-        var parameters = new { parametros, indice = Indexes.Index80 };
+        string parametros = StoredProcedureUtil.FormatParameters(request.idCorreo, request.usuarioModificacion);
+        object parameters = new { parametros, indice = Indexes.Index80 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)

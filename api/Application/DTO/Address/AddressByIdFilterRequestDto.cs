@@ -1,4 +1,4 @@
-namespace Application.DTO.Address;
+namespace api.Application.DTO.Address;
 
 public class AddressByIdFilterRequestDto
 {

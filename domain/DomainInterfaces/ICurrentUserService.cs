@@ -1,4 +1,4 @@
-namespace domain.ServicesDomain;
+namespace domain.DomainInterfaces;
 
 public interface ICurrentUserService
 {

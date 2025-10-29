@@ -1,6 +1,6 @@
 ﻿using MongoDB.Driver;
 
-namespace Infrastructure.Persistence;
+namespace infrastructure.Persistence;
 
 public interface IMongoWrapper
 {

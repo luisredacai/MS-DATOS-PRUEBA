@@ -1,4 +1,4 @@
-namespace Domain.Entities;
+namespace domain.Entities;
 
 public class EmailDelete
 {

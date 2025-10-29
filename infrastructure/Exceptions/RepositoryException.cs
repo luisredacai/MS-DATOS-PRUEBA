@@ -1,4 +1,4 @@
-namespace Infrastructure.Exceptions;
+namespace infrastructure.Exceptions;
 
 public class RepositoryException : Exception
 {

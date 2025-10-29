@@ -1,12 +1,12 @@
-using Domain.Common;
-using Domain.Entities;
-using Domain.RepositoriesInterfaces;
-using Infrastructure.Exceptions;
-using Infrastructure.Persistence;
-using Infrastructure.Utils;
-using static Infrastructure.Utils.StoredProcedureNames;
+using domain.Common;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+using infrastructure.Exceptions;
+using static infrastructure.Utils.StoredProcedureNames;
 
-namespace Infrastructure.Repositories;
+namespace infrastructure.Repositories;
 
 public sealed class ContactRepository : IContactRepository
 {
@@ -17,23 +17,23 @@ public sealed class ContactRepository : IContactRepository
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
     }
 
-    public async Task<(List<ContactList> contacts, int totalRecords)> GetContactsByClientIdAsync(ContactFilter filter)
+    public async Task<(IEnumerable<ContactList> contacts, int totalRecords)> GetContactsByClientIdAsync(ContactFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             filter.idCliente,
             filter.page,
             filter.pageSize
         );
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<ContactList> contacts, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<ContactList, int>(ContactStore.SpContactByClientId, parameters);
 
-            return (contacts?.ToList() ?? new List<ContactList>(), countResult?.FirstOrDefault() ?? 0);
+            return (contacts ?? Enumerable.Empty<ContactList>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -41,19 +41,19 @@ public sealed class ContactRepository : IContactRepository
         }
     }
 
-    public async Task<(List<ContactByIdList> contacts, int totalRecords)> GetContactsByIdAsync(ContactByIdFilter filter)
+    public async Task<(IEnumerable<ContactByIdList> contacts, int totalRecords)> GetContactsByIdAsync(ContactByIdFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
-        var parameters = new { parametros, indice = Indexes.IndexNull };
+        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
         {
             (IEnumerable<ContactByIdList> contacts, IEnumerable<int> countResult) =
                 await dapperWrapper.QueryMultipleAsync<ContactByIdList, int>(ContactStore.SpContactById, parameters);
 
-            return (contacts?.ToList() ?? new List<ContactByIdList>(), countResult?.FirstOrDefault() ?? 0);
+            return (contacts ?? Enumerable.Empty<ContactByIdList>(), countResult?.FirstOrDefault() ?? 0);
         }
         catch (Exception ex)
         {
@@ -66,7 +66,7 @@ public sealed class ContactRepository : IContactRepository
         ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             request.idTipoContacto,
             request.idTipoCargo,
             request.idTipoDocumento,
@@ -82,11 +82,11 @@ public sealed class ContactRepository : IContactRepository
             request.estado
         );
 
-        var parameters = new { parametros, indice = Indexes.Index10 };
+        object parameters = new { parametros, indice = Indexes.Index10 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -100,7 +100,7 @@ public sealed class ContactRepository : IContactRepository
         ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             request.idContacto,
             request.idTipoContacto,
             request.idTipoCargo,
@@ -115,11 +115,11 @@ public sealed class ContactRepository : IContactRepository
             request.usuarioModificacion
         );
 
-        var parameters = new { parametros, indice = Indexes.Index20 };
+        object parameters = new { parametros, indice = Indexes.Index20 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -132,12 +132,12 @@ public sealed class ContactRepository : IContactRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var parametros = StoredProcedureUtil.FormatParameters(request.idContacto, request.usuarioModificacion);
-        var parameters = new { parametros, indice = Indexes.Index30 };
+        string parametros = StoredProcedureUtil.FormatParameters(request.idContacto, request.usuarioModificacion);
+        object parameters = new { parametros, indice = Indexes.Index30 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)
@@ -150,17 +150,17 @@ public sealed class ContactRepository : IContactRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var parametros = StoredProcedureUtil.FormatParameters(
+        string parametros = StoredProcedureUtil.FormatParameters(
             request.idContacto,
             request.esAutorizado,
             request.usuarioModificacion
         );
 
-        var parameters = new { parametros, indice = Indexes.Index40 };
+        object parameters = new { parametros, indice = Indexes.Index40 };
 
         try
         {
-            var result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ContactStore.SpContact, parameters);
             return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
         }
         catch (Exception ex)

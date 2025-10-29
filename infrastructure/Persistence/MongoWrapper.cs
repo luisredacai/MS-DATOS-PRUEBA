@@ -1,7 +1,7 @@
 ﻿using MongoDB.Driver;
 using Microsoft.Extensions.Configuration;
 
-namespace Infrastructure.Persistence;
+namespace infrastructure.Persistence;
 
 public class MongoWrapper : IMongoWrapper
 {
@@ -9,13 +9,13 @@ public class MongoWrapper : IMongoWrapper
 
     public MongoWrapper(IConfiguration configuration, string connectionStringKey = "MongoSettings:ConnectionString", string databaseKey = "MongoSettings:Database")
     {
-        var connectionString = configuration[connectionStringKey]
+        string connectionString = configuration[connectionStringKey]
                                ?? throw new InvalidOperationException($"Mongo connection string '{connectionStringKey}' not found.");
 
-        var databaseName = configuration[databaseKey]
+        string databaseName = configuration[databaseKey]
                            ?? throw new InvalidOperationException($"Mongo database name '{databaseKey}' not found.");
 
-        var client = new MongoClient(connectionString);
+        MongoClient client = new MongoClient(connectionString);
         _database = client.GetDatabase(databaseName);
     }
 

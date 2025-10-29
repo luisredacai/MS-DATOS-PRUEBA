@@ -1,4 +1,4 @@
-namespace Application.DTO.Client;
+namespace api.Application.DTO.Client;
 
 public class ClientUpdateRequestDto
 {
