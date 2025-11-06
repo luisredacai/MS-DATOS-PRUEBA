@@ -2,19 +2,21 @@ namespace domain.Entities;
 
 public class AddressUpdate
 {
-    public int idDireccion { get; set; }
-    public int idTipoDireccion { get; set; }
-    public int idTipoVia { get; set; }
-    public string nombreVia { get; set; } = string.Empty;
-    public string numeroVia { get; set; } = string.Empty;
-    public string piso { get; set; } = string.Empty;
-    public string numeroDpto { get; set; } = string.Empty;
-    public string manzana { get; set; } = string.Empty;
-    public string lote { get; set; } = string.Empty;
-    public int idUbigeo { get; set; }
-    public string referencia { get; set; } = string.Empty;
-    public decimal? latitud { get; set; }
-    public decimal? longitud { get; set; }
-    public int estado { get; set; }
-    public int usuarioModificacion { get; set; }
+    public int IdDireccion { get; set; }
+    public int IdTipoDireccion { get; set; }
+    public int IdTipoVia { get; set; }
+    public string Alias { get; set; } = string.Empty;
+    public string NombreDireccion { get; set; } = string.Empty;
+    public string NombreVia { get; set; } = string.Empty;
+    public string NumeroVia { get; set; } = string.Empty;
+    public string Piso { get; set; } = string.Empty;
+    public string NumeroDpto { get; set; } = string.Empty;
+    public string Manzana { get; set; } = string.Empty;
+    public string Lote { get; set; } = string.Empty;
+    public int IdUbigeo { get; set; }
+    public string Referencia { get; set; } = string.Empty;
+    public decimal? Latitud { get; set; }
+    public decimal? Longitud { get; set; }
+    public int Estado { get; set; }
+    public int UsuarioModificacion { get; set; }
 }

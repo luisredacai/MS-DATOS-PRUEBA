@@ -21,16 +21,16 @@ public class ContactService : IContactService
     {
         ContactFilter domainFilter = new ContactFilter
         {
-            idCliente = filter.idCliente,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdCliente = filter.IdCliente,
+            Page = filter.Page,
+            PageSize = filter.PageSize
         };
         (IEnumerable<ContactList> contacts, int totalRecords) = await contactRepository.GetContactsByClientIdAsync(domainFilter);
         List<ContactList> contactList = contacts?.ToList() ?? new List<ContactList>();
         return new PaginatedResponse<ContactList>
         {
             List = contactList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
 
@@ -38,16 +38,14 @@ public class ContactService : IContactService
     {
         ContactByIdFilter domainFilter = new ContactByIdFilter
         {
-            idContacto = filter.idContacto,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdContacto = filter.IdContacto
         };
         (IEnumerable<ContactByIdList> contacts, int totalRecords) = await contactRepository.GetContactsByIdAsync(domainFilter);
         List<ContactByIdList> contactList = contacts?.ToList() ?? new List<ContactByIdList>();
         return new PaginatedResponse<ContactByIdList>
         {
             List = contactList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords,1,1)
         };
     }
 

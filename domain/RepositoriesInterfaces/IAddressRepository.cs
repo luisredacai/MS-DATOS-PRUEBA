@@ -11,4 +11,5 @@ public interface IAddressRepository
     Task<OperationResult> CreateAddressAsync(AddressCreate request);
     Task<OperationResult> UpdateAddressAsync(AddressUpdate request);
     Task<OperationResult> DeleteAddressAsync(AddressDelete request);
+    Task<OperationResult> UpdateAddressFiscalAsync(AddressFiscal request);
 }

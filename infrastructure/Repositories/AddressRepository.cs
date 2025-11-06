@@ -22,9 +22,9 @@ public sealed class AddressRepository : IAddressRepository
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.idCliente,
-            filter.page,
-            filter.pageSize
+            filter.IdCliente,
+            filter.Page,
+            filter.PageSize
         );
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
@@ -46,9 +46,7 @@ public sealed class AddressRepository : IAddressRepository
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.idDireccion,
-            filter.page,
-            filter.pageSize
+            filter.IdDireccion
         );
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
@@ -70,22 +68,24 @@ public sealed class AddressRepository : IAddressRepository
         ArgumentNullException.ThrowIfNull(request);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.idTipoDireccion,
-            request.idTipoVia,
-            request.nombreVia,
-            request.numeroVia,
-            request.piso,
-            request.numeroDpto,
-            request.manzana,
-            request.lote,
-            request.idUbigeo,
-            request.referencia,
-            request.latitud,
-            request.longitud,
-            request.estado,
-            request.usuarioCreacion,
-            request.idCliente,
-            request.estadoDetalle
+            request.IdTipoDireccion,
+            request.IdTipoVia,
+            request.Alias,
+            request.NombreDireccion,
+            request.NombreVia,
+            request.NumeroVia,
+            request.Piso,
+            request.NumeroDpto,
+            request.Manzana,
+            request.Lote,
+            request.IdUbigeo,
+            request.Referencia,
+            request.Latitud,
+            request.Longitud,
+            request.Estado,
+            request.UsuarioCreacion,
+            request.IdCliente,
+            request.EstadoDetalle
         );
 
         object parameters = new { parametros, indice = Indexes.Index10 };
@@ -106,21 +106,23 @@ public sealed class AddressRepository : IAddressRepository
         ArgumentNullException.ThrowIfNull(request);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.idDireccion,
-            request.idTipoDireccion,
-            request.idTipoVia,
-            request.nombreVia,
-            request.numeroVia,
-            request.piso,
-            request.numeroDpto,
-            request.manzana,
-            request.lote,
-            request.idUbigeo,
-            request.referencia,
-            request.latitud,
-            request.longitud,
-            request.estado,
-            request.usuarioModificacion
+            request.IdDireccion,
+            request.IdTipoDireccion,
+            request.IdTipoVia,
+            request.Alias,
+            request.NombreDireccion,
+            request.NombreVia,
+            request.NumeroVia,
+            request.Piso,
+            request.NumeroDpto,
+            request.Manzana,
+            request.Lote,
+            request.IdUbigeo,
+            request.Referencia,
+            request.Latitud,
+            request.Longitud,
+            request.Estado,
+            request.UsuarioModificacion
         );
 
         object parameters = new { parametros, indice = Indexes.Index20 };
@@ -142,6 +144,24 @@ public sealed class AddressRepository : IAddressRepository
 
         string parametros = StoredProcedureUtil.FormatParameters(request.idDireccion, request.usuarioModificacion);
         object parameters = new { parametros, indice = Indexes.Index30 };
+
+        try
+        {
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(AddressStore.SpAddress, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteAddress, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateAddressFiscalAsync(AddressFiscal request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        string parametros = StoredProcedureUtil.FormatParameters(request.IdDireccion, request.Fiscal, request.UsuarioModificacion);
+        object parameters = new { parametros, indice = Indexes.Index40 };
 
         try
         {

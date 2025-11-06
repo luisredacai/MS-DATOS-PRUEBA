@@ -22,15 +22,15 @@ public sealed class ClientRepository : IClientRepository
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.numeroDocumento ?? "",
-            filter.razonSocial ?? "",
-            filter.idTerritorio?.ToString() ?? "",
-            filter.idEstadoCliente?.ToString() ?? "",
-            filter.idTipoCliente?.ToString() ?? "",
-            filter.idUsuario?.ToString() ?? "",
-            filter.page,
-            filter.size,
-            filter.correoUsuario?.ToString() ?? ""
+            filter.NumeroDocumento ?? "",
+            filter.RazonSocial ?? "",
+            filter.IdTerritorio?.ToString() ?? "",
+            filter.IdEstadoCliente?.ToString() ?? "",
+            filter.IdTipoCliente?.ToString() ?? "",
+            filter.IdUsuario?.ToString() ?? "",
+            filter.Page,
+            filter.Size,
+            filter.CorreoUsuario?.ToString() ?? ""
         );
 
         object parameters = new { parametros, indice = Indexes.IndexNull };
@@ -51,7 +51,7 @@ public sealed class ClientRepository : IClientRepository
     public async Task<ClientDetail?> GetClientByIdAsync(ClientFilter filter)
     {
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.idCliente
+            filter.IdCliente
         );
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
@@ -69,21 +69,21 @@ public sealed class ClientRepository : IClientRepository
     public async Task<OperationResult> CreateClientAsync(Client client)
     {
         ArgumentNullException.ThrowIfNull(client);
-        ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
-        ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
+        ArgumentException.ThrowIfNullOrEmpty(client.NumeroDocumento);
+        ArgumentException.ThrowIfNullOrEmpty(client.RazonSocial);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            client.idTipoDocumento,
-            client.numeroDocumento,
-            client.razonSocial,
-            client.nombreComercial,
-            client.idTipoCliente,
-            client.idSector,
-            client.idTerritorio,
-            client.idCategoria,
-            client.idEstadoCliente,
-            client.idGrupoEconomico,
-            client.usuarioCreacion
+            client.IdTipoDocumento,
+            client.NumeroDocumento,
+            client.RazonSocial,
+            client.NombreComercial,
+            client.IdTipoCliente,
+            client.IdSector,
+            client.IdTerritorio,
+            client.IdCategoria,
+            client.IdEstadoCliente,
+            client.IdGrupoEconomico,
+            client.UsuarioCreacion
         );
 
         object parameters = new { parametros, indice = Indexes.Index10 };
@@ -102,22 +102,22 @@ public sealed class ClientRepository : IClientRepository
     public async Task<OperationResult> UpdateClientAsync(Client client)
     {
         ArgumentNullException.ThrowIfNull(client);
-        ArgumentException.ThrowIfNullOrEmpty(client.numeroDocumento);
-        ArgumentException.ThrowIfNullOrEmpty(client.razonSocial);
+        ArgumentException.ThrowIfNullOrEmpty(client.NumeroDocumento);
+        ArgumentException.ThrowIfNullOrEmpty(client.RazonSocial);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            client.idCliente,
-            client.idTipoDocumento,
-            client.numeroDocumento,
-            client.razonSocial,
-            client.nombreComercial,
-            client.idTipoCliente,
-            client.idSector,
-            client.idTerritorio,
-            client.idCategoria,
-            client.idEstadoCliente,
-            client.idGrupoEconomico,
-            client.usuarioModificacion
+            client.IdCliente,
+            client.IdTipoDocumento,
+            client.NumeroDocumento,
+            client.RazonSocial,
+            client.NombreComercial,
+            client.IdTipoCliente,
+            client.IdSector,
+            client.IdTerritorio,
+            client.IdCategoria,
+            client.IdEstadoCliente,
+            client.IdGrupoEconomico,
+            client.UsuarioModificacion
         );
 
         object parameters = new { parametros, indice = Indexes.Index20 };

@@ -2,6 +2,6 @@ namespace domain.Entities;
 
 public class ContactDelete
 {
-    public int idContacto { get; set; }
-    public int usuarioModificacion { get; set; }
+    public int IdContacto { get; set; }
+    public int UsuarioModificacion { get; set; }
 }

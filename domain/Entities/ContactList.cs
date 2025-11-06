@@ -2,8 +2,8 @@ namespace domain.Entities;
 
 public class ContactList
 {
-    public int idCliente { get; set; }
-    public int idContacto { get; set; }
-    public string detalleContacto { get; set; } = string.Empty;
-    public bool autorizado { get; set; }
+    public int IdCliente { get; set; }
+    public int IdContacto { get; set; }
+    public string DetalleContacto { get; set; } = string.Empty;
+    public bool Autorizado { get; set; }
 }

@@ -2,22 +2,15 @@ namespace domain.Entities;
 
 public class ClientDetail
 {
-    public int idCliente { get; set; }
-    public string numeroDocumento { get; set; } = string.Empty;
-    public string razonSocial { get; set; } = string.Empty;
-    public int idTipoDocumento { get; set; }
-    public string tipoDocumento { get; set; } = string.Empty;
-    public int idSector { get; set; }
-    public string sector { get; set; } = string.Empty;
-    public int idTerritorio { get; set; }
-    public string territorio { get; set; } = string.Empty;
-    public int idCategoria { get; set; }
-    public string categoria { get; set; } = string.Empty;
-    public int idEstadoCliente { get; set; }
-    public string estadoCliente { get; set; } = string.Empty;
-    public int idTipoCliente { get; set; }
-    public string tipoCliente { get; set; } = string.Empty;
-    public string usuarioCreacion { get; set; } = string.Empty;
-    public int idGrupoEconomico { get; set; }
-    public string grupoEconomico { get; set; } = string.Empty;
+    public int IdCliente { get; set; }
+    public string NumeroDocumento { get; set; } = string.Empty;
+    public string RazonSocial { get; set; } = string.Empty;
+    public int IdTipoDocumento { get; set; }
+    public int IdSector { get; set; }
+    public int IdTerritorio { get; set; }
+    public int IdCategoria { get; set; }
+    public int IdEstadoCliente { get; set; }
+    public int IdTipoCliente { get; set; }
+    public string UsuarioCreacion { get; set; } = string.Empty;
+    public int IdGrupoEconomico { get; set; }
 }

@@ -2,16 +2,16 @@ namespace domain.Entities;
 
 public class ContactUpdate
 {
-    public int idContacto { get; set; }
-    public int idTipoContacto { get; set; }
-    public int idTipoCargo { get; set; }
-    public int idTipoDocumento { get; set; }
-    public string numeroDocumento { get; set; } = string.Empty;
-    public string primerNombre { get; set; } = string.Empty;
-    public string segundoNombre { get; set; } = string.Empty;
-    public string apellidoPaterno { get; set; } = string.Empty;
-    public string apellidoMaterno { get; set; } = string.Empty;
-    public DateTime fechaNacimiento { get; set; }
-    public bool esAutorizado { get; set; }
-    public int usuarioModificacion { get; set; }
+    public int IdContacto { get; set; }
+    public int IdTipoContacto { get; set; }
+    public int IdTipoCargo { get; set; }
+    public int IdTipoDocumento { get; set; }
+    public string NumeroDocumento { get; set; } = string.Empty;
+    public string PrimerNombre { get; set; } = string.Empty;
+    public string SegundoNombre { get; set; } = string.Empty;
+    public string ApellidoPaterno { get; set; } = string.Empty;
+    public string ApellidoMaterno { get; set; } = string.Empty;
+    public DateTime FechaNacimiento { get; set; }
+    public bool EsAutorizado { get; set; }
+    public int UsuarioModificacion { get; set; }
 }

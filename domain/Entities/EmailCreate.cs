@@ -2,9 +2,9 @@ namespace domain.Entities;
 
 public class EmailCreate
 {
-    public string direccionCorreo { get; set; } = string.Empty;
-    public int idTipoCorreo { get; set; }
-    public int estado { get; set; }
-    public int usuarioCreacion { get; set; }
-    public int idContacto { get; set; }
+    public string DireccionCorreo { get; set; } = string.Empty;
+    public int IdTipoCorreo { get; set; }
+    public int Estado { get; set; }
+    public int UsuarioCreacion { get; set; }
+    public int IdContacto { get; set; }
 }

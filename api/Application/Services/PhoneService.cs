@@ -21,16 +21,16 @@ public class PhoneService : IPhoneService
     {
         PhoneByContactFilter domainFilter = new PhoneByContactFilter
         {
-            idContacto = filter.idContacto,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdContacto = filter.IdContacto,
+            Page = filter.Page,
+            PageSize = filter.PageSize
         };
         (IEnumerable<PhoneList> phones, int totalRecords) = await phoneRepository.GetPhonesByContactIdAsync(domainFilter);
         List<PhoneList> phoneList = phones?.ToList() ?? new List<PhoneList>();
         return new PaginatedResponse<PhoneList>
         {
             List = phoneList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
 

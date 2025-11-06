@@ -18,53 +18,53 @@ public static class StoredProcedureNames
     public static class ClientStore
     {
         //SP para Cliente
-        public const string SpClient = "usp_cliente";
+        public const string SpClient = "eq_mdm_bss.usp_cliente";
 
         //SP para Filtrar Cliente
-        public const string SpFilterClient = "usp_filtrar_cliente";
+        public const string SpFilterClient = "eq_mdm_bss.usp_filtrar_cliente";
 
         //SP para Buscar Cliente por idCliente
-        public const string SpClientSearchById = "usp_cliente_buscar_por_id";
+        public const string SpClientSearchById = "eq_mdm_bss.usp_cliente_buscar_por_id";
 
         //SP para Validar Cliente
-        public const string SpValidateClient = "usp_validar_cliente";
+        public const string SpValidateClient = "eq_mdm_bss.usp_validar_cliente";
     }
 
     public static class AddressStore
     {
         //SP para Dirección
-        public const string SpAddress = "usp_direccion";
+        public const string SpAddress = "eq_mdm_bss.usp_direccion";
 
         //SP para Dirección por idCliente
-        public const string SpAddressByClientId = "usp_ls_direccion_por_id_cliente";
+        public const string SpAddressByClientId = "eq_mdm_bss.usp_ls_direccion_por_id_cliente";
 
         //SP para Dirección por id
-        public const string SpAddressById = "usp_listar_direccion_por_id";
+        public const string SpAddressById = "eq_mdm_bss.usp_listar_direccion_por_id";
     }
 
     public static class ContactStore
     {
         //SP para Contacto
-        public const string SpContact = "usp_contacto";
+        public const string SpContact = "eq_mdm_bss.usp_contacto";
 
         //SP para contacto por idCliente
-        public const string SpContactByClientId = "usp_ls_contacto_por_id_cliente";
+        public const string SpContactByClientId = "eq_mdm_bss.usp_ls_contacto_por_id_cliente";
 
         //SP para contacto por id
-        public const string SpContactById = "usp_ls_contacto_por_id";
+        public const string SpContactById = "eq_mdm_bss.usp_ls_contacto_por_id";
 
     }
 
     public static class PhoneStore
     {
         //Sp para telefono por idContacto
-        public const string SpPhoneByContactId = "usp_ls_telefono_por_id_contacto";
+        public const string SpPhoneByContactId = "eq_mdm_bss.usp_ls_telefono_por_id_contacto";
     }
 
     public static class EmailStore
     {
         //SP para correo por idContacto
-        public const string SpEmailByContactId = "usp_ls_correo_por_id_contacto";
+        public const string SpEmailByContactId = "eq_mdm_bss.usp_ls_correo_por_id_contacto";
     }
     public static class FactibilityStore
     {
