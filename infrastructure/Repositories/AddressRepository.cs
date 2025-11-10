@@ -142,7 +142,7 @@ public sealed class AddressRepository : IAddressRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        string parametros = StoredProcedureUtil.FormatParameters(request.idDireccion, request.usuarioModificacion);
+        string parametros = StoredProcedureUtil.FormatParameters(request.IdDireccion, request.UsuarioModificacion);
         object parameters = new { parametros, indice = Indexes.Index30 };
 
         try

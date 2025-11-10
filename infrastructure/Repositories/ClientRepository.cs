@@ -22,15 +22,15 @@ public sealed class ClientRepository : IClientRepository
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.NumeroDocumento ?? "",
-            filter.RazonSocial ?? "",
-            filter.IdTerritorio?.ToString() ?? "",
-            filter.IdEstadoCliente?.ToString() ?? "",
-            filter.IdTipoCliente?.ToString() ?? "",
-            filter.IdUsuario?.ToString() ?? "",
+            filter.NumeroDocumento ?? string.Empty,
+            filter.RazonSocial ?? string.Empty,
+            filter.IdTerritorio?.ToString() ?? string.Empty,
+            filter.IdEstadoCliente?.ToString() ?? string.Empty,
+            filter.IdTipoCliente?.ToString() ?? string.Empty,
+            filter.IdUsuario?.ToString() ?? string.Empty,
             filter.Page,
             filter.Size,
-            filter.CorreoUsuario?.ToString() ?? ""
+            filter.CorreoUsuario?.ToString() ?? string.Empty
         );
 
         object parameters = new { parametros, indice = Indexes.IndexNull };

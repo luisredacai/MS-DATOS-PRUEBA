@@ -107,6 +107,6 @@ public class ClientService : IClientService
 
     public async Task<OperationResult> UpdatePotentialClientAsync(PotentialClientUpdateRequestDto request)
     {
-        return await clientRepository.UpdatePotentialClientAsync(request.idEstadoCliente, request.usuarioModificacion, request.numeroDocumento);
+        return await clientRepository.UpdatePotentialClientAsync(request.IdEstadoCliente, request.UsuarioModificacion, request.NumeroDocumento);
     }
 }
