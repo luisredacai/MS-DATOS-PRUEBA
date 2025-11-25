@@ -21,9 +21,9 @@ public class AddressService : IAddressService
     {
         AddressFilter domainFilter = new AddressFilter
         {
-            idCliente = filter.idCliente,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdCliente = filter.IdCliente,
+            Page = filter.Page,
+            PageSize = filter.PageSize
         };
 
         (IEnumerable<AddressList> addresses, int totalRecords) = await addressRepository.GetAddressesByClientIdAsync(domainFilter);
@@ -31,7 +31,7 @@ public class AddressService : IAddressService
         return new PaginatedResponse<AddressList>
         {
             List = addressList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
 
@@ -39,9 +39,7 @@ public class AddressService : IAddressService
     {
         AddressByIdFilter domainFilter = new AddressByIdFilter
         {
-            idDireccion = filter.idDireccion,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdDireccion = filter.IdDireccion
         };
 
         (IEnumerable<AddressByIdList> addresses, int totalRecords) = await addressRepository.GetAddressesByIdAsync(domainFilter);
@@ -49,7 +47,7 @@ public class AddressService : IAddressService
         return new PaginatedResponse<AddressByIdList>
         {
             List = addressList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
 
@@ -66,5 +64,10 @@ public class AddressService : IAddressService
     public async Task<OperationResult> DeleteAddressAsync(AddressDelete request)
     {
         return await addressRepository.DeleteAddressAsync(request);
+    }
+
+    public async Task<OperationResult> UpdateAddressFiscalAsync(AddressFiscal request)
+    {
+        return await addressRepository.UpdateAddressFiscalAsync(request);
     }
 }

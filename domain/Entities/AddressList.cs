@@ -16,11 +16,8 @@ public class AddressList
     public string lote { get; set; } = string.Empty;
     public string codigoUbigeo { get; set; } = string.Empty;
     public int idDepartamento { get; set; }
-    public string nombreDepartamento { get; set; } = string.Empty;
     public int idProvincia { get; set; }
-    public string nombreProvincia { get; set; } = string.Empty;
     public int idDistrito { get; set; }
-    public string nombreDistrito { get; set; } = string.Empty;
     public string detalleDireccion { get; set; } = string.Empty;
     public decimal latitud { get; set; }
     public decimal longitud { get; set; }

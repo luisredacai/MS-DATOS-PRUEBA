@@ -2,6 +2,6 @@ namespace domain.Entities;
 
 public class ClientValidation
 {
-    public int idCliente { get; set; }
-    public string numeroDocumento { get; set; } = string.Empty;
+    public int IdCliente { get; set; }
+    public string NumeroDocumento { get; set; } = string.Empty;
 }

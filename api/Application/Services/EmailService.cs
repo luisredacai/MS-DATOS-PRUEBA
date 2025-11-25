@@ -21,16 +21,16 @@ public class EmailService : IEmailService
     {
         EmailByContactFilter domainFilter = new EmailByContactFilter
         {
-            idContacto = filter.idContacto,
-            page = filter.page,
-            pageSize = filter.pageSize
+            IdContacto = filter.IdContacto,
+            Page = filter.Page,
+            PageSize = filter.PageSize
         };
         (IEnumerable<EmailList> emails, int totalRecords) = await emailRepository.GetEmailsByContactIdAsync(domainFilter);
         List<EmailList> emailList = emails?.ToList() ?? new List<EmailList>();
         return new PaginatedResponse<EmailList>
         {
             List = emailList,
-            Pagination = new Pagination(totalRecords, filter.page, filter.pageSize)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
         };
     }
 

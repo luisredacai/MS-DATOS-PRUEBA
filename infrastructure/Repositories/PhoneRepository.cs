@@ -22,7 +22,7 @@ public sealed class PhoneRepository : IPhoneRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        string parametros = StoredProcedureUtil.FormatParameters(filter.IdContacto, filter.Page, filter.PageSize);
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
@@ -41,14 +41,14 @@ public sealed class PhoneRepository : IPhoneRepository
     public async Task<OperationResult> CreatePhoneAsync(PhoneCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        ArgumentException.ThrowIfNullOrEmpty(request.numeroTelefono);
+        ArgumentException.ThrowIfNullOrEmpty(request.NumeroTelefono);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.numeroTelefono,
-            request.idTipoTelefono,
-            request.estado,
-            request.usuarioCreacion,
-            request.idContacto
+            request.NumeroTelefono,
+            request.IdTipoTelefono,
+            request.Estado,
+            request.UsuarioCreacion,
+            request.IdContacto
         );
         
         object parameters = new { parametros, indice = Indexes.Index50 };
@@ -68,7 +68,7 @@ public sealed class PhoneRepository : IPhoneRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        string parametros = StoredProcedureUtil.FormatParameters(request.idTelefono, request.usuarioModificacion);
+        string parametros = StoredProcedureUtil.FormatParameters(request.IdTelefono, request.UsuarioModificacion);
         object parameters = new { parametros, indice = Indexes.Index60 };
 
         try

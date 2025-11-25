@@ -4,26 +4,26 @@ namespace domain.Entities;
 
 public class Client
 {
-    public int idCliente { get; set; }
-    public int idTipoDocumento { get; set; }
+    public int IdCliente { get; set; }
+    public int IdTipoDocumento { get; set; }
     [Required]
     [StringLength(100)]
-    public string numeroDocumento { get; set; } = string.Empty;
+    public string NumeroDocumento { get; set; } = string.Empty;
     [Required]
     [StringLength(255)]
-    public string razonSocial { get; set; } = string.Empty;
+    public string RazonSocial { get; set; } = string.Empty;
     [Required]
     [StringLength(255)]
-    public string nombreComercial { get; set; } = string.Empty;
-    public int idTipoCliente { get; set; }
-    public int idSector { get; set; }
-    public int idTerritorio { get; set; }
-    public int idCategoria { get; set; }
-    public int idEstadoCliente { get; set; }
-    public int idGrupoEconomico { get; set; }
-    public int usuarioCreacion { get; set; }
-    public DateTime fechaCreacion { get; set; }
-    public int? usuarioModificacion { get; set; }
-    public DateTime? fechaModificacion { get; set; }
-    public bool esActivo { get; set; } = true;
+    public string NombreComercial { get; set; } = string.Empty;
+    public int IdTipoCliente { get; set; }
+    public int IdSector { get; set; }
+    public int IdTerritorio { get; set; }
+    public int IdCategoria { get; set; }
+    public int IdEstadoCliente { get; set; }
+    public int IdGrupoEconomico { get; set; }
+    public int UsuarioCreacion { get; set; }
+    public DateTime FechaCreacion { get; set; }
+    public int? UsuarioModificacion { get; set; }
+    public DateTime? FechaModificacion { get; set; }
+    public bool EsActivo { get; set; } = true;
 }

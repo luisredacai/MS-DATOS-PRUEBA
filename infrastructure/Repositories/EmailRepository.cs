@@ -22,7 +22,7 @@ public sealed class EmailRepository : IEmailRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        string parametros = StoredProcedureUtil.FormatParameters(filter.IdContacto, filter.Page, filter.PageSize);
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
@@ -41,14 +41,14 @@ public sealed class EmailRepository : IEmailRepository
     public async Task<OperationResult> CreateEmailAsync(EmailCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        ArgumentException.ThrowIfNullOrEmpty(request.direccionCorreo);
+        ArgumentException.ThrowIfNullOrEmpty(request.DireccionCorreo);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.direccionCorreo,
-            request.idTipoCorreo,
-            request.estado,
-            request.usuarioCreacion,
-            request.idContacto
+            request.DireccionCorreo,
+            request.IdTipoCorreo,
+            request.Estado,
+            request.UsuarioCreacion,
+            request.IdContacto
         );
 
         object parameters = new { parametros, indice = Indexes.Index70 };
@@ -68,7 +68,7 @@ public sealed class EmailRepository : IEmailRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        string parametros = StoredProcedureUtil.FormatParameters(request.idCorreo, request.usuarioModificacion);
+        string parametros = StoredProcedureUtil.FormatParameters(request.IdCorreo, request.UsuarioModificacion);
         object parameters = new { parametros, indice = Indexes.Index80 };
 
         try

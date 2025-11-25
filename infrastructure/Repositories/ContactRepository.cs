@@ -22,9 +22,9 @@ public sealed class ContactRepository : IContactRepository
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.idCliente,
-            filter.page,
-            filter.pageSize
+            filter.IdCliente,
+            filter.Page,
+            filter.PageSize
         );
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
@@ -45,7 +45,7 @@ public sealed class ContactRepository : IContactRepository
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        string parametros = StoredProcedureUtil.FormatParameters(filter.idContacto, filter.page, filter.pageSize);
+        string parametros = StoredProcedureUtil.FormatParameters(filter.IdContacto);
         object parameters = new { parametros, indice = Indexes.IndexNull };
 
         try
@@ -64,22 +64,22 @@ public sealed class ContactRepository : IContactRepository
     public async Task<OperationResult> CreateContactAsync(ContactCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
+        ArgumentException.ThrowIfNullOrEmpty(request.PrimerNombre);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.idTipoContacto,
-            request.idTipoCargo,
-            request.idTipoDocumento,
-            request.numeroDocumento,
-            request.primerNombre,
-            request.segundoNombre,
-            request.apellidoPaterno,
-            request.apellidoMaterno,
-            request.fechaNacimiento.ToString("yyyy-MM-dd"),
-            request.esAutorizado,
-            request.usuarioCreacion,
-            request.idCliente,
-            request.estado
+            request.IdTipoContacto,
+            request.IdTipoCargo,
+            request.IdTipoDocumento,
+            request.NumeroDocumento,
+            request.PrimerNombre,
+            request.SegundoNombre,
+            request.ApellidoPaterno,
+            request.ApellidoMaterno,
+            request.FechaNacimiento.ToString("yyyy-MM-dd"),
+            request.EsAutorizado,
+            request.UsuarioCreacion,
+            request.IdCliente,
+            request.Estado
         );
 
         object parameters = new { parametros, indice = Indexes.Index10 };
@@ -98,21 +98,21 @@ public sealed class ContactRepository : IContactRepository
     public async Task<OperationResult> UpdateContactAsync(ContactUpdate request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        ArgumentException.ThrowIfNullOrEmpty(request.primerNombre);
+        ArgumentException.ThrowIfNullOrEmpty(request.PrimerNombre);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.idContacto,
-            request.idTipoContacto,
-            request.idTipoCargo,
-            request.idTipoDocumento,
-            request.numeroDocumento,
-            request.primerNombre,
-            request.segundoNombre,
-            request.apellidoPaterno,
-            request.apellidoMaterno,
-            request.fechaNacimiento.ToString("yyyy-MM-dd"),
-            request.esAutorizado,
-            request.usuarioModificacion
+            request.IdContacto,
+            request.IdTipoContacto,
+            request.IdTipoCargo,
+            request.IdTipoDocumento,
+            request.NumeroDocumento,
+            request.PrimerNombre,
+            request.SegundoNombre,
+            request.ApellidoPaterno,
+            request.ApellidoMaterno,
+            request.FechaNacimiento.ToString("yyyy-MM-dd"),
+            request.EsAutorizado,
+            request.UsuarioModificacion
         );
 
         object parameters = new { parametros, indice = Indexes.Index20 };
@@ -132,7 +132,7 @@ public sealed class ContactRepository : IContactRepository
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        string parametros = StoredProcedureUtil.FormatParameters(request.idContacto, request.usuarioModificacion);
+        string parametros = StoredProcedureUtil.FormatParameters(request.IdContacto, request.UsuarioModificacion);
         object parameters = new { parametros, indice = Indexes.Index30 };
 
         try
@@ -151,9 +151,9 @@ public sealed class ContactRepository : IContactRepository
         ArgumentNullException.ThrowIfNull(request);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            request.idContacto,
-            request.esAutorizado,
-            request.usuarioModificacion
+            request.IdContacto,
+            request.EsAutorizado,
+            request.UsuarioModificacion
         );
 
         object parameters = new { parametros, indice = Indexes.Index40 };

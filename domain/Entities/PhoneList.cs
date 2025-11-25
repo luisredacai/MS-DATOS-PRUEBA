@@ -2,6 +2,6 @@ namespace domain.Entities;
 
 public class PhoneList
 {
-    public int idTelefono { get; set; }
-    public string numeroTelefono { get; set; } = string.Empty;
+    public int IdTelefono { get; set; }
+    public string NumeroTelefono { get; set; } = string.Empty;
 }

@@ -2,9 +2,9 @@ namespace domain.Entities;
 
 public class PhoneCreate
 {
-    public string numeroTelefono { get; set; } = string.Empty;
-    public int idTipoTelefono { get; set; }
-    public int estado { get; set; }
-    public int usuarioCreacion { get; set; }
-    public int idContacto { get; set; }
+    public string NumeroTelefono { get; set; } = string.Empty;
+    public int IdTipoTelefono { get; set; }
+    public int Estado { get; set; }
+    public int UsuarioCreacion { get; set; }
+    public int IdContacto { get; set; }
 }

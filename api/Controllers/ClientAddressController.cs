@@ -66,4 +66,13 @@ public sealed class ClientAddressController : ControllerBase
         OperationResult result = await addressService.DeleteAddressAsync(request);
         return Ok(result);
     }
+    [AllowAnonymous]
+    [HttpPut("update-fiscal")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateAddressFiscal([FromBody] AddressFiscal request)
+    {
+        OperationResult result = await addressService.UpdateAddressFiscalAsync(request);
+        return Ok(result);
+    }
 }

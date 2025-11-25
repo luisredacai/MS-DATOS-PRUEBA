@@ -21,15 +21,15 @@ public class ClientService : IClientService
     {
         ClientFilter domainFilter = new ClientFilter
         {
-            numeroDocumento = filter.numeroDocumento,
-            razonSocial = filter.razonSocial,
-            idTerritorio = filter.idTerritorio,
-            idEstadoCliente = filter.idEstadoCliente,
-            idTipoCliente = filter.idTipoCliente,
-            idUsuario = filter.idUsuario,
-            page = filter.page,
-            size = filter.size,
-            correoUsuario = filter.correoUsuario,
+            NumeroDocumento = filter.NumeroDocumento,
+            RazonSocial = filter.RazonSocial,
+            IdTerritorio = filter.IdTerritorio,
+            IdEstadoCliente = filter.IdEstadoCliente,
+            IdTipoCliente = filter.IdTipoCliente,
+            IdUsuario = filter.IdUsuario,
+            Page = filter.Page,
+            Size = filter.Size,
+            CorreoUsuario = filter.CorreoUsuario,
         };
         (IEnumerable<ClientDetail> clients, int totalRecords) = await clientRepository.GetClientsListAsync(domainFilter);
         List<ClientDetail> clientList = clients?.ToList() ?? new List<ClientDetail>();
@@ -37,7 +37,7 @@ public class ClientService : IClientService
         return new PaginatedResponse<ClientDetailListResponseDto>
         {
             List = clientDtos,
-            Pagination = new Pagination(totalRecords, filter.page, filter.size)
+            Pagination = new Pagination(totalRecords, filter.Page, filter.Size)
         };
     }
 
@@ -53,9 +53,9 @@ public class ClientService : IClientService
         // Primero buscamos el cliente usando el filtro
         ClientFilter domainFilter = new ClientFilter
         {
-            numeroDocumento = numeroDocumento,
-            page = 1,
-            size = 1
+            NumeroDocumento = numeroDocumento,
+            Page = 1,
+            Size = 1
         };
 
         (IEnumerable<ClientDetail> clients, int _) = await clientRepository.GetClientsListAsync(domainFilter);
@@ -67,9 +67,9 @@ public class ClientService : IClientService
         // Ahora obtenemos los detalles usando el idCliente
         ClientFilter domainFilter2 = new ClientFilter
         {
-            idCliente = client.idCliente,
-            page = 1,
-            size = 1
+            IdCliente = client.IdCliente,
+            Page = 1,
+            Size = 1
         };
         ClientDetail? clientDetail = await clientRepository.GetClientByIdAsync(domainFilter2);
         return clientDetail == null ? null : mapper.Map<ClientDetailListResponseDto>(clientDetail);
@@ -79,9 +79,9 @@ public class ClientService : IClientService
     {
         ClientFilter domainFilter = new ClientFilter
         {
-            idCliente = filter.idCliente,
-            page = 1,
-            size = 1
+            IdCliente = filter.IdCliente,
+            Page = 1,
+            Size = 1
         };
 
         ClientDetail? clientDetail = await clientRepository.GetClientByIdAsync(domainFilter);
@@ -107,6 +107,6 @@ public class ClientService : IClientService
 
     public async Task<OperationResult> UpdatePotentialClientAsync(PotentialClientUpdateRequestDto request)
     {
-        return await clientRepository.UpdatePotentialClientAsync(request.idEstadoCliente, request.usuarioModificacion, request.numeroDocumento);
+        return await clientRepository.UpdatePotentialClientAsync(request.IdEstadoCliente, request.UsuarioModificacion, request.NumeroDocumento);
     }
 }
