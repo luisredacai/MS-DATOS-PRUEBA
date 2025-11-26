@@ -37,10 +37,10 @@ public sealed class ClientRepository : IClientRepository
 
         try
         {
-            (IEnumerable<ClientDetail> clients, IEnumerable<int> countResult) =
-                await dapperWrapper.QueryMultipleAsync<ClientDetail, int>(ClientStore.SpFilterClient, parameters);
+            (IEnumerable<ClientDetail> clients, IEnumerable<TotalRecordsResult> countResult) =
+                await dapperWrapper.QueryMultipleAsync<ClientDetail, TotalRecordsResult>(ClientStore.SpFilterClient, parameters);
 
-            return (clients ?? Enumerable.Empty<ClientDetail>(), countResult?.FirstOrDefault() ?? 0);
+            return (clients ?? Enumerable.Empty<ClientDetail>(), countResult?.FirstOrDefault()?.TotalRecords ?? 0);
         }
         catch (Exception ex)
         {
