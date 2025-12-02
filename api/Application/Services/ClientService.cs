@@ -109,4 +109,49 @@ public class ClientService : IClientService
     {
         return await clientRepository.UpdatePotentialClientAsync(request.IdEstadoCliente, request.UsuarioModificacion, request.NumeroDocumento);
     }
+
+    public async Task<PaginatedResponse<CustomerProspectResponseDto>> GetCustomerProspectAsync(CustomerProspectRequestDto request)
+    {
+        CustomerProspectFilter domainFilter = new CustomerProspectFilter
+        {
+            IdTipoDocumento = request.IdTipoDocumento,
+            IdSector = request.IdSector,
+            IdTerritorio = request.IdTerritorio,
+            IdCategoria = request.IdCategoria,
+            IdGrupoEconomico = request.IdGrupoEconomico,
+            IdEstadoRegistro = request.IdEstadoRegistro,
+            IdTipoCliente = request.IdTipoCliente,
+            IdEstadoCliente = request.IdEstadoCliente,
+            IdEstadoContribuyente = request.IdEstadoContribuyente,
+            Page = request.Page,
+            Size = request.Size
+        };
+
+        (IEnumerable<CustomerProspect> prospects, int totalRecords) = await clientRepository.GetCustomerProspectAsync(domainFilter);
+        List<CustomerProspect> prospectList = prospects?.ToList() ?? new List<CustomerProspect>();
+        List<CustomerProspectResponseDto> prospectDtos = mapper.Map<List<CustomerProspectResponseDto>>(prospectList);
+
+        return new PaginatedResponse<CustomerProspectResponseDto>
+        {
+            List = prospectDtos,
+            Pagination = new Pagination(totalRecords, request.Page, request.Size)
+        };
+    }
+
+    public async Task<OperationResult> UpdateClientTypeAsync(UpdateClientTypeRequestDto request)
+    {
+        UpdateClientType domainRequest = new UpdateClientType
+        {
+            IdClientes = request.IdClientes,
+            IdTipoCliente = request.IdTipoCliente,
+            UsuarioModificacion = request.UsuarioModificacion
+        };
+
+        return await clientRepository.UpdateClientTypeAsync(domainRequest);
+    }
+
+    public async Task<FiscalInformation?> GetFiscalInformationAsync(string numeroDocumento)
+    {
+        return await clientRepository.GetFiscalInformationAsync(numeroDocumento);
+    }
 }

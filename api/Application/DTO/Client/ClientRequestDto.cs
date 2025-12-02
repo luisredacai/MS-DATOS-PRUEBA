@@ -13,5 +13,5 @@ public class ClientRequestDto
     public int? UsuarioModificacion { get; set; }
     public int IdGrupoEconomico { get; set; }
     public int IdTipoCliente { get; set; }
-    public int? UsuarioCreacion { get; set; }
+    public int UsuarioCreacion { get; set; }
 }

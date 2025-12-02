@@ -69,7 +69,7 @@ public class ClientController : ControllerBase
 
     // 5. Validar cliente (validarCliente)
     [AllowAnonymous]
-    [HttpGet("validate/{numeroDocumento}")]
+    [HttpGet("customer-validate")]
     [ProducesResponseType(typeof(ClientValidation), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ValidarCliente(string numeroDocumento)
@@ -87,6 +87,39 @@ public class ClientController : ControllerBase
     public async Task<IActionResult> RegistrarClientePotencial([FromBody] PotentialClientUpdateRequestDto request)
     {
         OperationResult result = await clientService.UpdatePotentialClientAsync(request);
+        return Ok(result);
+    }
+
+    // 7. Listar clientes prospecto (GetCustomerProspect)
+    [AllowAnonymous]
+    [HttpGet("customer-prospect")]
+    [ProducesResponseType(typeof(PaginatedResponse<CustomerProspectResponseDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetCustomerProspect([FromQuery] CustomerProspectRequestDto request)
+    {
+        return Ok(await clientService.GetCustomerProspectAsync(request));
+    }
+
+    // 8. Actualizar tipo de cliente (UpdateTipoCliente)
+    [AllowAnonymous]
+    [HttpPut("update-client-type")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> UpdateTipoCliente([FromBody] UpdateClientTypeRequestDto request)
+    {
+        OperationResult result = await clientService.UpdateClientTypeAsync(request);
+        return Ok(result);
+    }
+
+    // 9. Buscar información fiscal (BuscarInfoFiscal)
+    [AllowAnonymous]
+    [HttpGet("fiscal-information/{numeroDocumento}")]
+    [ProducesResponseType(typeof(FiscalInformation), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> BuscarInfoFiscal(string numeroDocumento)
+    {
+        FiscalInformation? result = await clientService.GetFiscalInformationAsync(numeroDocumento);
         return Ok(result);
     }
 }

@@ -1,5 +1,3 @@
-using System.Threading.Tasks;
-using System.Collections.Generic;
 using domain.Entities;
 
 namespace domain.RepositoriesInterfaces;
@@ -12,4 +10,7 @@ public interface IClientRepository
     Task<ClientDetail?> GetClientByIdAsync(ClientFilter filter);
     Task<ClientValidation?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento);
     Task<OperationResult> UpdatePotentialClientAsync(int idEstadoCliente, int usuarioModificacion, string numeroDocumento);
+    Task<(IEnumerable<CustomerProspect> prospects, int totalRecords)> GetCustomerProspectAsync(CustomerProspectFilter filter);
+    Task<OperationResult> UpdateClientTypeAsync(UpdateClientType request);
+    Task<FiscalInformation?> GetFiscalInformationAsync(string numeroDocumento);
 }
