@@ -28,6 +28,15 @@ public static class StoredProcedureNames
 
         //SP para Validar Cliente
         public const string SpValidateClient = "eq_mdm_bss.usp_validar_cliente";
+
+        //SP para Listar los Prospecto de cliente
+        public const string SpCustomerProspect = "eq_mdm_bss.usp_filtro_cliente_prospecto";
+
+        //SP para actualizar le tipo de cliente
+        public const string SpUpdateTipoCliente = "eq_mdm_bss.usp_cliente_actualizar_tipo_cliente";
+
+        //SP para Buscar Info Fiscal
+        public const string SpBuscarInfoFiscal = "eq_biz_bss.usp_buscar_info_fiscal";
     }
 
     public static class AddressStore

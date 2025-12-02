@@ -14,4 +14,7 @@ public interface IClientService
     Task<ClientDetailListResponseDto?> GetClientByNumeroDocumentoAsync(string numeroDocumento);
     Task<ClientValidation?> ValidateClientByNumeroDocumentoAsync(string numeroDocumento);
     Task<OperationResult> UpdatePotentialClientAsync(PotentialClientUpdateRequestDto request);
+    Task<PaginatedResponse<CustomerProspectResponseDto>> GetCustomerProspectAsync(CustomerProspectRequestDto request);
+    Task<OperationResult> UpdateClientTypeAsync(UpdateClientTypeRequestDto request);
+    Task<FiscalInformation?> GetFiscalInformationAsync(string numeroDocumento);
 }

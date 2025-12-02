@@ -60,8 +60,8 @@ public static class OperationMessages
     {
         return new OperationResult
         {
-            cod_resultado = code,
-            des_resultado = ErrorMessages.TryGetValue(code, out string? message) 
+            CodResultado = code,
+            DesResultado = ErrorMessages.TryGetValue(code, out string? message) 
                 ? message 
                 : ErrorMessages[0]
         };
