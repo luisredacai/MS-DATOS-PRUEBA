@@ -120,6 +120,8 @@ public class ClientController : ControllerBase
     public async Task<IActionResult> BuscarInfoFiscal(string numeroDocumento)
     {
         FiscalInformation? result = await clientService.GetFiscalInformationAsync(numeroDocumento);
+        if (result == null)
+            return NotFound();
         return Ok(result);
     }
 }
