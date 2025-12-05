@@ -54,6 +54,8 @@ public static class OperationMessages
         public const string CreateFactibility = "Error al crear la factibilidad";
         public const string UpdateFactibility = "Error al actualizar la factibilidad";
 
+        public const string ProspectoTempMasivo = "Error al procesar el prospecto masivo temporal";
+        public const string ProspectoTempMasivoMigrar = "Error al migrar el/los prospecto masivo temporal a cliente";
     }
 
     public static OperationResult GetOperationResult(int code)
