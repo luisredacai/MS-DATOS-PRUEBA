@@ -3,6 +3,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace domain.Entities
 {
+    [BsonIgnoreExtraElements]
     public class BatchConfig
     {
         [BsonId]
