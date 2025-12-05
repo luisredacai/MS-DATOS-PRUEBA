@@ -1,9 +1,13 @@
+using api.Application.Mapping;
 using api.Application.Services;
-using domain.RepositoriesInterfaces;
+using api.Application.Services.CreditScore;
 using domain.DomainInterfaces;
+using domain.RepositoriesInterfaces;
+using Domain.RepositoriesInterfaces;
 using infrastructure.DomainServices;
-using infrastructure.Repositories;
 using infrastructure.Persistence;
+using infrastructure.Repositories;
+using Infrastructure.Repositories;
 
 namespace api.Extensions;
 
@@ -37,6 +41,14 @@ public static class ServiceCollectionExtensions
         // Factibility services
         services.AddScoped<IFactibilityService, FactibilityService>();
         services.AddScoped<IFactibilityRepository, FactibilityRepository>();
+
+        services.AddScoped<ICreditScoreMassiveService, CreditScoreMassiveService>();
+        services.AddScoped<ICreditScoreMassiveRepository, CreditScoreMassiveRepository>();
+
+
+        services.AddAutoMapper(typeof(MappingProfile));
+        services.AddAutoMapper(typeof(CreditScoreMappingProfile));
+
 
         // Prospect services
         services.AddScoped<IProspectService, ProspectService>();
