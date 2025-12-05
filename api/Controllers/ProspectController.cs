@@ -21,7 +21,7 @@ public class ProspectController : Controller
 
 
     [AllowAnonymous]
-    [HttpGet("Filter_Prospect_Header")]
+    [HttpGet("filter-prospect-header")]
     [ProducesResponseType(typeof(PaginatedResponse<ProspectList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetMassProspectLoadHeader([FromQuery] MassProspectFilterRequestDto request)
@@ -30,7 +30,7 @@ public class ProspectController : Controller
     }
 
     [AllowAnonymous]
-    [HttpGet("Mass_Prospect_Detail")]
+    [HttpGet("mass-prospect-detail")]
     [ProducesResponseType(typeof(PaginatedResponse<ProspectDetailList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetMassProspectLoadDetail([FromQuery] MassProspectDetailFilterRequestDto request)
