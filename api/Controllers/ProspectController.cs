@@ -21,7 +21,7 @@ public class ProspectController : Controller
 
 
     [AllowAnonymous]
-    [HttpGet("filtro_cabecera_prospecto")]
+    [HttpGet("Filter_Prospect_Header")]
     [ProducesResponseType(typeof(PaginatedResponse<ProspectList>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetMassProspectLoadHeader([FromQuery] MassProspectFilterRequestDto request)
