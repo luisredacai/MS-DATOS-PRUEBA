@@ -28,5 +28,14 @@ public class ProspectController : Controller
     {
         return Ok(await prospectService.GetMassProspectLoadHeaderAsync(request));
     }
+
+    [AllowAnonymous]
+    [HttpGet("Mass_Prospect_Detail")]
+    [ProducesResponseType(typeof(PaginatedResponse<ProspectDetailList>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetMassProspectLoadDetail([FromQuery] MassProspectDetailFilterRequestDto request)
+    {
+        return Ok(await prospectService.GetMassProspectLoadDetailAsync(request));
+    }
 }
 

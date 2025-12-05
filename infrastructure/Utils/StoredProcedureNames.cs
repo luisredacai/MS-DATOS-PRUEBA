@@ -91,6 +91,7 @@ public static class StoredProcedureNames
     public static class ProspectStore
     {
         public const string SpFiltrarCabeceraCargaMasivoProspectos = "eq_biz_bss.usp_filtrar_cabecera_carga_masivo_prospectos";
+        public const string SpDetalleMasivoProspectos = "eq_biz_bss.usp_filtrar_detalle_carga_masivo_prospectos";
     }
 
     public static class ProspectosMasivos

@@ -1,9 +1,7 @@
-﻿using api.Application.DTO.Factibility;
-using api.Application.DTO.Prospect;
+﻿using api.Application.DTO.Prospect;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services;
@@ -40,5 +38,22 @@ public class ProspectService: IProspectService
         };
     }
 
-}
+    public async Task<PaginatedResponse<ProspectDetailList>> GetMassProspectLoadDetailAsync(MassProspectDetailFilterRequestDto filter)
+    {
+        ProspectDetailFilter domainFilter = new ProspectDetailFilter
+        {
+            IdCargaMasivaProspecto = filter.IdCargaMasivaProspecto,
+            Page = filter.Page ?? 1,
+            PageSize = filter.PageSize ?? 10
+        };
 
+        (IEnumerable<ProspectDetailList> prospect, int totalRecords) = await prospectRepository.GetMassProspectLoadDetailAsync(domainFilter);
+        List<ProspectDetailList> feasList = prospect?.ToList() ?? new List<ProspectDetailList>();
+        return new PaginatedResponse<ProspectDetailList>
+        {
+            List = feasList,
+            Pagination = new Pagination(totalRecords, filter.Page ?? 1, filter.PageSize ?? 10)
+        };
+    }
+
+}
