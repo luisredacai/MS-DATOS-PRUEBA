@@ -88,6 +88,11 @@ public static class StoredProcedureNames
         public const string SpFeasibilitiesForwardingPending = "eq_biz_bss.usp_listar_detalle_simulacion_reenvio";
     }
 
+    public static class ProspectStore
+    {
+        public const string SpFiltrarCabeceraCargaMasivoProspectos = "eq_biz_bss.usp_filtrar_cabecera_carga_masivo_prospectos";
+    }
+
     public static class ProspectosMasivos
     {
         public const string SpMasivoProspecto = "eq_biz_bss.usp_masivo_prospecto";
