@@ -42,6 +42,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProspectService, ProspectService>();
         services.AddScoped<IProspectRepository, ProspectRepository>();
 
+        services.AddScoped<IProspectMasivoService, ProspectMasivoService>();
+        services.AddScoped<IMasivoProspectoRepository, MasivoProspectoRepository>();
 
         return services;
     }

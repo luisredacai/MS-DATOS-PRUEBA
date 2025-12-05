@@ -1,0 +1,179 @@
+﻿using infrastructure.Exceptions;
+using static infrastructure.Utils.StoredProcedureNames;
+using domain.Entities;
+using domain.RepositoriesInterfaces;
+using domain.Common;
+using infrastructure.Persistence;
+using infrastructure.Utils;
+
+namespace infrastructure.Repositories
+{
+    public sealed class MasivoProspectoRepository : IMasivoProspectoRepository
+    {
+        private readonly IDapperWrapper dapperWrapper;
+
+        public MasivoProspectoRepository(IDapperWrapper dapperWrapper)
+        {
+            this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
+        }
+
+        public async Task<OperationResult> CreateMasivoProspectoAsync(MasivoProspectoCreate request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdArchivoProspecto?.ToString() ?? string.Empty,
+                request.IdTipoDocumento?.ToString() ?? string.Empty,
+                request.NumeroDocumento?.ToString() ?? string.Empty,
+                request.RazonSocial?.ToString() ?? string.Empty,
+                request.IdCategoria?.ToString() ?? string.Empty,
+                request.IdSector?.ToString() ?? string.Empty,
+                request.IdEstadoContribuyente?.ToString() ?? string.Empty,
+                request.IdTerritorio?.ToString() ?? string.Empty,
+                request.IdGrupoEconomico?.ToString() ?? string.Empty,
+                request.IdTipoCliente?.ToString() ?? string.Empty,
+                request.Score?.ToString() ?? string.Empty,
+                request.IdEstadoScore?.ToString() ?? string.Empty,
+                request.Estado,
+                request.IdUsuarioCreacion
+            );
+
+            object parameters = new { parametros, indice = Indexes.Index10 };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpMasivoProspecto, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            }
+        }
+
+        public async Task<OperationResult> UpdateMasivoProspectAsync(MasivoProspectoUpdate request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdMasivoProspecto,
+                request.IdArchivoProspecto?.ToString() ?? string.Empty,
+                request.IdTipoDocumento?.ToString() ?? string.Empty,
+                request.NumeroDocumento?.ToString() ?? string.Empty,
+                request.RazonSocial?.ToString() ?? string.Empty,
+                request.IdCategoria?.ToString() ?? string.Empty,
+                request.IdSector?.ToString() ?? string.Empty,
+                request.IdEstadoContribuyente?.ToString() ?? string.Empty,
+                request.IdTerritorio?.ToString() ?? string.Empty,
+                request.IdGrupoEconomico?.ToString() ?? string.Empty,
+                request.IdTipoCliente?.ToString() ?? string.Empty,
+                request.Score?.ToString() ?? string.Empty,
+                request.IdEstadoScore?.ToString() ?? string.Empty,
+                request.Estado,
+                request.IdUsuarioModificacion
+            );
+
+            object parameters = new { parametros, indice = Indexes.Index20 };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpMasivoProspecto, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            }
+        }
+
+        public async Task<OperationResult> UpdateMasivoProspectEstadoAsync(MasivoProspectoUpdateEstado request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdMasivoProspecto,
+                request.Estado,
+                request.IdUsuarioModificacion
+            );
+
+            object parameters = new { parametros, indice = Indexes.Index30 };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpMasivoProspecto, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            }
+        }
+
+        public async Task<OperationResult> UpdateMasivoProspectEstadoScoreAsync(MasivoProspectoUpdateScore request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdMasivoProspecto,
+                request.Score?.ToString() ?? string.Empty,
+                request.IdEstadoScore?.ToString() ?? string.Empty,
+                request.IdUsuarioModificacion
+            );
+
+            object parameters = new { parametros, indice = Indexes.Index40 };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpMasivoProspecto, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            }
+        }
+
+        public async Task<OperationResult> MigrateToClienteAsync(MasivoProspectoMigrar request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(request.IdUsuarioCreacion);
+            object parameters = new { parametros, indice = Indexes.IndexNull };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpMigrarProspectoCliente, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivoMigrar, ex);
+            }
+        }
+
+        public async Task<(IEnumerable<MasivoProspectoList?> prospects, int totalRecords)> GetMasivoProspectoListAsync(MasivoProspectoListRequest request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdUsuarioCreacion,
+                request.Page,
+                request.PageSize
+            );
+
+            object parameters = new { parametros, indice = Indexes.IndexNull };
+
+            try
+            {
+                (IEnumerable<MasivoProspectoList> prospects, IEnumerable<TotalRecordsResult> countResult) =
+                    await dapperWrapper.QueryMultipleAsync<MasivoProspectoList, TotalRecordsResult>(ProspectosMasivos.SpListarMasivoProspecto, parameters);
+
+                return (prospects ?? Enumerable.Empty<MasivoProspectoList>(), countResult?.FirstOrDefault()?.TotalRecords ?? 0);
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.GetClients, ex);
+            }
+        }
+    }
+}
