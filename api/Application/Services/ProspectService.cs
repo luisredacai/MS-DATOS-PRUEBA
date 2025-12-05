@@ -1,9 +1,7 @@
-﻿using api.Application.DTO.Factibility;
-using api.Application.DTO.Prospect;
+﻿using api.Application.DTO.Prospect;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services;
