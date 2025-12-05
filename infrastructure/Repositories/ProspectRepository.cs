@@ -46,5 +46,29 @@ public sealed class ProspectRepository:IProspectRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.GetFeasibilites, ex);
         }
     }
+
+    public async Task<(IEnumerable<ProspectDetailList> feasibilities, int totalRecords)> GetMassProspectLoadDetailAsync(ProspectDetailFilter filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+
+        string parametros = StoredProcedureUtil.FormatParameters(
+            filter.IdCargaMasivaProspecto,
+            filter.Page,
+            filter.PageSize
+        );
+        object parameters = new { parametros };
+
+        try
+        {
+            (IEnumerable<ProspectDetailList> feasibilities, IEnumerable<int> countResult) =
+                await dapperWrapper.QueryMultipleAsync<ProspectDetailList, int>(ProspectStore.SpDetalleMasivoProspectos, parameters);
+
+            return (feasibilities ?? Enumerable.Empty<ProspectDetailList>(), countResult?.FirstOrDefault() ?? 0);
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetFeasibilites, ex);
+        }
+    }
 }
 
