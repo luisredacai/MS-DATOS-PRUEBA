@@ -14,15 +14,22 @@ namespace infrastructure.Repositories;
 public sealed class ProspectRepository:IProspectRepository
 {
     private readonly IDapperWrapper dapperWrapper;
+    public ProspectRepository(IDapperWrapper dapperWrapper, IMongoWrapper mongoWrapper)
+    {
+        this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
+        if (mongoWrapper == null) throw new ArgumentNullException(nameof(mongoWrapper));
+    }
 
     public async Task<(IEnumerable<ProspectList> feasibilities, int totalRecords)> GetMassProspectLoadHeaderAsync(ProspectFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
         string parametros = StoredProcedureUtil.FormatParameters(
-            filter.InIdSimulator,
-            filter.InIdTypeSimulator,
-            filter.Page,
+            filter.FechaInicio,
+            filter.FechaFinal,
+            filter.IdEstado,
+            filter.Solicitud,
+            filter.Page,    
             filter.PageSize
         );
         object parameters = new { parametros };

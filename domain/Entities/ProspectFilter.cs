@@ -7,9 +7,11 @@ using System.Threading.Tasks;
 namespace domain.Entities;
 public class ProspectFilter
 {
-    public int InIdSimulator { get; set; }
-    public int InIdTypeSimulator { get; set; }
-    public int Page { get; set; }
-    public int PageSize { get; set; }
+    public string FechaInicio { get; set; } = string.Empty;
+    public string FechaFinal { get; set; } = string.Empty;
+    public int? IdEstado { get; set; }
+    public string Solicitud { get; set; } = string.Empty;
+    public int? Page { get; set; }
+    public int? PageSize { get; set; }
 }
 

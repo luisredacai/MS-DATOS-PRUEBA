@@ -7,14 +7,12 @@ using System.Threading.Tasks;
 namespace domain.Entities;
 public class ProspectList
 {
-    public int InIdMasivoProspecto { get; set; }
-    public string VcNombreCarga { get; set; } = string.Empty;
-    public string DtFechaHoraCarga { get; set; } = string.Empty;
-    public string DtFechaRespuesta { get; set; } = string.Empty;
-    public decimal? DeCosto { get; set; }
-    public decimal? DeTipoCambio { get; set; }
-    public int? InNumeroDia { get; set; }
-    public string VcObservacion { get; set; } = string.Empty;
-    public string VcTipoTecnologia { get; set; } = string.Empty;
-    public string VcEstadoVigencia { get; set; } = string.Empty;
+    public int IdMasivoProspecto { get; set; }
+    public string NombreCarga { get; set; } = string.Empty;
+    public string FechaHoraCarga { get; set; } = string.Empty;
+    public string EsActivo { get; set; } = string.Empty;
+    public string EstadoCargaNombre { get; set; } = string.Empty;
+    public int? CantidadArchivos { get; set; }
+    public int? CantidadRegistrosValidos { get; set; }
+    public int? CantidadRegistrosFallidos { get; set; }
 }

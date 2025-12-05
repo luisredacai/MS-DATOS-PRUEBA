@@ -1,4 +1,5 @@
 ﻿using api.Application.DTO.Factibility;
+using api.Application.DTO.Prospect;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
@@ -18,20 +19,24 @@ public class ProspectService: IProspectService
         this.mapper = mapper;
     }
 
-    public async Task<PaginatedResponse<ProspectList>> GetMassProspectLoadHeaderAsync(FactibilityByIdSimulatorFilterRequestDto filter)
+    public async Task<PaginatedResponse<ProspectList>> GetMassProspectLoadHeaderAsync(MassProspectFilterRequestDto filter)
     {
         ProspectFilter domainFilter = new ProspectFilter
         {
-            InIdSimulator = filter.InIdSimulator,
-            InIdTypeSimulator = filter.InIdTypeSimulator
+            FechaInicio = filter.FechaInicio,
+            FechaFinal = filter.FechaFinal,
+            IdEstado = filter.IdEstado,
+            Solicitud = filter.Solicitud,  
+            Page = filter.Page??1,
+            PageSize = filter.PageSize??10
         };
 
-        (IEnumerable<ProspectList> feasibilities, int totalRecords) = await prospectRepository.GetFeasibilitiesBySimulatorIdAsync(domainFilter);
-        List<ProspectList> feasList = feasibilities?.ToList() ?? new List<ProspectList>();
+        (IEnumerable<ProspectList> prospect, int totalRecords) = await prospectRepository.GetMassProspectLoadHeaderAsync(domainFilter);
+        List<ProspectList> feasList = prospect?.ToList() ?? new List<ProspectList>();
         return new PaginatedResponse<ProspectList>
         {
             List = feasList,
-            Pagination = new Pagination(totalRecords, filter.Page, filter.PageSize)
+            Pagination = new Pagination(totalRecords, filter.Page??1, filter.PageSize??10)
         };
     }
 

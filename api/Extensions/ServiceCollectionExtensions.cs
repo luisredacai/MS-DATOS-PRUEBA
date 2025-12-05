@@ -38,6 +38,11 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IFactibilityService, FactibilityService>();
         services.AddScoped<IFactibilityRepository, FactibilityRepository>();
 
+        // Prospect services
+        services.AddScoped<IProspectService, ProspectService>();
+        services.AddScoped<IProspectRepository, ProspectRepository>();
+
+
         return services;
     }
 }
