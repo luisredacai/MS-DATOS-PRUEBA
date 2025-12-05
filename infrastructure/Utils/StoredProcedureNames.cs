@@ -88,4 +88,16 @@ public static class StoredProcedureNames
         public const string SpFeasibilitiesForwardingPending = "eq_biz_bss.usp_listar_detalle_simulacion_reenvio";
     }
 
+    public static class ProspectosMasivos
+    {
+        public const string SpMasivoProspecto = "eq_biz_bss.usp_masivo_prospecto";
+        public const string SpEstadoCargaMasiva = "eq_tmp_bss.usp_estado_carga_masiva";
+        public const string SpArchivoMasivoProspecto = "eq_tmp_bss.usp_archivo_masivo_prospecto";
+        public const string SpFiltrarCabeceraCargaMasivoProspecto = "eq_biz_bss.usp_filtrar_cabecera_carga_masivo_prospectos";
+        public const string SpFiltrarDetalleCargaMasivoProspecto = "eq_biz_bss.usp_filtrar_detalle_carga_masivo_prospectos";
+        public const string SpTempMasivoProspecto = "eq_tmp_bss.usp_masivo_prospecto";
+        public const string SpMigrarProspectoCliente = "eq_tmp_bss.usp_migrar_prospecto_a_cliente";
+        public const string SpListarMasivoProspecto = "eq_tmp_bss.usp_listar_masivo_prospecto";
+    }
+
 }
