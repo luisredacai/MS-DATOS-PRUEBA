@@ -1,4 +1,5 @@
-﻿using api.Application.DTO.Prospect;
+﻿using api.Application.DTO.MasivoProspectTemp;
+using api.Application.DTO.Prospect;
 using api.Application.Services;
 using domain.Entities;
 using lib.on.middleware.Models;
@@ -19,7 +20,6 @@ public class ProspectController : Controller
         this.prospectService = prospectService;
     }
 
-
     [AllowAnonymous]
     [HttpGet("filter-prospect-header")]
     [ProducesResponseType(typeof(PaginatedResponse<ProspectList>), StatusCodes.Status200OK)]
@@ -36,6 +36,15 @@ public class ProspectController : Controller
     public async Task<IActionResult> GetMassProspectLoadDetail([FromQuery] MassProspectDetailFilterRequestDto request)
     {
         return Ok(await prospectService.GetMassProspectLoadDetailAsync(request));
+    }
+
+    [AllowAnonymous]
+    [HttpPost("update-mass-load-state")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateMassProspectLoadHeaderState([FromBody] ProspectUpdateState request)
+    {
+        OperationResult result = await prospectService.UpdateMassProspectLoadHeaderStateAsync(request);
+        return StatusCode(201, result);
     }
 }
 

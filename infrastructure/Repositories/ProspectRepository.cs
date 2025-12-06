@@ -70,5 +70,29 @@ public sealed class ProspectRepository:IProspectRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.GetFeasibilites, ex);
         }
     }
+
+    public async Task<OperationResult> UpdateMassProspectLoadHeaderStateAsync(ProspectUpdateState request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        string parametros = StoredProcedureUtil.FormatParameters(
+            request.IdMasivoProspecto,
+            request.IdEstado,
+            request.UsuarioModificacion
+        );
+        object parameters = new
+        {
+            parametros
+        };
+
+        try
+        {
+            IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectStore.SpCambiarEstadoCabeceraCargaMasivoProspectos, parameters);
+            return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
 }
 

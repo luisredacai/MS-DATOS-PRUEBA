@@ -7,6 +7,6 @@ namespace api.Application.Services;
 public interface IProspectService
 {
     Task<PaginatedResponse<ProspectList>> GetMassProspectLoadHeaderAsync(MassProspectFilterRequestDto filter);
-
     Task<PaginatedResponse<ProspectDetailList>> GetMassProspectLoadDetailAsync(MassProspectDetailFilterRequestDto filter);
+    Task<OperationResult> UpdateMassProspectLoadHeaderStateAsync(ProspectUpdateState filter);
 }

@@ -2,6 +2,7 @@
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
+using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services;
@@ -54,6 +55,11 @@ public class ProspectService: IProspectService
             List = feasList,
             Pagination = new Pagination(totalRecords, filter.Page ?? 1, filter.PageSize ?? 10)
         };
+    }
+
+    public async Task<OperationResult> UpdateMassProspectLoadHeaderStateAsync(ProspectUpdateState request)
+    {
+        return await prospectRepository.UpdateMassProspectLoadHeaderStateAsync(request);
     }
 
 }
