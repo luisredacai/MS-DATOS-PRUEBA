@@ -2,6 +2,6 @@
 {
     public class ProspectMasivoMigrarRequestDTO
     {
-        public int IdUsuarioCreacion { get; set; }
+        public int IdLote { get; set; }
     }
 }

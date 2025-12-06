@@ -30,7 +30,7 @@ namespace api.Application.Services
         {
             MasivoProspectoListRequest domainFilter = new MasivoProspectoListRequest
             {
-                IdUsuarioCreacion = request.IdUsuarioCreacion,
+                IdLote = request.IdLote,
                 Page = request.Page,
                 PageSize = request.PageSize,
 

@@ -1,5 +1,6 @@
-using AutoMapper;
 using api.Application.DTO.Client;
+using api.Application.DTO.MasivoProspectTemp;
+using AutoMapper;
 using domain.Entities;
 
 namespace api.Application.Mapping;
@@ -25,5 +26,11 @@ public class MappingProfile : Profile
         
         // Mapeo de CustomerProspect a CustomerProspectResponseDto
         CreateMap<CustomerProspect, CustomerProspectResponseDto>();
+
+        CreateMap<ProspectoMasivoCreateRequestDTO, MasivoProspectoCreate>();
+        CreateMap<ProspectMasivoMigrarRequestDTO, MasivoProspectoMigrar>();
+        CreateMap<ProspectMasivoUpdateRequestDTO, MasivoProspectoUpdate>();
+        CreateMap<ProspectMasivoUpdateEstadoRequestDTO, MasivoProspectoUpdateEstado>();
+        CreateMap<ProspectMasivoUpdateScoreRequestDTO, MasivoProspectoUpdateScore>();
     }
 }
