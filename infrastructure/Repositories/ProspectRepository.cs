@@ -105,7 +105,7 @@ public sealed class ProspectRepository:IProspectRepository
             request.IdUsuarioCreacion?.ToString() ?? string.Empty
         );
 
-        object parameters = new { parametros, indice = Indexes.Index10 };
+        object parameters = new { parametros};
 
         try
         {
