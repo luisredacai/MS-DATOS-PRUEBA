@@ -1,4 +1,5 @@
-﻿using api.Application.DTO.Prospect;
+﻿using api.Application.DTO.MasivoProspectTemp;
+using api.Application.DTO.Prospect;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
@@ -62,4 +63,10 @@ public class ProspectService: IProspectService
         return await prospectRepository.UpdateMassProspectLoadHeaderStateAsync(request);
     }
 
+    public async Task<OperationResult> CreateMassProspectLoadHeaderAsync(ProspectHeaderCreate request)
+    {
+        ProspectHeaderCreate prospect = mapper.Map<ProspectHeaderCreate>(request);
+        OperationResult result = await prospectRepository.CreateMassProspectLoadHeaderAsync(prospect);
+        return result;
+    }
 }
