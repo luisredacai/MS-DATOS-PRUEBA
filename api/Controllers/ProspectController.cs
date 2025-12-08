@@ -46,5 +46,14 @@ public class ProspectController : Controller
         OperationResult result = await prospectService.UpdateMassProspectLoadHeaderStateAsync(request);
         return StatusCode(201, result);
     }
+
+    [AllowAnonymous]
+    [HttpPost("create-mass-prospect-header")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateMassProspectLoadHeader([FromBody] ProspectHeaderCreate request)
+    {
+        OperationResult result = await prospectService.CreateMassProspectLoadHeaderAsync(request);
+        return StatusCode(201, result);
+    }
 }
 
