@@ -43,7 +43,7 @@ namespace infrastructure.Repositories
             try
             {
                 IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpTempMasivoProspecto, parameters);
-                return result?.FirstOrDefault() ?? OperationMessages.DefaultError; 
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
             }
             catch (Exception ex)
             {
@@ -152,7 +152,7 @@ namespace infrastructure.Repositories
             }
         }
 
-        public async Task<(IEnumerable<MasivoProspectoList?> prospects, int totalRecords)> GetMasivoProspectoListAsync(MasivoProspectoListRequest request)
+        public async Task<(IEnumerable<MasivoProspectoList> prospects, int totalRecords)> GetMasivoProspectoListAsync(MasivoProspectoListRequest request)
         {
             ArgumentNullException.ThrowIfNull(request);
 
@@ -174,6 +174,46 @@ namespace infrastructure.Repositories
             catch (Exception ex)
             {
                 throw new RepositoryException(OperationMessages.RepositoryErrors.GetClients, ex);
+            }
+        }
+
+        public async Task<MasivoProspectoDetail?> GetMasivoProspectById(MasivoProspectoById filter)
+        {
+            string parametros = StoredProcedureUtil.FormatParameters(
+                filter.IdMasivoProspecto
+            );
+            object parameters = new { parametros, indice = Indexes.IndexNull };
+
+            try
+            {
+                IEnumerable<MasivoProspectoDetail> result = await dapperWrapper.QueryAsync<MasivoProspectoDetail>(ProspectosMasivos.SpConsultarMasivoProspecto, parameters);
+                return result?.FirstOrDefault();
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivoConsultar, ex);
+
+            }
+        }
+
+        public async Task<OperationResult> DeleteMasivoProspectAsync(MasivoProspectoDelete request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+
+            string parametros = StoredProcedureUtil.FormatParameters(
+                request.IdMasivoProspect
+            );
+
+            object parameters = new { parametros, indice = Indexes.Index50 };
+
+            try
+            {
+                IEnumerable<OperationResult> result = await dapperWrapper.QueryAsync<OperationResult>(ProspectosMasivos.SpTempMasivoProspecto, parameters);
+                return result?.FirstOrDefault() ?? OperationMessages.DefaultError;
+            }
+            catch (Exception ex)
+            {
+                throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivoDelete, ex);
             }
         }
     }

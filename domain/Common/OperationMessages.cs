@@ -56,6 +56,8 @@ public static class OperationMessages
 
         public const string ProspectoTempMasivo = "Error al procesar el prospecto masivo temporal";
         public const string ProspectoTempMasivoMigrar = "Error al migrar el/los prospecto masivo temporal a cliente";
+        public const string ProspectoTempMasivoConsultar = "Error al consultar el prospecto masivo temporal";
+        public const string ProspectoTempMasivoDelete = "Error al eliminar el prospecto masivo temporal";
     }
 
     public static OperationResult GetOperationResult(int code)

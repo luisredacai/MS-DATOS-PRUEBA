@@ -105,6 +105,7 @@ public static class StoredProcedureNames
         public const string SpTempMasivoProspecto = "eq_tmp_bss.usp_masivo_prospecto";
         public const string SpMigrarProspectoCliente = "eq_tmp_bss.usp_migrar_prospecto_a_cliente";
         public const string SpListarMasivoProspecto = "eq_tmp_bss.usp_listar_masivo_prospecto";
+        public const string SpConsultarMasivoProspecto = "eq_tmp_bss.usp_consultar_masivo_prospecto";
     }
 
 }

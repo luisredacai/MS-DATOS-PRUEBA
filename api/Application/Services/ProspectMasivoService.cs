@@ -1,6 +1,8 @@
-﻿using api.Application.DTO.Client;
+﻿using Amazon.Runtime.Internal;
+using api.Application.DTO.Client;
 using api.Application.DTO.MasivoProspectTemp;
 using AutoMapper;
+using Azure.Core;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
 using infrastructure.Repositories;
@@ -24,6 +26,25 @@ namespace api.Application.Services
             MasivoProspectoCreate prospect = mapper.Map<MasivoProspectoCreate>(request);
             OperationResult result = await masivoProspectoRepository.CreateMasivoProspectoAsync(prospect);
             return result;
+        }
+
+        public async Task<OperationResult> DeleteMasivoProspectAsync(int idProspectMasivo)
+        {
+            MasivoProspectoDelete prospect = new MasivoProspectoDelete
+            {
+                IdMasivoProspect = idProspectMasivo
+            };
+            OperationResult result = await masivoProspectoRepository.DeleteMasivoProspectAsync(prospect);
+            return result;
+        }
+
+        public async Task<MasivoProspectoDetail?> GetMasivoProspectById(int idProspectMasivo)
+        {
+            MasivoProspectoById prospectFilter = new MasivoProspectoById
+            {
+                IdMasivoProspecto = idProspectMasivo
+            };
+            return await masivoProspectoRepository.GetMasivoProspectById(prospectFilter);
         }
 
         public async Task<PaginatedResponse<MasivoProspectoList>> GetMasivoProspectoListAsync(ProspectMasivoListRequestDTO request)
