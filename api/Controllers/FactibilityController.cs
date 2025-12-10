@@ -1,11 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using lib.on.middleware.Models;
-using System.Net;
-using System.Text;
-using System.Text.Json;
-using System;
-using System.Text.Json.Nodes;
 using api.Application.Services;
 using api.Application.DTO.Factibility;
 using domain.Entities;

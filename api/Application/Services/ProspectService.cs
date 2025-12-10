@@ -2,7 +2,6 @@
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services;

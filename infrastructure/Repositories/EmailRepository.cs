@@ -1,5 +1,4 @@
 using infrastructure.Exceptions;
-using System;
 using static infrastructure.Utils.StoredProcedureNames;
 using domain.Entities;
 using domain.RepositoriesInterfaces;

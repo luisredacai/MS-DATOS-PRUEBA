@@ -1,11 +1,7 @@
-﻿using Amazon.Runtime.Internal;
-using api.Application.DTO.Client;
-using api.Application.DTO.MasivoProspectTemp;
+﻿using api.Application.DTO.MasivoProspectTemp;
 using AutoMapper;
-using Azure.Core;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services
