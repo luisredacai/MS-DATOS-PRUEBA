@@ -61,6 +61,17 @@ public class ProspectMasivoController : Controller
     }
 
     [AllowAnonymous]
+    [HttpDelete("delete-by-id/{idProspectMasivo}")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> DeleteMasivoProspectAsync(int idProspectMasivo)
+    {
+        OperationResult result = await prospectMasivoService.DeleteMasivoProspectAsync(idProspectMasivo);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
     [HttpPost("update-score")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
@@ -80,6 +91,18 @@ public class ProspectMasivoController : Controller
     {
         OperationResult result = await prospectMasivoService.MigrateToClienteAsync(request);
         return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpGet("prospect-masivo-by-id/{idProspectMasivo}")]
+    [ProducesResponseType(typeof(FiscalInformation), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetMasivoProspectById(int idProspectMasivo)
+    {
+        MasivoProspectoDetail? result = await prospectMasivoService.GetMasivoProspectById(idProspectMasivo);
+        if (result == null)
+            return NotFound();
+        return Ok(result);
     }
 }
 

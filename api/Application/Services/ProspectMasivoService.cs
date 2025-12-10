@@ -1,9 +1,7 @@
-﻿using api.Application.DTO.Client;
-using api.Application.DTO.MasivoProspectTemp;
+﻿using api.Application.DTO.MasivoProspectTemp;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
 using lib.on.middleware.Models;
 
 namespace api.Application.Services
@@ -26,11 +24,30 @@ namespace api.Application.Services
             return result;
         }
 
+        public async Task<OperationResult> DeleteMasivoProspectAsync(int idProspectMasivo)
+        {
+            MasivoProspectoDelete prospect = new MasivoProspectoDelete
+            {
+                IdMasivoProspect = idProspectMasivo
+            };
+            OperationResult result = await masivoProspectoRepository.DeleteMasivoProspectAsync(prospect);
+            return result;
+        }
+
+        public async Task<MasivoProspectoDetail?> GetMasivoProspectById(int idProspectMasivo)
+        {
+            MasivoProspectoById prospectFilter = new MasivoProspectoById
+            {
+                IdMasivoProspecto = idProspectMasivo
+            };
+            return await masivoProspectoRepository.GetMasivoProspectById(prospectFilter);
+        }
+
         public async Task<PaginatedResponse<MasivoProspectoList>> GetMasivoProspectoListAsync(ProspectMasivoListRequestDTO request)
         {
             MasivoProspectoListRequest domainFilter = new MasivoProspectoListRequest
             {
-                IdUsuarioCreacion = request.IdUsuarioCreacion,
+                IdLote = request.IdLote,
                 Page = request.Page,
                 PageSize = request.PageSize,
 

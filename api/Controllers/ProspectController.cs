@@ -1,5 +1,4 @@
-﻿using api.Application.DTO.MasivoProspectTemp;
-using api.Application.DTO.Prospect;
+﻿using api.Application.DTO.Prospect;
 using api.Application.Services;
 using domain.Entities;
 using lib.on.middleware.Models;

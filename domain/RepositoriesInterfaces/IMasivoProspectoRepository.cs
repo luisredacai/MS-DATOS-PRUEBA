@@ -12,8 +12,12 @@ public interface IMasivoProspectoRepository
 
     Task<OperationResult> UpdateMasivoProspectEstadoScoreAsync(MasivoProspectoUpdateScore request);
 
+    Task<OperationResult> DeleteMasivoProspectAsync(MasivoProspectoDelete request);
+
     Task<OperationResult> MigrateToClienteAsync(MasivoProspectoMigrar request);
 
     Task<(IEnumerable<MasivoProspectoList> prospects, int totalRecords)> GetMasivoProspectoListAsync(MasivoProspectoListRequest request);
+
+    Task<MasivoProspectoDetail?> GetMasivoProspectById(MasivoProspectoById filter);
 }
 
