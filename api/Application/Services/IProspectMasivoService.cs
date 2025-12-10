@@ -13,12 +13,12 @@ public interface IProspectMasivoService
 
     Task<OperationResult> UpdateMasivoProspectEstadoScoreAsync(ProspectMasivoUpdateScoreRequestDTO request);
     
-    Task<OperationResult> DeleteMasivoProspectAsync(int idProspectMasivo);
+    Task<OperationResult> DeleteMasivoProspectAsync(ProspectMasivoDeleteRequestDTO request);
     
     Task<OperationResult> MigrateToClienteAsync(ProspectMasivoMigrarRequestDTO request);
 
     Task<PaginatedResponse<MasivoProspectoList>> GetMasivoProspectoListAsync(ProspectMasivoListRequestDTO request);
 
-    Task<MasivoProspectoDetail?> GetMasivoProspectById(int idProspectMasivo);
+    Task<MasivoProspectoDetail?> GetMasivoProspectById(ProspectMasivoByIdRequestDTO request);
 
 }

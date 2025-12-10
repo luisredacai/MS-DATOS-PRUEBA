@@ -24,21 +24,21 @@ namespace api.Application.Services
             return result;
         }
 
-        public async Task<OperationResult> DeleteMasivoProspectAsync(int idProspectMasivo)
+        public async Task<OperationResult> DeleteMasivoProspectAsync(ProspectMasivoDeleteRequestDTO request)
         {
             MasivoProspectoDelete prospect = new MasivoProspectoDelete
             {
-                IdMasivoProspect = idProspectMasivo
+                IdMasivoProspect = request.IdMasivoProspect
             };
             OperationResult result = await masivoProspectoRepository.DeleteMasivoProspectAsync(prospect);
             return result;
         }
 
-        public async Task<MasivoProspectoDetail?> GetMasivoProspectById(int idProspectMasivo)
+        public async Task<MasivoProspectoDetail?> GetMasivoProspectById(ProspectMasivoByIdRequestDTO request)
         {
             MasivoProspectoById prospectFilter = new MasivoProspectoById
             {
-                IdMasivoProspecto = idProspectMasivo
+                IdMasivoProspecto = request.IdMasivoProspect
             };
             return await masivoProspectoRepository.GetMasivoProspectById(prospectFilter);
         }
