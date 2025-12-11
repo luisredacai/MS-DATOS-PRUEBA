@@ -39,7 +39,7 @@ public class ProspectMasivoController : Controller
     }
 
     [AllowAnonymous]
-    [HttpPost("update")]
+    [HttpPut("update")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
@@ -50,7 +50,7 @@ public class ProspectMasivoController : Controller
     }
 
     [AllowAnonymous]
-    [HttpPost("update-estado")]
+    [HttpPut("update-state")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
@@ -61,18 +61,18 @@ public class ProspectMasivoController : Controller
     }
 
     [AllowAnonymous]
-    [HttpDelete("delete-by-id/{idProspectMasivo}")]
+    [HttpDelete("delete-by-id")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> DeleteMasivoProspectAsync(int idProspectMasivo)
+    public async Task<IActionResult> DeleteMasivoProspectAsync(ProspectMasivoDeleteRequestDTO request)
     {
-        OperationResult result = await prospectMasivoService.DeleteMasivoProspectAsync(idProspectMasivo);
+        OperationResult result = await prospectMasivoService.DeleteMasivoProspectAsync(request);
         return StatusCode(201, result);
     }
 
     [AllowAnonymous]
-    [HttpPost("update-score")]
+    [HttpPut("update-score")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status500InternalServerError)]
@@ -94,12 +94,12 @@ public class ProspectMasivoController : Controller
     }
 
     [AllowAnonymous]
-    [HttpGet("prospect-masivo-by-id/{idProspectMasivo}")]
+    [HttpGet("prospect-masivo-by-id")]
     [ProducesResponseType(typeof(FiscalInformation), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetMasivoProspectById(int idProspectMasivo)
+    public async Task<IActionResult> GetMasivoProspectById(ProspectMasivoByIdRequestDTO request)
     {
-        MasivoProspectoDetail? result = await prospectMasivoService.GetMasivoProspectById(idProspectMasivo);
+        MasivoProspectoDetail? result = await prospectMasivoService.GetMasivoProspectById(request);
         if (result == null)
             return NotFound();
         return Ok(result);
