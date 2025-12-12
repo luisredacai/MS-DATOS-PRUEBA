@@ -7,5 +7,6 @@ public interface IClientCrmService
     Task<OperationResult> CreateClientCorreoCrmAsync(ClientCorreoCrmCreate request);
     Task<OperationResult> CreateClientPhoneCrmAsync(ClientPhoneCrmCreate request);
     Task<OperationResult> CreateClientMeetingCrmAsync(ClientMeetingCrmCreate request);
+    Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request);
 }
 

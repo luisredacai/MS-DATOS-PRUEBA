@@ -3,6 +3,7 @@ using api.Application.Services;
 using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
+using infrastructure.Repositories;
 using lib.on.middleware.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -41,5 +42,9 @@ public class ClientCrmService : IClientCrmService
         ClientMeetingCrmCreate clientcrm = mapper.Map<ClientMeetingCrmCreate>(request);
         OperationResult result = await clientcrmRepository.CreateClientMeetingCrmAsync(clientcrm);
         return result;
+    }
+    public async Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientCrmAsync(request);
     }
 }

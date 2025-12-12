@@ -19,6 +19,8 @@ public static class StoredProcedureNames
         public const string SpCreaClienteCrm = "CRM.v_SPI_INSERTAR_CLIENTE";
         public const string SpCreaCorreoClienteCrm = "CRM.v_CRM_INSERTAR_CLIENTE_CORREO";
         public const string SpCreaTelefonoClienteCrm = "CRM.v_SPI_INSERT_TELEFONO_CLIENTE";
+        public const string SpCreaMeetingClienteCrm = "CRM.v_SPI_INSERTAR_REUNION";
+        public const string SpActualizaClienteCrm = "CRM.v_SPU_ACTUALIZA_CLIENTE";
     }
     public static class ClientStore
     {
