@@ -122,4 +122,55 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
+
+    public async Task<OperationResult> CreateClientMeetingCrmAsync(ClientMeetingCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RORI_COD_CLIENTE = request.CodigoCliente,
+            REUV_ASUNTO = request.Asunto,
+            REUV_DESCRIPCION = request.Descripcion,
+            REUD_FECHA_INICIO = request.FechaInicio,
+            REUD_FECHA_FIN = request.FechaFin,
+            REUI_DURACION_HORAS = request.DuracionHoras,
+            REUI_DURACION_MINUTOS = request.DuracionMinutos,
+            REUV_REPETIR_DIAS_SEMANA = request.RepetirDiasSemana,
+            REUI_COD_TIPO_ESTADO = request.CodigoTipoEstado,
+            REUI_COD_TIPO_REUNION = request.CodigoTipoReunion,
+            REUI_COD_TIPO_REPETIR_FRECUENCIA = request.CodigoTipoRepetirFrecuencia,
+            REUI_REPETIR_INTERVALO = request.RepetirIntervalo,
+            REUI_COD_TIPO_REPETIR = request.CodigoTipoRepetir,
+            REUD_REPETIR_FECHA_HASTA = request.RepetirFechaHasta,
+            REUI_REPETIR_CANTIDAD = request.RepetirCantidad,
+            REUI_COD_TIPO_HORA_ALERTA_EMERGENTE = request.CodigoTipoHoraAlertaEmergente,
+            REUI_COD_TIPO_HORA_ALERTA_CORREO = request.CodigoTipoHoraAlertaCorreo,
+            REUI_COD_REUNION_PADRE = request.CodigoReunionPadre,
+            REUI_EST_REGISTRO = request.EstadoRegistro,
+            REUV_USUARIO_CREACION = request.UsuarioCreacion,
+            REUD_FECHA_CREACION = request.FechaCreacion,
+            REUV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            REUD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            REUI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad,
+            direccionId = request.DireccionId,
+            flg_asignacion_reunion = request.FlgAsignacionReunion,
+            cod_motivo_eliminacion = request.CodigoMotivoEliminacion,
+            desc_motivo_eliminacion = request.DescripcionMotivoEliminacion
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpCreaTelefonoClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
 }
