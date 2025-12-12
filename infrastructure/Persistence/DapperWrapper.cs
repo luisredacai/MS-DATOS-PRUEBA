@@ -133,6 +133,7 @@ public class DapperWrapper : IDapperWrapper
         }
         return connectionString;
     }
+<<<<<<< HEAD
     public async Task<TOutput> ExecuteWithOutputAndInputAsync<TInput, TOutput>(
     string storedProcedure,
     TInput inputParameters,
@@ -157,4 +158,6 @@ public class DapperWrapper : IDapperWrapper
 
         throw new InvalidOperationException($"El parámetro de salida '{outputParameterName}' no se pudo leer después de la ejecución.");
     }
+=======
+>>>>>>> feature/implementacion_prospecto
 }

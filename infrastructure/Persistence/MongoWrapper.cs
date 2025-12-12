@@ -9,6 +9,7 @@ public class MongoWrapper : IMongoWrapper
 
     public MongoWrapper(IConfiguration configuration, string connectionStringKey = "MongoSettings:ConnectionString", string databaseKey = "MongoSettings:Database")
     {
+<<<<<<< HEAD
         try
         {
             string connectionString = configuration[connectionStringKey]
@@ -37,6 +38,16 @@ public class MongoWrapper : IMongoWrapper
             Console.WriteLine($"MongoDB Initialization Error: {ex.Message}");
             _database = null;
         }
+=======
+        string connectionString = configuration[connectionStringKey]
+                               ?? throw new InvalidOperationException($"Mongo connection string '{connectionStringKey}' not found.");
+
+        string databaseName = configuration[databaseKey]
+                           ?? throw new InvalidOperationException($"Mongo database name '{databaseKey}' not found.");
+
+        MongoClient client = new MongoClient(connectionString);
+        _database = client.GetDatabase(databaseName);
+>>>>>>> feature/implementacion_prospecto
     }
 
     public IMongoCollection<T> GetCollection<T>(string collectionName)

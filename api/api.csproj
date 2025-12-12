@@ -19,7 +19,10 @@
   </ItemGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
     <Folder Include="Application\DTO\ClientCrm\" />
+=======
+>>>>>>> feature/implementacion_prospecto
     <Folder Include="Extensions\" />
   </ItemGroup>
 

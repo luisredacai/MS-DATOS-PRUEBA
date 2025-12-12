@@ -1,0 +1,15 @@
+﻿using domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace domain.RepositoriesInterfaces;
+public interface IClientCrmRepository
+{
+    Task<OperationResult> CreateClientCrmAsync(ClientCrmCreate request);
+    Task<OperationResult> CreateClientCorreoCrmAsync(ClientCorreoCrmCreate request);
+    Task<OperationResult> CreateClientPhoneCrmAsync(ClientPhoneCrmCreate request);
+}
+

@@ -1,0 +1,23 @@
+﻿namespace domain.Entities
+{
+    public class MasivoProspectoCreate
+    {
+        public int? IdArchivoProspecto { get; set; }
+        public string? TipoDocumento { get; set; }
+        public string? NumeroDocumento { get; set; }
+        public string? RazonSocial { get; set; }
+        public string? Categoria { get; set; }
+        public string? Sector { get; set; }
+        public string? EstadoContribuyente { get; set; }
+        public string? Territorio { get; set; }
+        public string? GrupoEconomico { get; set; }
+        public string? TipoCliente { get; set; }
+        public int? Score { get; set; }
+        public string? EstadoScore { get; set; }
+        public int Estado { get; set; } = 1;
+        public int IdUsuarioCreacion { get; set; }
+    }
+}
+
+
+        

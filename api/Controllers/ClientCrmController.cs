@@ -1,0 +1,55 @@
+﻿using api.Application.Services;
+using domain.Entities;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace api.Controllers;
+
+[ApiController]
+[Route("api/ms-on-bss-customerservice-d/clientcrm")]
+[Tags("1. ClientsCrm")]
+public class ClientCrmController : Controller
+{
+    private readonly IClientCrmService clientcrmService;
+
+    public ClientCrmController(IClientCrmService clientcrmService)
+    {
+        this.clientcrmService = clientcrmService;
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-client-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientCrm([FromBody] ClientCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientCrmAsync(request);
+        return StatusCode(201, result);
+    }
+    [AllowAnonymous]
+    [HttpPost("create-clientcorreo-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientCorreoCrm([FromBody] ClientCorreoCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientCorreoCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientphone-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientPhoneCrm([FromBody] ClientPhoneCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientPhoneCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientmeeting-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientMeetingCrm([FromBody] ClientMeetingCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientMeetingCrmAsync(request);
+        return StatusCode(201, result);
+    }
+}
+

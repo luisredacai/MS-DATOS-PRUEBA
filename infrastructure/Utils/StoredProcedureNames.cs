@@ -14,12 +14,16 @@ public static class StoredProcedureNames
         public const int Index70 = 70;
         public const int Index80 = 80;
     }
+<<<<<<< HEAD
     public static class ClientCrmStore
     {
         public const string SpCreaClienteCrm = "CRM.v_SPI_INSERTAR_CLIENTE";
         public const string SpCreaCorreoClienteCrm = "CRM.v_CRM_INSERTAR_CLIENTE_CORREO";
         public const string SpCreaTelefonoClienteCrm = "CRM.v_SPI_INSERT_TELEFONO_CLIENTE";
     }
+=======
+
+>>>>>>> feature/implementacion_prospecto
     public static class ClientStore
     {
         //SP para Cliente
