@@ -126,7 +126,6 @@ public  class ClientCrmRepository:IClientCrmRepository
     public async Task<OperationResult> CreateClientMeetingCrmAsync(ClientMeetingCrmCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
-
         ClientMeetingSpParameters parameters = ClientMeetingSpParameters.FromRequest(request);
 
         const string outputCodReunion = ClientMeetingSpParameters.COD_REUNION;
@@ -198,6 +197,49 @@ public  class ClientCrmRepository:IClientCrmRepository
         {
             await dapperWrapper.QueryAsync<OperationResult>(
               ClientCrmStore.SpActualizaClienteCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            REUI_COD_REUNION = request.CodigoReunion,
+            REUV_ASUNTO = request.Asunto,
+            REUV_DESCRIPCION = request.Descripcion,
+            REUI_COD_TIPO_ESTADO = request.CodigoTipoEstado,
+            REUI_COD_TIPO_REUNION = request.CodigoTipoReunion,
+            REUD_FECHA_INICIO = request.FechaInicio,
+            REUD_FECHA_FIN = request.FechaFin,
+            REUI_DURACION_HORAS = request.DuracionHoras,
+            REUI_DURACION_MINUTOS = request.DuracionMinutos,
+            REUI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad,
+            REUI_COD_TIPO_REPETIR_FRECUENCIA = request.CodigoTipoRepetirFrecuencia,
+            REUI_COD_TIPO_HORA_ALERTA_EMERGENTE = request.CodigoTipoHoraAlertaEmergente,
+            REUI_COD_TIPO_HORA_ALERTA_CORREO = request.CodigoTipoHoraAlertaCorreo,
+            REUI_EST_REGISTRO = request.EstadoRegistro,
+            REUV_USUARIO_CREACION = request.UsuarioCreacion,
+            REUD_FECHA_CREACION = request.FechaCreacion,
+            REUV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            REUD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            cod_motivo_eliminacion = request.CodigoMotivoEliminacion,
+            desc_motivo_eliminacion = request.DescripcionMotivoEliminacion
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteMeetingCrm,
               parameters
           );
 

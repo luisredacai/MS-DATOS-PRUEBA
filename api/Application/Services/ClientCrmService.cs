@@ -47,4 +47,8 @@ public class ClientCrmService : IClientCrmService
     {
         return await clientcrmRepository.UpdateClientCrmAsync(request);
     }
+    public async Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientMeetingCrmAsync(request);
+    }
 }

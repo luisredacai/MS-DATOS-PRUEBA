@@ -13,4 +13,5 @@ public interface IClientCrmRepository
     Task<OperationResult> CreateClientPhoneCrmAsync(ClientPhoneCrmCreate request);
     Task<OperationResult> CreateClientMeetingCrmAsync(ClientMeetingCrmCreate request);
     Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request);
+    Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request);
 }
