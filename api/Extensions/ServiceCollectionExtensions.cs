@@ -54,12 +54,9 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProspectService, ProspectService>();
         services.AddScoped<IProspectRepository, ProspectRepository>();
 
-<<<<<<< HEAD
         services.AddScoped<IClientCrmService, ClientCrmService>();
         services.AddScoped<IClientCrmRepository, ClientCrmRepository>();
 
-=======
->>>>>>> feature/implementacion_prospecto
         services.AddScoped<IProspectMasivoService, ProspectMasivoService>();
         services.AddScoped<IMasivoProspectoRepository, MasivoProspectoRepository>();
 

@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 using Dapper;
-=======
->>>>>>> feature/implementacion_prospecto
 using System.Data;
 
 namespace infrastructure.Persistence;
@@ -16,8 +13,5 @@ public interface IDapperWrapper
     Task<T> ExecuteInTransactionAsync<T>(Func<IDbTransaction, Task<T>> operation);
     Task ExecuteInTransactionAsync(Func<IDbTransaction, Task> operation);
     Task<IDbConnection> GetConnectionAsync();
-<<<<<<< HEAD
     Task<TOutput> ExecuteWithOutputAndInputAsync<TInput, TOutput>(string storedProcedure,TInput inputParameters,Action<DynamicParameters> outputConfiguration,string outputParameterName);
-=======
->>>>>>> feature/implementacion_prospecto
 }
