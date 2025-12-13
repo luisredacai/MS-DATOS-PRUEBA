@@ -12,5 +12,6 @@ public interface IClientCrmService
     Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request);
     Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request);
     Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request);
+    Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request);
 }
 

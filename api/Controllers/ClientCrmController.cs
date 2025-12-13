@@ -96,5 +96,14 @@ public class ClientCrmController : Controller
         OperationResult result = await clientcrmService.CreateClientContactCrmAsync(request);
         return StatusCode(201, result);
     }
+
+    [AllowAnonymous]
+    [HttpPost("create-correocontact-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateCorreoContactCrm([FromBody] CorreoContactCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateCorreoContactCrmAsync(request);
+        return StatusCode(201, result);
+    }
 }
 

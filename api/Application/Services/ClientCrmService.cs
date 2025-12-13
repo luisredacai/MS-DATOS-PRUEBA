@@ -67,4 +67,10 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.CreateClientContactCrmAsync(clientcrm);
         return result;
     }
+    public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
+    {
+        CorreoContactCrmCreate clientcrm = mapper.Map<CorreoContactCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateCorreoContactCrmAsync(clientcrm);
+        return result;
+    }
 }

@@ -380,4 +380,40 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
+
+    public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCRI_COD_CONTACTO = request.CodContacto,
+            CORV_DIRECCION_CORREO = request.DireccionCorreo,
+            RCRV_TIPO_CORREO = request.TipoCorreo,
+            RCRB_PRINCIPAL = request.Principal,
+            RCRB_ENVIO_ALERTA_TELEFONIA = request.EnvioAlertaTelefonia,
+            CORI_EST_REGISTRO = request.EstRegistro,
+            CORV_USUARIO_CREACION = request.UsuarioCreacion,
+            CORD_FECHA_CREACION = request.FechaCreacion,
+            CORV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            CORD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            flg_acceso_portal = request.FlgAccesoPortal.HasValue,
+            MODULES = request.Modules
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpCrearCorreoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
 }
