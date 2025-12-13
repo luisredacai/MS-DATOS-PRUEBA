@@ -69,5 +69,14 @@ public class ClientCrmController : Controller
         OperationResult result = await clientcrmService.UpdateClientMeetingCrmAsync(request);
         return StatusCode(201, result);
     }
+
+    [AllowAnonymous]
+    [HttpPost("update-clientaddress-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateClientAddressCrm([FromBody] ClientAddressUpdate request)
+    {
+        OperationResult result = await clientcrmService.UpdateClientAddressCrmAsync(request);
+        return StatusCode(201, result);
+    }
 }
 

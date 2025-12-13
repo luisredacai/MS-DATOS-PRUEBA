@@ -51,4 +51,8 @@ public class ClientCrmService : IClientCrmService
     {
         return await clientcrmRepository.UpdateClientMeetingCrmAsync(request);
     }
+    public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientAddressCrmAsync(request);
+    }
 }

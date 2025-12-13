@@ -251,4 +251,68 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            DIRI_COD_DIRECCION = request.CodDireccion,
+            RCDI_COD_CLIENTE = request.CodCliente,
+            DIRV_ALIAS = request.Alias,
+            DIRV_DIRECCION = request.Direccion,
+            DIRC_UBIGEO = request.Ubigeo,
+            DIRN_LATITUD = request.Latitud,
+            DIRN_LONGITUD = request.Longitud,
+            DIRI_COD_TIPO_VIA = request.CodTipoVia,
+            DIRV_NOMBRE_VIA = request.NombreVia,
+            DIRI_COD_TIPO_NUM = request.CodTipoNum,
+            DIRV_NOMBRE_NUM = request.NombreNum,
+            DIRI_COD_TIPO_NIV = request.CodTipoNiv,
+            DIRV_NOMBRE_NIV = request.NombreNiv,
+            DIRI_COD_TIPO_INM = request.CodTipoInm,
+            DIRV_NOMBRE_INM = request.NombreInm,
+            DIRV_MANZANA = request.Manzana,
+            DIRV_LOTE = request.Lote,
+            DIRI_COD_TIPO_UBI = request.CodTipoUbi,
+            DIRV_NOMBRE_UBI = request.NombreUbi,
+            DIRI_COD_TIPO_SUB_UBI = request.CodTipoSubUbi,
+            DIRV_NOMBRE_SUB_UBI = request.NombreSubUbi,
+            DIRV_REFERENCIA = request.Referencia,
+            DIRV_SECTOR = request.Sector,
+            DIRV_ETAPA = request.Etapa,
+            DIRV_COD_TIPO_FUNCION = request.CodTipoFuncion,
+            DIRI_COD_TIPO_CLASIF = request.CodTipoClasif,
+            DIRI_COD_TIPO_PREDEF = request.CodTipoPredef,
+            DIRI_COD_TIPO_ESTADO = request.CodTipoEstado,
+            DIRI_EST_REGISTRO = request.EstRegistro,
+            DIRV_USUARIO_CREACION = request.UsuarioCreacion,
+            DIRD_FECHA_CREACION = request.FechaCreacion,
+            DIRV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            DIRD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            DIRB_DIRECCION_VENTA_DIRECTA = request.DireccionVentaDirecta,
+            DIRI_COD_ANT = request.CodAnt,
+            DIRI_CANT_PISOS = request.CantPisos,
+            flg_direccion_fiscal_p = request.FlgDireccionFiscal,
+            desc_direccion_fiscal = request.DescDireccionFiscal,
+            flg_win_infraestructura_p = request.FlgWinInfraestructura,
+            num_piso_servicio_p = request.NumPisoServicio,
+            desc_archivo_p = request.DescArchivo,
+            archivo_cargado_p = request.ArchivoCargado
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteDireccionCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
 }
