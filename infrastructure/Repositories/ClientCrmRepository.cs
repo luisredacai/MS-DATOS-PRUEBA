@@ -348,4 +348,36 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
+    public async Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientContactSpParameters parameters = ClientContactSpParameters.FromRequest(request);
+
+        const string outputRcciCodContacto = ClientContactSpParameters.RCCI_COD_CONTACTO;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientContactSpParameters, int>(
+                ClientCrmStore.SpCrearClienteContactoCrm,
+                parameters,
+                p => p.Add(outputRcciCodContacto, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputRcciCodContacto
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente contacto creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente contacto." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
 }

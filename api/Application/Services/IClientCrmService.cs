@@ -11,6 +11,6 @@ public interface IClientCrmService
     Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request);
     Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request);
     Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request);
-
+    Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request);
 }
 

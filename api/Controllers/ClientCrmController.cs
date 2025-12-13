@@ -87,5 +87,14 @@ public class ClientCrmController : Controller
         OperationResult result = await clientcrmService.CreateClientAddressCrmAsync(request);
         return StatusCode(201, result);
     }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientcontact-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientContactCrm([FromBody] ClientContactCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientContactCrmAsync(request);
+        return StatusCode(201, result);
+    }
 }
 
