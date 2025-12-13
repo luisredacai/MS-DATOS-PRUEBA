@@ -315,4 +315,37 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
         }
     }
+
+    public async Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientAddressSpParameters parameters = ClientAddressSpParameters.FromRequest(request);
+
+        const string outputDiriCodDireccion = ClientAddressSpParameters.DIRI_COD_DIRECCION;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientAddressSpParameters, int>(
+                ClientCrmStore.SpCrearClienteDireccionCrm,
+                parameters,
+                p => p.Add(outputDiriCodDireccion, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputDiriCodDireccion
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente direccion creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente direccion." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
 }

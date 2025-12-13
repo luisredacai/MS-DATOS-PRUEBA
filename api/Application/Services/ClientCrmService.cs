@@ -55,4 +55,10 @@ public class ClientCrmService : IClientCrmService
     {
         return await clientcrmRepository.UpdateClientAddressCrmAsync(request);
     }
+    public async Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request)
+    {
+        ClientAddressCreate clientcrm = mapper.Map<ClientAddressCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateClientAddressCrmAsync(clientcrm);
+        return result;
+    }
 }
