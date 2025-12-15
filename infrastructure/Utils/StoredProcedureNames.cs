@@ -19,6 +19,13 @@ public static class StoredProcedureNames
         public const string SpCreaClienteCrm = "CRM.v_SPI_INSERTAR_CLIENTE";
         public const string SpCreaCorreoClienteCrm = "CRM.v_CRM_INSERTAR_CLIENTE_CORREO";
         public const string SpCreaTelefonoClienteCrm = "CRM.v_SPI_INSERT_TELEFONO_CLIENTE";
+        public const string SpCreaMeetingClienteCrm = "CRM.v_SPI_INSERTAR_REUNION";
+        public const string SpActualizaClienteCrm = "CRM.v_SPU_ACTUALIZA_CLIENTE";
+        public const string SpActualizaClienteMeetingCrm = "crm.v_SPU_ACTUALIZA_REUNION";
+        public const string SpActualizaClienteDireccionCrm = "CRM.v_SPU_ACTUALIZAR_DIRECCION";
+        public const string SpCrearClienteDireccionCrm = "CRM.v_CRM_INSERTAR_DIRECCION";
+        public const string SpCrearClienteContactoCrm = "CRM.v_SPI_INSERTAR_CONTACTO";
+        public const string SpCrearCorreoContactoCrm = "CRM.v_SPI_INSERTAR_CORREO";
         public const string SpGuardarClientePorUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_X_USUARIO";
         public const string SpGuardarClienteUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_USUARIO";
         public const string SpUpdateEstadoReunionPorClienteCrm = "CRM.CRM_SP_ACTUALIZAR_ESTADO_REUNION_X_CLIENTE";
@@ -56,13 +63,13 @@ public static class StoredProcedureNames
 
     public static class AddressStore
     {
-        //SP para Dirección
+        //SP para Direcciï¿½n
         public const string SpAddress = "eq_mdm_bss.usp_direccion";
 
-        //SP para Dirección por idCliente
+        //SP para Direcciï¿½n por idCliente
         public const string SpAddressByClientId = "eq_mdm_bss.usp_ls_direccion_por_id_cliente";
 
-        //SP para Dirección por id
+        //SP para Direcciï¿½n por id
         public const string SpAddressById = "eq_mdm_bss.usp_listar_direccion_por_id";
     }
 

@@ -4,6 +4,7 @@ using AutoMapper;
 using domain.Common;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
+using infrastructure.Repositories;
 using infrastructure.Exceptions;
 using infrastructure.Persistence;
 using infrastructure.Utils;
@@ -47,6 +48,37 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.CreateClientMeetingCrmAsync(clientcrm);
         return result;
     }
+    public async Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientCrmAsync(request);
+    }
+    public async Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientMeetingCrmAsync(request);
+    }
+    public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
+    {
+        return await clientcrmRepository.UpdateClientAddressCrmAsync(request);
+    }
+    public async Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request)
+    {
+        ClientAddressCreate clientcrm = mapper.Map<ClientAddressCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateClientAddressCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request)
+    {
+        ClientContactCrmCreate clientcrm = mapper.Map<ClientContactCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateClientContactCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
+    {
+        CorreoContactCrmCreate clientcrm = mapper.Map<CorreoContactCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateCorreoContactCrmAsync(clientcrm);
+        return result;
+    }
+
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
         ClientCrmGuardarClientePorUsuario clientcrm = mapper.Map<ClientCrmGuardarClientePorUsuario>(request);

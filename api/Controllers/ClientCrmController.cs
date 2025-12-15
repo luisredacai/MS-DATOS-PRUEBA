@@ -53,6 +53,59 @@ public class ClientCrmController : Controller
     }
 
     [AllowAnonymous]
+    [HttpPost("update-client-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateClientCrm([FromBody] ClientCrmUpdate request)
+    {
+        OperationResult result = await clientcrmService.UpdateClientCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("update-clientmeeting-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateClientMeetingCrm([FromBody] ClientMeetingCrmUpdate request)
+    {
+        OperationResult result = await clientcrmService.UpdateClientMeetingCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("update-clientaddress-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateClientAddressCrm([FromBody] ClientAddressUpdate request)
+    {
+        OperationResult result = await clientcrmService.UpdateClientAddressCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientaddress-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientAddressCrm([FromBody] ClientAddressCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientAddressCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientcontact-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientContactCrm([FromBody] ClientContactCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientContactCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-correocontact-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateCorreoContactCrm([FromBody] CorreoContactCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateCorreoContactCrmAsync(request);
+        return StatusCode(201, result);
+    }
+    
     [HttpPost("guardar-cliente-por-usuario-crm")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> ClientCrmGuardarClientePorUsuario([FromBody] ClientCrmGuardarClientePorUsuario request)

@@ -126,35 +126,112 @@ public  class ClientCrmRepository:IClientCrmRepository
     public async Task<OperationResult> CreateClientMeetingCrmAsync(ClientMeetingCrmCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
+        ClientMeetingSpParameters parameters = ClientMeetingSpParameters.FromRequest(request);
+
+        const string outputCodReunion = ClientMeetingSpParameters.COD_REUNION;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientMeetingSpParameters, int>(
+                ClientCrmStore.SpCreaMeetingClienteCrm,
+                parameters,
+                p => p.Add(outputCodReunion, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputCodReunion
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente reunion creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente reunion." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
 
         object parameters = new
         {
-            RORI_COD_CLIENTE = request.CodigoCliente,
+            CLII_COD_CLIENTE = request.CodigoCliente,
+            CLIV_RAZON_SOCIAL = request.RazonSocial,
+            CLIV_NOMBRE_COMERCIAL = request.NombreComercial,
+            CLII_COD_TIPO_DOCUMENTO = request.CodigoTipoDocumento,
+            CLIV_NUMERO_DOCUMENTO = request.NumeroDocumento,
+            CLIV_SIGLAS = request.Siglas,
+            CLID_ANIVERSARIO = request.Aniversario,
+            CLIV_SITIO_WEB = request.SitioWeb,
+            CLIV_OBSERVACION = request.Observacion,
+            CLII_COD_TIPO_SECTOR = request.CodigoTipoSector,
+            CLII_COD_TERRITORIO = request.CodigoTerritorio,
+            CLII_COD_TIPO_CLIENTE = request.CodigoTipoCliente,
+            CLII_COD_TIPO_RUBRO = request.CodigoTipoRubro,
+            CLII_COD_TIPO_CATEGORIA = request.CodigoTipoCategoria,
+            CLII_COD_TIPO_ESTADO_CLIENTE = request.CodigoTipoEstadoCliente,
+            CLIB_EXCEPCION = request.Excepcion,
+            CLII_COD_CLIENTE_PADRE = request.CodigoClientePadre,
+            CLIB_CATEGORIA_AUTOMATICA = request.CategoriaAutomatica,
+            CLIB_ES_PROVINCIA = request.EsProvincia,
+            CLII_CODIGO_CC = request.CodigoCC,
+            CLII_CODIGO_CP = request.CodigoCP,
+            CLII_EST_REGISTRO = request.EstadoRegistro,
+            CLIV_USUARIO_CREACION = request.UsuarioCreacion,
+            CLID_FECHA_CREACION = request.FechaCreacion,
+            CLIV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            CLID_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            CLII_NRO_TRABAJADORES = request.NroTrabajadores,
+            CLII_NRO_SEDES = request.NroSedes,
+            CLII_COD_CLIENTEORIGEN = request.CodigoClienteOrigen,
+            CLII_COD_CLIENTECANAL = request.CodigoClienteCanal
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateClientMeetingCrmAsync(ClientMeetingCrmUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            REUI_COD_REUNION = request.CodigoReunion,
             REUV_ASUNTO = request.Asunto,
             REUV_DESCRIPCION = request.Descripcion,
+            REUI_COD_TIPO_ESTADO = request.CodigoTipoEstado,
+            REUI_COD_TIPO_REUNION = request.CodigoTipoReunion,
             REUD_FECHA_INICIO = request.FechaInicio,
             REUD_FECHA_FIN = request.FechaFin,
             REUI_DURACION_HORAS = request.DuracionHoras,
             REUI_DURACION_MINUTOS = request.DuracionMinutos,
-            REUV_REPETIR_DIAS_SEMANA = request.RepetirDiasSemana,
-            REUI_COD_TIPO_ESTADO = request.CodigoTipoEstado,
-            REUI_COD_TIPO_REUNION = request.CodigoTipoReunion,
+            REUI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad,
             REUI_COD_TIPO_REPETIR_FRECUENCIA = request.CodigoTipoRepetirFrecuencia,
-            REUI_REPETIR_INTERVALO = request.RepetirIntervalo,
-            REUI_COD_TIPO_REPETIR = request.CodigoTipoRepetir,
-            REUD_REPETIR_FECHA_HASTA = request.RepetirFechaHasta,
-            REUI_REPETIR_CANTIDAD = request.RepetirCantidad,
             REUI_COD_TIPO_HORA_ALERTA_EMERGENTE = request.CodigoTipoHoraAlertaEmergente,
             REUI_COD_TIPO_HORA_ALERTA_CORREO = request.CodigoTipoHoraAlertaCorreo,
-            REUI_COD_REUNION_PADRE = request.CodigoReunionPadre,
             REUI_EST_REGISTRO = request.EstadoRegistro,
             REUV_USUARIO_CREACION = request.UsuarioCreacion,
             REUD_FECHA_CREACION = request.FechaCreacion,
             REUV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
             REUD_FECHA_ACTUALIZACION = request.FechaActualizacion,
-            REUI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad,
-            direccionId = request.DireccionId,
-            flg_asignacion_reunion = request.FlgAsignacionReunion,
             cod_motivo_eliminacion = request.CodigoMotivoEliminacion,
             desc_motivo_eliminacion = request.DescripcionMotivoEliminacion
         };
@@ -162,7 +239,173 @@ public  class ClientCrmRepository:IClientCrmRepository
         try
         {
             await dapperWrapper.QueryAsync<OperationResult>(
-               ClientCrmStore.SpCreaTelefonoClienteCrm,
+              ClientCrmStore.SpActualizaClienteMeetingCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
+    public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            DIRI_COD_DIRECCION = request.CodDireccion,
+            RCDI_COD_CLIENTE = request.CodCliente,
+            DIRV_ALIAS = request.Alias,
+            DIRV_DIRECCION = request.Direccion,
+            DIRC_UBIGEO = request.Ubigeo,
+            DIRN_LATITUD = request.Latitud,
+            DIRN_LONGITUD = request.Longitud,
+            DIRI_COD_TIPO_VIA = request.CodTipoVia,
+            DIRV_NOMBRE_VIA = request.NombreVia,
+            DIRI_COD_TIPO_NUM = request.CodTipoNum,
+            DIRV_NOMBRE_NUM = request.NombreNum,
+            DIRI_COD_TIPO_NIV = request.CodTipoNiv,
+            DIRV_NOMBRE_NIV = request.NombreNiv,
+            DIRI_COD_TIPO_INM = request.CodTipoInm,
+            DIRV_NOMBRE_INM = request.NombreInm,
+            DIRV_MANZANA = request.Manzana,
+            DIRV_LOTE = request.Lote,
+            DIRI_COD_TIPO_UBI = request.CodTipoUbi,
+            DIRV_NOMBRE_UBI = request.NombreUbi,
+            DIRI_COD_TIPO_SUB_UBI = request.CodTipoSubUbi,
+            DIRV_NOMBRE_SUB_UBI = request.NombreSubUbi,
+            DIRV_REFERENCIA = request.Referencia,
+            DIRV_SECTOR = request.Sector,
+            DIRV_ETAPA = request.Etapa,
+            DIRV_COD_TIPO_FUNCION = request.CodTipoFuncion,
+            DIRI_COD_TIPO_CLASIF = request.CodTipoClasif,
+            DIRI_COD_TIPO_PREDEF = request.CodTipoPredef,
+            DIRI_COD_TIPO_ESTADO = request.CodTipoEstado,
+            DIRI_EST_REGISTRO = request.EstRegistro,
+            DIRV_USUARIO_CREACION = request.UsuarioCreacion,
+            DIRD_FECHA_CREACION = request.FechaCreacion,
+            DIRV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            DIRD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            DIRB_DIRECCION_VENTA_DIRECTA = request.DireccionVentaDirecta,
+            DIRI_COD_ANT = request.CodAnt,
+            DIRI_CANT_PISOS = request.CantPisos,
+            flg_direccion_fiscal_p = request.FlgDireccionFiscal,
+            desc_direccion_fiscal = request.DescDireccionFiscal,
+            flg_win_infraestructura_p = request.FlgWinInfraestructura,
+            num_piso_servicio_p = request.NumPisoServicio,
+            desc_archivo_p = request.DescArchivo,
+            archivo_cargado_p = request.ArchivoCargado
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteDireccionCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
+    public async Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientAddressSpParameters parameters = ClientAddressSpParameters.FromRequest(request);
+
+        const string outputDiriCodDireccion = ClientAddressSpParameters.DIRI_COD_DIRECCION;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientAddressSpParameters, int>(
+                ClientCrmStore.SpCrearClienteDireccionCrm,
+                parameters,
+                p => p.Add(outputDiriCodDireccion, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputDiriCodDireccion
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente direccion creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente direccion." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    
+    public async Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientContactSpParameters parameters = ClientContactSpParameters.FromRequest(request);
+
+        const string outputRcciCodContacto = ClientContactSpParameters.RCCI_COD_CONTACTO;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientContactSpParameters, int>(
+                ClientCrmStore.SpCrearClienteContactoCrm,
+                parameters,
+                p => p.Add(outputRcciCodContacto, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputRcciCodContacto
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente contacto creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente contacto." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCRI_COD_CONTACTO = request.CodContacto,
+            CORV_DIRECCION_CORREO = request.DireccionCorreo,
+            RCRV_TIPO_CORREO = request.TipoCorreo,
+            RCRB_PRINCIPAL = request.Principal,
+            RCRB_ENVIO_ALERTA_TELEFONIA = request.EnvioAlertaTelefonia,
+            CORI_EST_REGISTRO = request.EstRegistro,
+            CORV_USUARIO_CREACION = request.UsuarioCreacion,
+            CORD_FECHA_CREACION = request.FechaCreacion,
+            CORV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            CORD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            flg_acceso_portal = request.FlgAccesoPortal.HasValue,
+            MODULES = request.Modules
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpCrearCorreoContactoCrm,
                parameters
            );
 
@@ -173,44 +416,6 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
-
-    //public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
-    //{
-    //    ArgumentNullException.ThrowIfNull(request);
-    //    ClientCrmSpGuardarClienteUsuario parameters = ClientCrmSpGuardarClienteUsuario.FromRequest(request);
-
-    //    const string outputDesMensajeImportado = ClientCrmSpGuardarClienteUsuario.DES_MENSAJE_IMPORTADO;
-    //    const string outputCodRespuestaImportado = ClientCrmSpGuardarClienteUsuario.COD_RESPUESTA_IMPORTADO;
-
-    //    try
-    //    {
-    //        int guardarClientePorUsuario = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientCrmSpGuardarClienteUsuario, int>(
-    //            ClientCrmStore.SpGuardarClientePorUsuarioCrm,
-    //            parameters,
-    //           p =>
-    //           {
-    //               p.Add(outputCodRespuestaImportado, dbType: DbType.Int32, direction: ParameterDirection.Output);
-    //               p.Add(outputDesMensajeImportado, dbType: DbType.String, direction: ParameterDirection.Output, size: 500);
-    //           },
-    //            outputCodRespuestaImportado
-    //        );
-
-    //        if (guardarClientePorUsuario > 0)
-    //        {
-    //            return new OperationResult()
-    //            {
-    //                CodResultado = guardarClientePorUsuario,
-    //                DesResultado = $"Cliente guardado exitosamente: {guardarClientePorUsuario}"
-    //            };
-    //        }
-
-    //        return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se pudo guardar el cliente." };
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
-    //    }
-    //}
 
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
