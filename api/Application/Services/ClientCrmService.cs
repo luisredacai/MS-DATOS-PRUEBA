@@ -92,8 +92,12 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.CreateClientCallCrmAsync(clientcrm);
         return result;
     }
-
-    
+    public async Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request)
+    {
+        ClientCallUpdate clientcrm = mapper.Map<ClientCallUpdate>(request);
+        OperationResult result = await clientcrmRepository.UpdateClientCallCrmAsync(clientcrm);
+        return result;
+    }
 
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {

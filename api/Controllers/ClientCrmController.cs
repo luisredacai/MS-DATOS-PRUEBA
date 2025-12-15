@@ -80,6 +80,15 @@ public class ClientCrmController : Controller
     }
 
     [AllowAnonymous]
+    [HttpPost("update-clientcall-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> UpdateClientCallCrm([FromBody] ClientCallUpdate request)
+    {
+        OperationResult result = await clientcrmService.UpdateClientCallCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
     [HttpPost("create-clientaddress-crm")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
     public async Task<IActionResult> CreateClientAddressCrm([FromBody] ClientAddressCreate request)

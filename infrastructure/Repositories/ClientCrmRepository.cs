@@ -251,6 +251,47 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            LLAI_COD_LLAMADA = request.CodLlamada,
+            LLAV_ASUNTO = request.Asunto,
+            LLAV_DESCRIPCION = request.Descripcion,
+            LLAI_COD_TIPO_ESTADO = request.CodTipoEstado,
+            LLAI_COD_TIPO_LLAMADA = request.CodTipoLlamada,
+            LLAD_FECHA_INICIO = request.FechaInicio,
+            LLAD_FECHA_FIN = request.FechaFin,
+            LLAI_DURACION_HORAS = request.DuracionHoras,
+            LLAI_DURACION_MINUTOS = request.DuracionMinutos,
+            LLAI_COD_TIPO_REPETIR_FRECUENCIA = request.CodTipoRepetirFrecuencia,
+            LLAI_COD_TIPO_HORA_ALERTA_EMERGENTE = request.CodTipoHoraAlertaEmergente,
+            LLAI_COD_TIPO_HORA_ALERTA_CORREO = request.CodTipoHoraAlertaCorreo,
+            LLAI_EST_REGISTRO = request.EstRegistro,
+            LLAV_USUARIO_CREACION = request.UsuarioCreacion,
+            LLAD_FECHA_CREACION = request.FechaCreacion,
+            LLAV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            LLAD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            LLI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteCallCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
     public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
     {
         ArgumentNullException.ThrowIfNull(request);
