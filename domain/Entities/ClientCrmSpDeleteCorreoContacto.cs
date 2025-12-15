@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientCrmSpDeleteCorreoContacto
 {
     public int? PEI_CORI_COD_CORREO { get; set; }

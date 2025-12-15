@@ -1,9 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientCrmSpDeleteDireccionCliente
 {
     public const string NUM_MODELACIONES = "@NUM_MODELACIONES";

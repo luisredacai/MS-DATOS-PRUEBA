@@ -1,9 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientCrmSpGuardarClienteUsuario
 {
     public const string DES_MENSAJE_IMPORTADO = "@des_mensaje_importado";

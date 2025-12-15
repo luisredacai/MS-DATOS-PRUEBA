@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientCrmGetCorreoContacto
 {
     public int? CorreoId { get; set; }
@@ -20,5 +13,3 @@ public class ClientCrmGetCorreoContacto_Respuesta
     public bool? flg_acceso_portal { get; set; }
     public string MODULOS { get; set; }
 }
-
-
