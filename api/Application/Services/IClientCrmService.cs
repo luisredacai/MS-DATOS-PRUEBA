@@ -14,6 +14,11 @@ public interface IClientCrmService
     Task<OperationResult> DeleteReunionClienteCrmAsync(ClientCrmDeleteReunionCliente request);
     Task<OperationResult> DeleteLlamadaClienteCrmAsync(ClientCrmDeleteLlamadaCliente request);
     Task<OperationResult> DeleteCorreoContactoCrmAsync(ClientCrmDeleteCorreoContacto request);
+    Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request);
+    Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request);
+    Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request);
+    Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request);
+    Task<OperationResult> DeletePhoneClientCrmAsync(ClientPhoneCrmDelete request);
     Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request);
     Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request);
     Task<OperationResult> DeleteDireccionClienteCrmAsync(ClientCrmDeleteDireccionCliente request);

@@ -251,6 +251,47 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            LLAI_COD_LLAMADA = request.CodLlamada,
+            LLAV_ASUNTO = request.Asunto,
+            LLAV_DESCRIPCION = request.Descripcion,
+            LLAI_COD_TIPO_ESTADO = request.CodTipoEstado,
+            LLAI_COD_TIPO_LLAMADA = request.CodTipoLlamada,
+            LLAD_FECHA_INICIO = request.FechaInicio,
+            LLAD_FECHA_FIN = request.FechaFin,
+            LLAI_DURACION_HORAS = request.DuracionHoras,
+            LLAI_DURACION_MINUTOS = request.DuracionMinutos,
+            LLAI_COD_TIPO_REPETIR_FRECUENCIA = request.CodTipoRepetirFrecuencia,
+            LLAI_COD_TIPO_HORA_ALERTA_EMERGENTE = request.CodTipoHoraAlertaEmergente,
+            LLAI_COD_TIPO_HORA_ALERTA_CORREO = request.CodTipoHoraAlertaCorreo,
+            LLAI_EST_REGISTRO = request.EstRegistro,
+            LLAV_USUARIO_CREACION = request.UsuarioCreacion,
+            LLAD_FECHA_CREACION = request.FechaCreacion,
+            LLAV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            LLAD_FECHA_ACTUALIZACION = request.FechaActualizacion,
+            LLI_IDCONTACTO_ACTIVIDAD = request.IdContactoActividad
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+              ClientCrmStore.SpActualizaClienteCallCrm,
+              parameters
+          );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+        }
+    }
+
     public async Task<OperationResult> UpdateClientAddressCrmAsync(ClientAddressUpdate request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -382,6 +423,39 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCallSpParameters parameters = ClientCallSpParameters.FromRequest(request);
+
+        const string outputCodLlamada = ClientCallSpParameters.COD_LLAMADA;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientCallSpParameters, int>(
+                ClientCrmStore.SpCrearClienteLlamadaCrm,
+                parameters,
+                p => p.Add(outputCodLlamada, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputCodLlamada
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente llamada creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente llamada." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
     public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -406,6 +480,88 @@ public  class ClientCrmRepository:IClientCrmRepository
         {
             await dapperWrapper.QueryAsync<OperationResult>(
                ClientCrmStore.SpCrearCorreoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCEI_COD_CONTACTO = request.CodContacto,
+            RCEB_PRINCIPAL = request.EsPrincipal,
+            TELV_NUMERO_TELEFONO = request.NumeroTelefono,
+            TELV_NUMERO_ANEXO = request.NumeroAnexo,
+            TELI_COD_TIPO_TELEFONO = request.CodTipoTelefono,
+            TELI_COD_TIPO_OPERADOR = request.CodTipoOperador,
+            TELI_EST_REGISTRO = request.EstRegistro,
+            TELV_USUARIO_CREACION = request.UsuarioCreacion,
+            TELD_FECHA_CREACION = request.FechaCreacion,
+            TELV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            TELD_FECHA_ACTUALIZACION = request.FechaActualizacion
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpCrearTelefonoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCOI_COD_CORREO = request.CodCorreo,
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpEliminarCorreoClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult> DeletePhoneClientCrmAsync(ClientPhoneCrmDelete request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCTI_COD_TELEFONO = request.CodTelefono,
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpEliminarTelefonoClienteCrm,
                parameters
            );
 

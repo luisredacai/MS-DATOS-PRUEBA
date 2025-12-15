@@ -1,17 +1,7 @@
-﻿using api.Application.DTO.Client;
-using api.Application.Services;
-using AutoMapper;
-using domain.Common;
+﻿using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
-using infrastructure.Exceptions;
-using infrastructure.Persistence;
-using infrastructure.Utils;
-using lib.on.middleware.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using static infrastructure.Utils.StoredProcedureNames;
+
 namespace api.Application.Services;
 public class ClientCrmService : IClientCrmService
 {
@@ -76,6 +66,39 @@ public class ClientCrmService : IClientCrmService
     {
         CorreoContactCrmCreate clientcrm = mapper.Map<CorreoContactCrmCreate>(request);
         OperationResult result = await clientcrmRepository.CreateCorreoContactCrmAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request)
+    {
+        PhoneContactCrmCreate clientcrm = mapper.Map<PhoneContactCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreatePhoneContactCrmAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request)
+    {
+        ClientCallCrmCreate clientcrm = mapper.Map<ClientCallCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateClientCallCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request)
+    {
+        ClientCallUpdate clientcrm = mapper.Map<ClientCallUpdate>(request);
+        OperationResult result = await clientcrmRepository.UpdateClientCallCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request)
+    {
+        ClientCorreoCrmDelete clientcrm = mapper.Map<ClientCorreoCrmDelete>(request);
+        OperationResult result = await clientcrmRepository.DeleteCorreoClientCrmAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> DeletePhoneClientCrmAsync(ClientPhoneCrmDelete request)
+    {
+        ClientPhoneCrmDelete clientcrm = mapper.Map<ClientPhoneCrmDelete>(request);
+        OperationResult result = await clientcrmRepository.DeletePhoneClientCrmAsync(clientcrm);
         return result;
     }
 

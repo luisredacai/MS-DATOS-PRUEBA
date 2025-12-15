@@ -22,10 +22,15 @@ public static class StoredProcedureNames
         public const string SpCreaMeetingClienteCrm = "CRM.v_SPI_INSERTAR_REUNION";
         public const string SpActualizaClienteCrm = "CRM.v_SPU_ACTUALIZA_CLIENTE";
         public const string SpActualizaClienteMeetingCrm = "crm.v_SPU_ACTUALIZA_REUNION";
+        public const string SpActualizaClienteCallCrm = "crm.v_SPU_ACTUALIZA_LLAMADA";
         public const string SpActualizaClienteDireccionCrm = "CRM.v_SPU_ACTUALIZAR_DIRECCION";
         public const string SpCrearClienteDireccionCrm = "CRM.v_CRM_INSERTAR_DIRECCION";
         public const string SpCrearClienteContactoCrm = "CRM.v_SPI_INSERTAR_CONTACTO";
+        public const string SpCrearClienteLlamadaCrm = "CRM.v_SPI_INSERTAR_LLAMADAS";
         public const string SpCrearCorreoContactoCrm = "CRM.v_SPI_INSERTAR_CORREO";
+        public const string SpCrearTelefonoContactoCrm = "CRM.v_SPI_INSERTAR_TELEFONO";
+        public const string SpEliminarCorreoClienteCrm = "CRM.v_ELIMINA_CORREOCLIENTE";
+        public const string SpEliminarTelefonoClienteCrm = "CRM.v_ELIMINA_TELEFONOCLIENTE";
         public const string SpGuardarClientePorUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_X_USUARIO";
         public const string SpGuardarClienteUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_USUARIO";
         public const string SpUpdateEstadoReunionPorClienteCrm = "CRM.CRM_SP_ACTUALIZAR_ESTADO_REUNION_X_CLIENTE";
