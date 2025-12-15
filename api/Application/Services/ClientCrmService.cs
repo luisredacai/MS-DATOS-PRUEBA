@@ -79,6 +79,22 @@ public class ClientCrmService : IClientCrmService
         return result;
     }
 
+    public async Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request)
+    {
+        PhoneContactCrmCreate clientcrm = mapper.Map<PhoneContactCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreatePhoneContactCrmAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request)
+    {
+        ClientCallCrmCreate clientcrm = mapper.Map<ClientCallCrmCreate>(request);
+        OperationResult result = await clientcrmRepository.CreateClientCallCrmAsync(clientcrm);
+        return result;
+    }
+
+    
+
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
         ClientCrmGuardarClientePorUsuario clientcrm = mapper.Map<ClientCrmGuardarClientePorUsuario>(request);

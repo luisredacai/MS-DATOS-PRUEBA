@@ -18,6 +18,8 @@ public interface IClientCrmRepository
     Task<OperationResult> CreateClientAddressCrmAsync(ClientAddressCreate request);
     Task<OperationResult> CreateClientContactCrmAsync(ClientContactCrmCreate request);
     Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request);
+    Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request);
+    Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request);
     Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request);
     Task<OperationResult> GuardarClienteUsuarioCrmAsync(ClientCrmGuardarClienteUsuario request);
     Task<OperationResult> UpdateEstadoReunionPorClienteCrmAsync(ClientCrmUpdateEstadoReunionPorCliente request);

@@ -105,7 +105,25 @@ public class ClientCrmController : Controller
         OperationResult result = await clientcrmService.CreateCorreoContactCrmAsync(request);
         return StatusCode(201, result);
     }
-    
+
+    [AllowAnonymous]
+    [HttpPost("create-phonecontact-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreatePhoneContactCrm([FromBody] PhoneContactCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreatePhoneContactCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("create-clientcall-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+    public async Task<IActionResult> CreateClientCallCrm([FromBody] ClientCallCrmCreate request)
+    {
+        OperationResult result = await clientcrmService.CreateClientCallCrmAsync(request);
+        return StatusCode(201, result);
+    }
+
     [HttpPost("guardar-cliente-por-usuario-crm")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> ClientCrmGuardarClientePorUsuario([FromBody] ClientCrmGuardarClientePorUsuario request)

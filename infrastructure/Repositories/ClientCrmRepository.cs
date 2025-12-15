@@ -382,6 +382,39 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCallSpParameters parameters = ClientCallSpParameters.FromRequest(request);
+
+        const string outputCodLlamada = ClientCallSpParameters.COD_LLAMADA;
+
+        try
+        {
+            int newCodReunion = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientCallSpParameters, int>(
+                ClientCrmStore.SpCrearClienteLlamadaCrm,
+                parameters,
+                p => p.Add(outputCodLlamada, dbType: DbType.Int32, direction: ParameterDirection.Output),
+                outputCodLlamada
+            );
+
+            if (newCodReunion > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = newCodReunion,
+                    DesResultado = $"Cliente llamada creado exitosamente. ID: {newCodReunion}"
+                };
+            }
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente llamada." };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
     public async Task<OperationResult> CreateCorreoContactCrmAsync(CorreoContactCrmCreate request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -417,6 +450,39 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
     }
 
+    public async Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCEI_COD_CONTACTO = request.CodContacto,
+            RCEB_PRINCIPAL = request.EsPrincipal,
+            TELV_NUMERO_TELEFONO = request.NumeroTelefono,
+            TELV_NUMERO_ANEXO = request.NumeroAnexo,
+            TELI_COD_TIPO_TELEFONO = request.CodTipoTelefono,
+            TELI_COD_TIPO_OPERADOR = request.CodTipoOperador,
+            TELI_EST_REGISTRO = request.EstRegistro,
+            TELV_USUARIO_CREACION = request.UsuarioCreacion,
+            TELD_FECHA_CREACION = request.FechaCreacion,
+            TELV_USUARIO_ACTUALIZACION = request.UsuarioActualizacion,
+            TELD_FECHA_ACTUALIZACION = request.FechaActualizacion
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpCrearTelefonoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
         ArgumentNullException.ThrowIfNull(request);
