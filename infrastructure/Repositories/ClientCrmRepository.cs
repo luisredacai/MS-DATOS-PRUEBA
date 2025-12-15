@@ -590,6 +590,7 @@ public  class ClientCrmRepository:IClientCrmRepository
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoContacto parameters = ClientCrmSpGetCorreoContacto.FromRequest(request);
+        string MensajeError = OperationMessages.RepositoryErrors.GetCorreoContacto;
         
         try
         {
@@ -598,11 +599,15 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
+            if (!result.Any()){
+                MensajeError = "No se encontraron datos para ese Id de correo";
+                throw new InvalidOperationException(MensajeError);
+            }
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.GetCorreoContacto, ex);
+            throw new RepositoryException(MensajeError, ex);
         }
     }
     public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
