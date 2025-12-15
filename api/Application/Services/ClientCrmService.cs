@@ -1,17 +1,7 @@
-﻿using api.Application.DTO.Client;
-using api.Application.Services;
-using AutoMapper;
-using domain.Common;
+﻿using AutoMapper;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
-using infrastructure.Repositories;
-using infrastructure.Exceptions;
-using infrastructure.Persistence;
-using infrastructure.Utils;
-using lib.on.middleware.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using static infrastructure.Utils.StoredProcedureNames;
+
 namespace api.Application.Services;
 public class ClientCrmService : IClientCrmService
 {

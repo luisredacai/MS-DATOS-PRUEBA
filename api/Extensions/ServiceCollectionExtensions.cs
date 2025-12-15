@@ -17,7 +17,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IMongoWrapper, MongoWrapper>();
 
         services.AddAutoMapper(typeof(MappingProfile));
-        services.AddAutoMapper(typeof(CreditScoreMappingProfile));
 
         services.AddScoped<IClientCrmService, ClientCrmService>();
         services.AddScoped<IClientCrmRepository, ClientCrmRepository>();
