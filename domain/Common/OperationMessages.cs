@@ -58,6 +58,21 @@ public static class OperationMessages
         public const string ProspectoTempMasivoMigrar = "Error al migrar el/los prospecto masivo temporal a cliente";
         public const string ProspectoTempMasivoConsultar = "Error al consultar el prospecto masivo temporal";
         public const string ProspectoTempMasivoDelete = "Error al eliminar el prospecto masivo temporal";
+
+        public const string UpdateEstadoReunionPorCliente = "Error al actualizar la reunion del cliente";
+        public const string GuardarClientePorUsuario = "Error al asignar Vendedor/Postventa al cliente";
+        public const string GuardarClienteUsuario = "Error al asignar Vendedor/Postventa al cliente";
+        public const string DeleteReunionCliente = "Error al eliminar la reunion del Cliente";
+        public const string DeleteLlamadaCliente = "Error al eliminar la llamada al Cliente";
+        public const string DeleteCorreoContacto = "Error al eliminar el correo del contacto";
+        public const string GetCorreoContacto = "Error al obtener el correo del contacto";
+        public const string DeleteTelefonoContacto = "Error al eliminar el telefono del contacto";
+        public const string DeleteDireccionCliente = "Error al eliminar la direccion del cliente";
+        public const string GetCorreoPorIdContacto = "Error al obtener el correo del contacto";
+
+
+
+
     }
 
     public static OperationResult GetOperationResult(int code)
