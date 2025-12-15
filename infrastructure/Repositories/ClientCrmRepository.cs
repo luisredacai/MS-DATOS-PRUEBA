@@ -427,7 +427,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
         try
         {
-            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+            Dictionary<string, object> outputResults = await dapperWrapper.ExecuteWithOutputAsync(
                 ClientCrmStore.SpGuardarClientePorUsuarioCrm,
                 parameters,
                 p =>
@@ -460,7 +460,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClientePorUsuario, ex);
         }
     }
 
@@ -474,7 +474,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
         try
         {
-            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+            Dictionary<string, object> outputResults = await dapperWrapper.ExecuteWithOutputAsync(
                 ClientCrmStore.SpGuardarClienteUsuarioCrm,
                 parameters,
                 p =>
@@ -507,7 +507,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClienteUsuario, ex);
         }
     }
     public async Task<OperationResult> UpdateEstadoReunionPorClienteCrmAsync(ClientCrmUpdateEstadoReunionPorCliente request)
@@ -525,7 +525,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateEstadoReunionPorCliente, ex);
         }
     }
 
@@ -545,7 +545,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteReunionCliente, ex);
         }
     }
     public async Task<OperationResult> DeleteLlamadaClienteCrmAsync(ClientCrmDeleteLlamadaCliente request)
@@ -564,7 +564,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteLlamadaCliente, ex);
         }
     }
     public async Task<OperationResult> DeleteCorreoContactoCrmAsync(ClientCrmDeleteCorreoContacto request)
@@ -583,7 +583,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteCorreoContacto, ex);
         }
     }
     public async Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
@@ -602,7 +602,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetCorreoContacto, ex);
         }
     }
     public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
@@ -621,7 +621,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteTelefonoContacto, ex);
         }
     }
     public async Task<OperationResult> DeleteDireccionClienteCrmAsync(ClientCrmDeleteDireccionCliente request)
@@ -633,7 +633,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
         try
         {
-            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+            Dictionary<String, object> outputResults = await dapperWrapper.ExecuteWithOutputAsync(
                 ClientCrmStore.SpDeleteDireccionClienteCrm,
                 parameters,
                 p =>
@@ -663,7 +663,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteDireccionCliente, ex);
         }
     }
     public async Task<ClientCrmGetCorreoPorIdContacto_Respuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
@@ -682,7 +682,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GetCorreoPorIdContacto, ex);
         }
     }
 }
