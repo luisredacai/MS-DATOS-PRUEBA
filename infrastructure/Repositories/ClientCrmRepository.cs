@@ -173,4 +173,311 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
+
+    //public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
+    //{
+    //    ArgumentNullException.ThrowIfNull(request);
+    //    ClientCrmSpGuardarClienteUsuario parameters = ClientCrmSpGuardarClienteUsuario.FromRequest(request);
+
+    //    const string outputDesMensajeImportado = ClientCrmSpGuardarClienteUsuario.DES_MENSAJE_IMPORTADO;
+    //    const string outputCodRespuestaImportado = ClientCrmSpGuardarClienteUsuario.COD_RESPUESTA_IMPORTADO;
+
+    //    try
+    //    {
+    //        int guardarClientePorUsuario = await dapperWrapper.ExecuteWithOutputAndInputAsync<ClientCrmSpGuardarClienteUsuario, int>(
+    //            ClientCrmStore.SpGuardarClientePorUsuarioCrm,
+    //            parameters,
+    //           p =>
+    //           {
+    //               p.Add(outputCodRespuestaImportado, dbType: DbType.Int32, direction: ParameterDirection.Output);
+    //               p.Add(outputDesMensajeImportado, dbType: DbType.String, direction: ParameterDirection.Output, size: 500);
+    //           },
+    //            outputCodRespuestaImportado
+    //        );
+
+    //        if (guardarClientePorUsuario > 0)
+    //        {
+    //            return new OperationResult()
+    //            {
+    //                CodResultado = guardarClientePorUsuario,
+    //                DesResultado = $"Cliente guardado exitosamente: {guardarClientePorUsuario}"
+    //            };
+    //        }
+
+    //        return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se pudo guardar el cliente." };
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+    //    }
+    //}
+
+    public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpGuardarClientePorUsuario parameters = ClientCrmSpGuardarClientePorUsuario.FromRequest(request);
+
+        const string outputDesMensajeImportado = ClientCrmSpGuardarClientePorUsuario.DES_MENSAJE_IMPORTADO;
+        const string outputCodRespuestaImportado = ClientCrmSpGuardarClientePorUsuario.COD_RESPUESTA_IMPORTADO;
+
+        try
+        {
+            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+                ClientCrmStore.SpGuardarClientePorUsuarioCrm,
+                parameters,
+                p =>
+                {
+                    p.Add(outputCodRespuestaImportado, dbType: DbType.Int32, direction: ParameterDirection.Output);
+                    p.Add(outputDesMensajeImportado, dbType: DbType.String, direction: ParameterDirection.Output, size: 500);
+                },
+                outputCodRespuestaImportado,
+                outputDesMensajeImportado
+            );
+
+            // Obtener valores con el nombre limpio (sin @)
+            int codigoRespuesta = Convert.ToInt32(outputResults[outputCodRespuestaImportado.TrimStart('@')]);
+            string mensajeRespuesta = outputResults[outputDesMensajeImportado.TrimStart('@')]?.ToString() ?? string.Empty;
+
+            if (codigoRespuesta > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = codigoRespuesta,
+                    DesResultado = mensajeRespuesta
+                };
+            }
+
+            return new OperationResult()
+            {
+                CodResultado = codigoRespuesta,
+                DesResultado = mensajeRespuesta
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult> GuardarClienteUsuarioCrmAsync(ClientCrmGuardarClienteUsuario request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpGuardarClienteUsuario parameters = ClientCrmSpGuardarClienteUsuario.FromRequest(request);
+
+        const string outputDesMensajeImportado = ClientCrmSpGuardarClienteUsuario.DES_MENSAJE_IMPORTADO;
+        const string outputCodRespuestaImportado = ClientCrmSpGuardarClienteUsuario.COD_RESPUESTA_IMPORTADO;
+
+        try
+        {
+            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+                ClientCrmStore.SpGuardarClienteUsuarioCrm,
+                parameters,
+                p =>
+                {
+                    p.Add(outputCodRespuestaImportado, dbType: DbType.Int32, direction: ParameterDirection.Output);
+                    p.Add(outputDesMensajeImportado, dbType: DbType.String, direction: ParameterDirection.Output, size: 500);
+                },
+                outputCodRespuestaImportado,
+                outputDesMensajeImportado
+            );
+
+            // Obtener valores con el nombre limpio (sin @)
+            int codigoRespuesta = Convert.ToInt32(outputResults[outputCodRespuestaImportado.TrimStart('@')]);
+            string mensajeRespuesta = outputResults[outputDesMensajeImportado.TrimStart('@')]?.ToString() ?? string.Empty;
+
+            if (codigoRespuesta > 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = codigoRespuesta,
+                    DesResultado = mensajeRespuesta
+                };
+            }
+
+            return new OperationResult()
+            {
+                CodResultado = codigoRespuesta,
+                DesResultado = mensajeRespuesta
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> UpdateEstadoReunionPorClienteCrmAsync(ClientCrmUpdateEstadoReunionPorCliente request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpUpdateEstadoReunionPorCliente parameters = ClientCrmSpUpdateEstadoReunionPorCliente.FromRequest(request);
+
+        try {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpUpdateEstadoReunionPorClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+
+    public async Task<OperationResult>DeleteReunionClienteCrmAsync(ClientCrmDeleteReunionCliente request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpDeleteReunionCliente parameters = ClientCrmSpDeleteReunionCliente.FromRequest(request);
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpDeleteReunionClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> DeleteLlamadaClienteCrmAsync(ClientCrmDeleteLlamadaCliente request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpDeleteLlamadaCliente parameters = ClientCrmSpDeleteLlamadaCliente.FromRequest(request);
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpDeleteLlamadaClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> DeleteCorreoContactoCrmAsync(ClientCrmDeleteCorreoContacto request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpDeleteCorreoContacto parameters = ClientCrmSpDeleteCorreoContacto.FromRequest(request);
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpDeleteCorreoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpGetCorreoContacto parameters = ClientCrmSpGetCorreoContacto.FromRequest(request);
+        
+        try
+        {
+            IEnumerable<ClientCrmGetCorreoContacto_Respuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoContacto_Respuesta>(
+               ClientCrmStore.SpGetCorreoContactoCrm,
+               parameters
+           );
+
+            return result?.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpDeleteTelefonoContacto parameters = ClientCrmSpDeleteTelefonoContacto.FromRequest(request);
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpDeleteTelefonoContactoCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<OperationResult> DeleteDireccionClienteCrmAsync(ClientCrmDeleteDireccionCliente request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpDeleteDireccionCliente parameters = ClientCrmSpDeleteDireccionCliente.FromRequest(request);
+
+        const string outputNumModelaciones = ClientCrmSpDeleteDireccionCliente.NUM_MODELACIONES;
+
+        try
+        {
+            var outputResults = await dapperWrapper.ExecuteWithOutputAsync(
+                ClientCrmStore.SpDeleteDireccionClienteCrm,
+                parameters,
+                p =>
+                {
+                    p.Add(outputNumModelaciones, dbType: DbType.Int32, direction: ParameterDirection.Output);
+                },
+                outputNumModelaciones
+            );
+
+            // Obtener valores con el nombre limpio (sin @)
+            int codigoRespuesta = Convert.ToInt32(outputResults[outputNumModelaciones.TrimStart('@')]);
+
+            if (codigoRespuesta == 0)
+            {
+                return new OperationResult()
+                {
+                    CodResultado = codigoRespuesta,
+                    DesResultado = "Se eliminó la direccion satisfactoriamente"
+                };
+            }
+
+            return new OperationResult()
+            {
+                CodResultado = codigoRespuesta,
+                DesResultado = "No se pudo eliminar la direccion. Tiene modelaciones relacionadas"
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+    public async Task<ClientCrmGetCorreoPorIdContacto_Respuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        ClientCrmSpGetCorreoPorIdContacto parameters = ClientCrmSpGetCorreoPorIdContacto.FromRequest(request);
+
+        try
+        {
+            IEnumerable<ClientCrmGetCorreoPorIdContacto_Respuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoPorIdContacto_Respuesta>(
+               ClientCrmStore.SpGetCorreoPorIdContactoCrm,
+               parameters
+           );
+
+            return result?.FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
 }

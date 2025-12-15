@@ -19,6 +19,16 @@ public static class StoredProcedureNames
         public const string SpCreaClienteCrm = "CRM.v_SPI_INSERTAR_CLIENTE";
         public const string SpCreaCorreoClienteCrm = "CRM.v_CRM_INSERTAR_CLIENTE_CORREO";
         public const string SpCreaTelefonoClienteCrm = "CRM.v_SPI_INSERT_TELEFONO_CLIENTE";
+        public const string SpGuardarClientePorUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_X_USUARIO";
+        public const string SpGuardarClienteUsuarioCrm = "CRM.CRM_SP_GUARDAR_CLIENTE_USUARIO";
+        public const string SpUpdateEstadoReunionPorClienteCrm = "CRM.CRM_SP_ACTUALIZAR_ESTADO_REUNION_X_CLIENTE";
+        public const string SpDeleteReunionClienteCrm = "CRM.CRM_SP_ELIMINAR_REUNION";
+        public const string SpDeleteLlamadaClienteCrm = "CRM.CRM_SP_ELIMINAR_LLAMADAS";
+        public const string SpDeleteCorreoContactoCrm = "CRM.v_SPI_ELIMINAR_CORREO";
+        public const string SpGetCorreoContactoCrm = "CRM.v_OBTENER_CORREOCONTACTO";
+        public const string SpDeleteTelefonoContactoCrm = "CRM.v_SPU_CLIENTE_CONTACTO_TELEFONO_ELIMINAR";
+        public const string SpDeleteDireccionClienteCrm = "CRM.v_ELIMINA_DIRECCION";
+        public const string SpGetCorreoPorIdContactoCrm = "CRM.v_SPL_LISTAR_CORREO";
     }
     public static class ClientStore
     {

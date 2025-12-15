@@ -1,11 +1,16 @@
 ﻿using api.Application.DTO.Client;
 using api.Application.Services;
 using AutoMapper;
+using domain.Common;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
+using infrastructure.Exceptions;
+using infrastructure.Persistence;
+using infrastructure.Utils;
 using lib.on.middleware.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static infrastructure.Utils.StoredProcedureNames;
 namespace api.Application.Services;
 public class ClientCrmService : IClientCrmService
 {
@@ -40,6 +45,67 @@ public class ClientCrmService : IClientCrmService
     {
         ClientMeetingCrmCreate clientcrm = mapper.Map<ClientMeetingCrmCreate>(request);
         OperationResult result = await clientcrmRepository.CreateClientMeetingCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
+    {
+        ClientCrmGuardarClientePorUsuario clientcrm = mapper.Map<ClientCrmGuardarClientePorUsuario>(request);
+        OperationResult result = await clientcrmRepository.GuardarClientePorUsuarioCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> GuardarClienteUsuarioCrmAsync(ClientCrmGuardarClienteUsuario request)
+    {
+        ClientCrmGuardarClienteUsuario clientcrm = mapper.Map<ClientCrmGuardarClienteUsuario>(request);
+        OperationResult result = await clientcrmRepository.GuardarClienteUsuarioCrmAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> UpdateEstadoReunionPorClienteCrmAsync(ClientCrmUpdateEstadoReunionPorCliente request)
+    {
+        ClientCrmUpdateEstadoReunionPorCliente clientcrm = mapper.Map<ClientCrmUpdateEstadoReunionPorCliente>(request);
+        OperationResult result = await clientcrmRepository.UpdateEstadoReunionPorClienteCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteReunionClienteCrmAsync(ClientCrmDeleteReunionCliente request)
+    {
+        ClientCrmDeleteReunionCliente clientcrm = mapper.Map<ClientCrmDeleteReunionCliente>(request);
+        OperationResult result = await clientcrmRepository.DeleteReunionClienteCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteLlamadaClienteCrmAsync(ClientCrmDeleteLlamadaCliente request)
+    {
+        ClientCrmDeleteLlamadaCliente clientcrm = mapper.Map<ClientCrmDeleteLlamadaCliente>(request);
+        OperationResult result = await clientcrmRepository.DeleteLlamadaClienteCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteCorreoContactoCrmAsync(ClientCrmDeleteCorreoContacto request)
+    {
+        ClientCrmDeleteCorreoContacto clientcrm = mapper.Map<ClientCrmDeleteCorreoContacto>(request);
+        OperationResult result = await clientcrmRepository.DeleteCorreoContactoCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
+    {
+        ClientCrmGetCorreoContacto clientcrm = mapper.Map<ClientCrmGetCorreoContacto>(request);
+        ClientCrmGetCorreoContacto_Respuesta result = await clientcrmRepository.GetCorreoContactoCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
+    {
+        ClientCrmDeleteTelefonoContacto clientcrm = mapper.Map<ClientCrmDeleteTelefonoContacto>(request);
+        OperationResult result = await clientcrmRepository.DeleteTelefonoContactoCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<OperationResult> DeleteDireccionClienteCrmAsync(ClientCrmDeleteDireccionCliente request)
+    {
+        ClientCrmDeleteDireccionCliente clientcrm = mapper.Map<ClientCrmDeleteDireccionCliente>(request);
+        OperationResult result = await clientcrmRepository.DeleteDireccionClienteCrmAsync(clientcrm);
+        return result;
+    }
+    public async Task<ClientCrmGetCorreoPorIdContacto_Respuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
+    {
+        ClientCrmGetCorreoPorIdContacto clientcrm = mapper.Map<ClientCrmGetCorreoPorIdContacto>(request);
+        ClientCrmGetCorreoPorIdContacto_Respuesta result = await clientcrmRepository.GetCorreoPorIdContactoCrmAsync(clientcrm);
         return result;
     }
 }

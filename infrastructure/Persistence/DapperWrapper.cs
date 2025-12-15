@@ -133,6 +133,7 @@ public class DapperWrapper : IDapperWrapper
         }
         return connectionString;
     }
+
     public async Task<TOutput> ExecuteWithOutputAndInputAsync<TInput, TOutput>(
     string storedProcedure,
     TInput inputParameters,
@@ -156,5 +157,36 @@ public class DapperWrapper : IDapperWrapper
         }
 
         throw new InvalidOperationException($"El parámetro de salida '{outputParameterName}' no se pudo leer después de la ejecución.");
+    }
+
+    public async Task<Dictionary<string, object>> ExecuteWithOutputAsync<TInput>(
+        string storedProcedure,
+        TInput inputParameters,
+        Action<DynamicParameters> outputConfiguration,
+        params string[] outputParameterNames)
+    {
+        DynamicParameters dapperParams = new DynamicParameters(inputParameters);
+        outputConfiguration(dapperParams);
+
+        using SqlConnection connection = await GetSqlConnectionAsync();
+
+        await connection.ExecuteAsync(
+            storedProcedure,
+            dapperParams,
+            commandType: CommandType.StoredProcedure
+        );
+
+        var results = new Dictionary<string, object>();
+
+        foreach (var paramName in outputParameterNames)
+        {
+            var cleanParamName = paramName.TrimStart('@');
+            if (dapperParams.ParameterNames.Contains(cleanParamName))
+            {
+                results[cleanParamName] = dapperParams.Get<object>(cleanParamName);
+            }
+        }
+
+        return results;
     }
 }

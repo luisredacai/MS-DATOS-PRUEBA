@@ -14,4 +14,7 @@ public interface IDapperWrapper
     Task ExecuteInTransactionAsync(Func<IDbTransaction, Task> operation);
     Task<IDbConnection> GetConnectionAsync();
     Task<TOutput> ExecuteWithOutputAndInputAsync<TInput, TOutput>(string storedProcedure,TInput inputParameters,Action<DynamicParameters> outputConfiguration,string outputParameterName);
+    Task<Dictionary<string, object>> ExecuteWithOutputAsync<TInput>(string storedProcedure,TInput inputParameters,Action<DynamicParameters> outputConfiguration,params string[] outputParameterNames);
+
+
 }
