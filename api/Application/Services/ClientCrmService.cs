@@ -105,6 +105,13 @@ public class ClientCrmService : IClientCrmService
         return result;
     }
 
+    public async Task<OperationResult> DeletePhoneClientCrmAsync(ClientPhoneCrmDelete request)
+    {
+        ClientPhoneCrmDelete clientcrm = mapper.Map<ClientPhoneCrmDelete>(request);
+        OperationResult result = await clientcrmRepository.DeletePhoneClientCrmAsync(clientcrm);
+        return result;
+    }
+
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
         ClientCrmGuardarClientePorUsuario clientcrm = mapper.Map<ClientCrmGuardarClientePorUsuario>(request);
