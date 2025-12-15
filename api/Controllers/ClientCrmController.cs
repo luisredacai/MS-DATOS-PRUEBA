@@ -133,6 +133,15 @@ public class ClientCrmController : Controller
         return StatusCode(201, result);
     }
 
+    [AllowAnonymous]
+    [HttpPost("delete-correoclient-crm")]
+    [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
+    public async Task<IActionResult> DeleteCorreoClientCrm([FromBody] ClientCorreoCrmDelete request)
+    {
+        OperationResult result = await clientcrmService.DeleteCorreoClientCrmAsync(request);
+        return StatusCode(200, result);
+    }
+
     [HttpPost("guardar-cliente-por-usuario-crm")]
     [ProducesResponseType(typeof(OperationResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> ClientCrmGuardarClientePorUsuario([FromBody] ClientCrmGuardarClientePorUsuario request)

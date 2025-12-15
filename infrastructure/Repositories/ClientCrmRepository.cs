@@ -524,6 +524,31 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
         }
     }
+
+    public async Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCOI_COD_CORREO = request.CodCorreo,
+        };
+
+        try
+        {
+            await dapperWrapper.QueryAsync<OperationResult>(
+               ClientCrmStore.SpEliminarCorreoClienteCrm,
+               parameters
+           );
+
+            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+        }
+    }
+ 
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {
         ArgumentNullException.ThrowIfNull(request);

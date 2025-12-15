@@ -98,6 +98,12 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.UpdateClientCallCrmAsync(clientcrm);
         return result;
     }
+    public async Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request)
+    {
+        ClientCorreoCrmDelete clientcrm = mapper.Map<ClientCorreoCrmDelete>(request);
+        OperationResult result = await clientcrmRepository.DeleteCorreoClientCrmAsync(clientcrm);
+        return result;
+    }
 
     public async Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request)
     {

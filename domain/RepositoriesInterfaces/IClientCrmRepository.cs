@@ -21,6 +21,7 @@ public interface IClientCrmRepository
     Task<OperationResult> CreatePhoneContactCrmAsync(PhoneContactCrmCreate request);
     Task<OperationResult> CreateClientCallCrmAsync(ClientCallCrmCreate request);
     Task<OperationResult> UpdateClientCallCrmAsync(ClientCallUpdate request);
+    Task<OperationResult> DeleteCorreoClientCrmAsync(ClientCorreoCrmDelete request);
     Task<OperationResult> GuardarClientePorUsuarioCrmAsync(ClientCrmGuardarClientePorUsuario request);
     Task<OperationResult> GuardarClienteUsuarioCrmAsync(ClientCrmGuardarClienteUsuario request);
     Task<OperationResult> UpdateEstadoReunionPorClienteCrmAsync(ClientCrmUpdateEstadoReunionPorCliente request);
