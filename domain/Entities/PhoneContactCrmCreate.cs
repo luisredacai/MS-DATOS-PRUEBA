@@ -9,7 +9,7 @@ namespace domain.Entities;
 public class PhoneContactCrmCreate
 {
     public int CodContacto { get; set; }
-    public int? EsPrincipal { get; set; }
+    public int EsPrincipal { get; set; }
     public string NumeroTelefono { get; set; }
     public string NumeroAnexo { get; set; }
     public int CodTipoTelefono { get; set; }
