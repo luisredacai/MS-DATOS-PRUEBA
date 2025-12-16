@@ -27,7 +27,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpParameters parameters = ClientCrmSpParameters.FromRequest(request);
 
-        const string outputCliiCodCliente = ClientCrmSpParameters.CLII_COD_CLIENTE;
+        string outputCliiCodCliente = ClientCrmSpParameters.CLII_COD_CLIENTE;
 
         try
         {
@@ -128,7 +128,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientMeetingSpParameters parameters = ClientMeetingSpParameters.FromRequest(request);
 
-        const string outputCodReunion = ClientMeetingSpParameters.COD_REUNION;
+        string outputCodReunion = ClientMeetingSpParameters.COD_REUNION;
 
         try
         {
@@ -362,7 +362,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientAddressSpParameters parameters = ClientAddressSpParameters.FromRequest(request);
 
-        const string outputDiriCodDireccion = ClientAddressSpParameters.DIRI_COD_DIRECCION;
+        string outputDiriCodDireccion = ClientAddressSpParameters.DIRI_COD_DIRECCION;
 
         try
         {
@@ -395,7 +395,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientContactSpParameters parameters = ClientContactSpParameters.FromRequest(request);
 
-        const string outputRcciCodContacto = ClientContactSpParameters.RCCI_COD_CONTACTO;
+        string outputRcciCodContacto = ClientContactSpParameters.RCCI_COD_CONTACTO;
 
         try
         {
@@ -428,7 +428,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientCallSpParameters parameters = ClientCallSpParameters.FromRequest(request);
 
-        const string outputCodLlamada = ClientCallSpParameters.COD_LLAMADA;
+        string outputCodLlamada = ClientCallSpParameters.COD_LLAMADA;
 
         try
         {
@@ -578,8 +578,8 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGuardarClientePorUsuario parameters = ClientCrmSpGuardarClientePorUsuario.FromRequest(request);
 
-        const string outputDesMensajeImportado = ClientCrmSpGuardarClientePorUsuario.DES_MENSAJE_IMPORTADO;
-        const string outputCodRespuestaImportado = ClientCrmSpGuardarClientePorUsuario.COD_RESPUESTA_IMPORTADO;
+        string outputDesMensajeImportado = ClientCrmSpGuardarClientePorUsuario.DES_MENSAJE_IMPORTADO;
+        string outputCodRespuestaImportado = ClientCrmSpGuardarClientePorUsuario.COD_RESPUESTA_IMPORTADO;
 
         try
         {
@@ -625,8 +625,8 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGuardarClienteUsuario parameters = ClientCrmSpGuardarClienteUsuario.FromRequest(request);
 
-        const string outputDesMensajeImportado = ClientCrmSpGuardarClienteUsuario.DES_MENSAJE_IMPORTADO;
-        const string outputCodRespuestaImportado = ClientCrmSpGuardarClienteUsuario.COD_RESPUESTA_IMPORTADO;
+        string outputDesMensajeImportado = ClientCrmSpGuardarClienteUsuario.DES_MENSAJE_IMPORTADO;
+        string outputCodRespuestaImportado = ClientCrmSpGuardarClienteUsuario.COD_RESPUESTA_IMPORTADO;
 
         try
         {
@@ -790,7 +790,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpDeleteDireccionCliente parameters = ClientCrmSpDeleteDireccionCliente.FromRequest(request);
 
-        const string outputNumModelaciones = ClientCrmSpDeleteDireccionCliente.NUM_MODELACIONES;
+        string outputNumModelaciones = ClientCrmSpDeleteDireccionCliente.NUM_MODELACIONES;
 
         try
         {
