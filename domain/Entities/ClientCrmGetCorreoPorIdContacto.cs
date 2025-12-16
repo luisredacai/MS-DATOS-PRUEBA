@@ -3,7 +3,7 @@ public class ClientCrmGetCorreoPorIdContacto
 {
     public int? contactoId { get; set; }
 }
-public class ClientCrmGetCorreoPorIdContacto_Respuesta
+public class ClientCrmGetCorreoPorIdContactoRespuesta
 {
         public int? CORI_COD_CORREO { get; set; }
         public string? CORV_DIRECCION_CORREO { get; set; }

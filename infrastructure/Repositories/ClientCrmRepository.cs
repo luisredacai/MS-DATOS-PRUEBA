@@ -792,7 +792,7 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteCorreoContacto, ex);
         }
     }
-    public async Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
+    public async Task<ClientCrmGetCorreoContactoRespuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoContacto parameters = ClientCrmSpGetCorreoContacto.FromRequest(request);
@@ -800,7 +800,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         
         try
         {
-            IEnumerable<ClientCrmGetCorreoContacto_Respuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoContacto_Respuesta>(
+            IEnumerable<ClientCrmGetCorreoContactoRespuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoContactoRespuesta>(
                ClientCrmStore.SpGetCorreoContactoCrm,
                parameters
            );
@@ -880,7 +880,7 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteDireccionCliente, ex);
         }
     }
-    public async Task<ClientCrmGetCorreoPorIdContacto_Respuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
+    public async Task<ClientCrmGetCorreoPorIdContactoRespuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoPorIdContacto parameters = ClientCrmSpGetCorreoPorIdContacto.FromRequest(request);
@@ -888,7 +888,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
         try
         {
-            IEnumerable<ClientCrmGetCorreoPorIdContacto_Respuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoPorIdContacto_Respuesta>(
+            IEnumerable<ClientCrmGetCorreoPorIdContactoRespuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoPorIdContactoRespuesta>(
                ClientCrmStore.SpGetCorreoPorIdContactoCrm,
                parameters
            );
