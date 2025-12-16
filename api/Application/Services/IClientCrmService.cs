@@ -1,5 +1,4 @@
 ﻿using domain.Entities;
-using Microsoft.AspNetCore.Mvc;
 
 namespace api.Application.Services;
 public interface IClientCrmService
