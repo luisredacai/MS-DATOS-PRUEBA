@@ -13,12 +13,10 @@ public  class ClientCrmRepository:IClientCrmRepository
     private readonly IDapperWrapper dapperWrapper;
     public ClientCrmRepository(IDapperWrapper dapperWrapper, IMongoWrapper mongoWrapper)
     {
-        this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
-        
-        if (mongoWrapper == null)
-        {
-            throw new ArgumentNullException(nameof(mongoWrapper));
-        }
+        ArgumentNullException.ThrowIfNull(dapperWrapper);
+        ArgumentNullException.ThrowIfNull(mongoWrapper);
+
+        this.dapperWrapper = dapperWrapper;
     }
     public async Task<OperationResult> CreateClientCrmAsync(ClientCrmCreate request)
     {
