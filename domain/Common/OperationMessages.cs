@@ -1,3 +1,5 @@
+using domain.Entities;
+
 namespace domain.Common;
 
 public static class OperationMessages
