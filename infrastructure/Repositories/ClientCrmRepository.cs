@@ -1,16 +1,9 @@
-﻿using Dapper;
-using domain.Common;
+﻿using domain.Common;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
 using infrastructure.Exceptions;
 using infrastructure.Persistence;
-using infrastructure.Utils;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using static infrastructure.Utils.StoredProcedureNames;
 
 namespace infrastructure.Repositories;
@@ -20,7 +13,11 @@ public  class ClientCrmRepository:IClientCrmRepository
     public ClientCrmRepository(IDapperWrapper dapperWrapper, IMongoWrapper mongoWrapper)
     {
         this.dapperWrapper = dapperWrapper ?? throw new ArgumentNullException(nameof(dapperWrapper));
-        if (mongoWrapper == null) throw new ArgumentNullException(nameof(mongoWrapper));
+        
+        if (mongoWrapper == null)
+        {
+            throw new ArgumentNullException(nameof(mongoWrapper));
+        }
     }
     public async Task<OperationResult> CreateClientCrmAsync(ClientCrmCreate request)
     {
@@ -40,14 +37,17 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (newClientId > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = newClientId,
                     DesResultado = $"Cliente creado exitosamente. ID: {newClientId}"
                 };
             }
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de cliente." };
+            return new OperationResult {
+                CodResultado = 0, 
+                DesResultado = "Fallo: No se generó un ID de cliente." 
+            };
         }
         catch (Exception ex)
         {
@@ -80,7 +80,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                 parameters
             );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito" 
+            };
         }
         catch (Exception ex)
         {
@@ -115,7 +118,9 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito" };
         }
         catch (Exception ex)
         {
@@ -141,14 +146,17 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (newCodReunion > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = newCodReunion,
                     DesResultado = $"Cliente reunion creado exitosamente. ID: {newCodReunion}"
                 };
             }
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente reunion." };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Fallo: No se generó un ID de Cliente reunion."
+            };
         }
         catch (Exception ex)
         {
@@ -200,7 +208,10 @@ public  class ClientCrmRepository:IClientCrmRepository
               parameters
           );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -243,7 +254,10 @@ public  class ClientCrmRepository:IClientCrmRepository
               parameters
           );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -284,7 +298,10 @@ public  class ClientCrmRepository:IClientCrmRepository
               parameters
           );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -349,7 +366,10 @@ public  class ClientCrmRepository:IClientCrmRepository
               parameters
           );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -375,14 +395,16 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (newCodReunion > 0)
             {
-                return new OperationResult()
-                {
+                return new OperationResult {
                     CodResultado = newCodReunion,
                     DesResultado = $"Cliente direccion creado exitosamente. ID: {newCodReunion}"
                 };
             }
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente direccion." };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Fallo: No se generó un ID de Cliente direccion."
+            };
         }
         catch (Exception ex)
         {
@@ -408,14 +430,17 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (newCodReunion > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = newCodReunion,
                     DesResultado = $"Cliente contacto creado exitosamente. ID: {newCodReunion}"
                 };
             }
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente contacto." };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Fallo: No se generó un ID de Cliente contacto."
+            };
         }
         catch (Exception ex)
         {
@@ -441,14 +466,17 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (newCodReunion > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = newCodReunion,
                     DesResultado = $"Cliente llamada creado exitosamente. ID: {newCodReunion}"
                 };
             }
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Fallo: No se generó un ID de Cliente llamada." };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Fallo: No se generó un ID de Cliente llamada."
+            };
         }
         catch (Exception ex)
         {
@@ -483,7 +511,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -517,7 +548,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -541,7 +575,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -565,7 +602,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -601,14 +641,14 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (codigoRespuesta > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = codigoRespuesta,
                     DesResultado = mensajeRespuesta
                 };
             }
 
-            return new OperationResult()
+            return new OperationResult
             {
                 CodResultado = codigoRespuesta,
                 DesResultado = mensajeRespuesta
@@ -648,14 +688,14 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (codigoRespuesta > 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = codigoRespuesta,
                     DesResultado = mensajeRespuesta
                 };
             }
 
-            return new OperationResult()
+            return new OperationResult
             {
                 CodResultado = codigoRespuesta,
                 DesResultado = mensajeRespuesta
@@ -677,7 +717,7 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult { CodResultado = 0, DesResultado = "Exito" };
         }
         catch (Exception ex)
         {
@@ -697,7 +737,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -716,7 +759,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -735,7 +781,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -778,7 +827,10 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult() { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult {
+                CodResultado = 0,
+                DesResultado = "Exito"
+            };
         }
         catch (Exception ex)
         {
@@ -809,14 +861,14 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             if (codigoRespuesta == 0)
             {
-                return new OperationResult()
+                return new OperationResult
                 {
                     CodResultado = codigoRespuesta,
                     DesResultado = "Se eliminó la direccion satisfactoriamente"
                 };
             }
 
-            return new OperationResult()
+            return new OperationResult
             {
                 CodResultado = codigoRespuesta,
                 DesResultado = "No se pudo eliminar la direccion. Tiene modelaciones relacionadas"
@@ -831,6 +883,7 @@ public  class ClientCrmRepository:IClientCrmRepository
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoPorIdContacto parameters = ClientCrmSpGetCorreoPorIdContacto.FromRequest(request);
+        string MensajeError = OperationMessages.RepositoryErrors.GetCorreoPorIdContacto;
 
         try
         {
@@ -839,11 +892,17 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
+            if (!result.Any())
+            {
+                MensajeError = "No se encontraron datos para ese Id de contacto";
+                throw new InvalidOperationException(MensajeError);
+            }
+
             return result?.FirstOrDefault();
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.GetCorreoPorIdContacto, ex);
+            throw new RepositoryException(MensajeError, ex);
         }
     }
 }
