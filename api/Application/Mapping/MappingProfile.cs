@@ -9,10 +9,9 @@ public class MappingProfile : Profile
         ConfigureClientMappings();
     }
 
-    private static void ConfigureClientMappings()
+    private void ConfigureClientMappings()
     {
         // TODO: Agregar el mapping de Clientes aqui
         // Metodo vacio porque se esta utilizando otro metodo para ello
-        // DTOs estan creandose en otro lugar 
     }
 }
