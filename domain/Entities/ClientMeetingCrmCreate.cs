@@ -20,13 +20,13 @@ public class ClientMeetingCrmCreate
     public int CodigoTipoHoraAlertaCorreo { get; set; }
     public int CodigoReunionPadre { get; set; }
     public int EstadoRegistro { get; set; }
-    public string UsuarioCreacion { get; set; }
-    public string FechaCreacion { get; set; }
-    public string UsuarioActualizacion { get; set; }
-    public string FechaActualizacion { get; set; }
+    public string UsuarioCreacion { get; set; } = string.Empty;
+    public string FechaCreacion { get; set; } = string.Empty;
+    public string UsuarioActualizacion { get; set; } = string.Empty;
+    public string FechaActualizacion { get; set; } = string.Empty;
     public int IdContactoActividad { get; set; }
     public int? DireccionId { get; set; }
     public int FlgAsignacionReunion { get; set; }
     public int? CodigoMotivoEliminacion { get; set; }
-    public string DescripcionMotivoEliminacion { get; set; }
+    public string DescripcionMotivoEliminacion { get; set; } = string.Empty;
 }

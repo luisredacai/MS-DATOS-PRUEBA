@@ -1,48 +1,48 @@
 ﻿namespace domain.Entities;
 public class ClientAddressSpParameters
 {
-    public const string DIRI_COD_DIRECCION = "@DIRI_COD_DIRECCION";
+    public static readonly string DIRI_COD_DIRECCION = "@DIRI_COD_DIRECCION";
     public int RCDI_COD_CLIENTE { get; set; }
-    public string DIRV_ALIAS { get; set; }
-    public string DIRV_DIRECCION { get; set; }
+    public string DIRV_ALIAS { get; set; } = string.Empty;
+    public string DIRV_DIRECCION { get; set; } = string.Empty;
     public string DIRC_UBIGEO { get; set; }
     public decimal? DIRN_LATITUD { get; set; }
     public decimal? DIRN_LONGITUD { get; set; }
     public int? DIRI_COD_TIPO_VIA { get; set; }
-    public string DIRV_NOMBRE_VIA { get; set; }
+    public string DIRV_NOMBRE_VIA { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_NUM { get; set; }
-    public string DIRV_NOMBRE_NUM { get; set; }
+    public string DIRV_NOMBRE_NUM { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_NIV { get; set; }
-    public string DIRV_NOMBRE_NIV { get; set; }
+    public string DIRV_NOMBRE_NIV { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_INM { get; set; }
-    public string DIRV_NOMBRE_INM { get; set; }
-    public string DIRV_MANZANA { get; set; }
-    public string DIRV_LOTE { get; set; }
+    public string DIRV_NOMBRE_INM { get; set; } = string.Empty;
+    public string DIRV_MANZANA { get; set; } = string.Empty;
+    public string DIRV_LOTE { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_UBI { get; set; }
-    public string DIRV_NOMBRE_UBI { get; set; }
+    public string DIRV_NOMBRE_UBI { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_SUB_UBI { get; set; }
-    public string DIRV_NOMBRE_SUB_UBI { get; set; }
-    public string DIRV_REFERENCIA { get; set; }
-    public string DIRV_SECTOR { get; set; }
-    public string DIRV_ETAPA { get; set; }
-    public string DIRV_COD_TIPO_FUNCION { get; set; }
+    public string DIRV_NOMBRE_SUB_UBI { get; set; } = string.Empty;
+    public string DIRV_REFERENCIA { get; set; } = string.Empty;
+    public string DIRV_SECTOR { get; set; } = string.Empty;
+    public string DIRV_ETAPA { get; set; } = string.Empty;
+    public string DIRV_COD_TIPO_FUNCION { get; set; } = string.Empty;
     public int? DIRI_COD_TIPO_CLASIF { get; set; }
     public int? DIRI_COD_TIPO_PREDEF { get; set; }
     public int? DIRI_COD_TIPO_ESTADO { get; set; }
     public int DIRI_EST_REGISTRO { get; set; }
-    public string DIRV_USUARIO_CREACION { get; set; }
-    public string DIRD_FECHA_CREACION { get; set; }
-    public string DIRV_USUARIO_ACTUALIZACION { get; set; }
-    public string DIRD_FECHA_ACTUALIZACION { get; set; }
+    public string DIRV_USUARIO_CREACION { get; set; } = string.Empty;
+    public string DIRD_FECHA_CREACION { get; set; } = string.Empty;
+    public string DIRV_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
+    public string DIRD_FECHA_ACTUALIZACION { get; set; } = string.Empty;
     public int? DIRB_DIRECCION_VENTA_DIRECTA { get; set; }
     public int? DIRI_COD_ANT { get; set; }
     public int? DIRI_CANT_PISOS { get; set; }
     public int? flg_direccion_fiscal_p { get; set; }
     public int? flg_registro_masivo { get; set; }
-    public string desc_direccion_fiscal { get; set; }
+    public string desc_direccion_fiscal { get; set; } = string.Empty;
     public int? flg_win_infraestructura_p { get; set; }
     public int? num_piso_servicio_p { get; set; }
-    public string desc_archivo_p { get; set; }
+    public string desc_archivo_p { get; set; } = string.Empty;
 
     public static ClientAddressSpParameters FromRequest(ClientAddressCreate request)
     {
