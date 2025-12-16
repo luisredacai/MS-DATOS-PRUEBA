@@ -24,6 +24,6 @@ namespace infrastructure.Utils
     }
     public static class ConstantHelpers
     {
-        public const string Success = "Exito";
+        public static readonly string Success = "Exito";
     }
 }
