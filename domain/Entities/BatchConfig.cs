@@ -8,7 +8,7 @@ namespace domain.Entities
     {
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; } // _id de Mongo
+        public string Id { get; set; } = string.Empty; // _id de Mongo
 
         [BsonElement("job_type_id")]
         public int JobTypeId { get; set; }

@@ -12,4 +12,4 @@ public interface ICurrentUserService
     DateTime ExpiresAt { get; }
     bool IsAuthenticated { get; }
     string FullName { get; }
-} 
+}

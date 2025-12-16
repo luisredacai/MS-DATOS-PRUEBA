@@ -2,13 +2,13 @@
 public class ClientMeetingCrmCreate
 {
     public int CodigoCliente { get; set; }
-    public string Asunto { get; set; }
-    public string Descripcion { get; set; }
-    public string FechaInicio { get; set; }
-    public string FechaFin { get; set; }
+    public string Asunto { get; set; } = string.Empty;
+    public string Descripcion { get; set; } = string.Empty;
+    public string FechaInicio { get; set; } = string.Empty;
+    public string FechaFin { get; set; } = string.Empty;
     public int DuracionHoras { get; set; }
     public int DuracionMinutos { get; set; }
-    public string RepetirDiasSemana { get; set; }
+    public string RepetirDiasSemana { get; set; } = string.Empty;
     public int CodigoTipoEstado { get; set; }
     public int CodigoTipoReunion { get; set; }
     public int CodigoTipoRepetirFrecuencia { get; set; }
