@@ -3,6 +3,7 @@ using domain.Entities;
 using domain.RepositoriesInterfaces;
 using infrastructure.Exceptions;
 using infrastructure.Persistence;
+using infrastructure.Utils;
 using System.Data;
 using static infrastructure.Utils.StoredProcedureNames;
 
