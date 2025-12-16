@@ -8,7 +8,7 @@ public class BatchDetail
     public int attempts { get; set; }
     public DateTime next_attempt_at { get; set; }
     public string Lease { get; set; } = string.Empty;   // null permitido
-    public Payload payload { get; set; }
+    public Payload? payload { get; set; }
     public DateTime created_at { get; set; }
     public DateTime updated_at { get; set; }
 }
