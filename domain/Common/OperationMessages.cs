@@ -5,28 +5,28 @@ public static class OperationMessages
     private static readonly Dictionary<int, string> ErrorMessages = new()
     {
         { 0, "Error desconocido" },
-        { 1, "Operación exitosa" },
+        { 1, "Operaciï¿½n exitosa" },
         { -1, "Error en la base de datos" },
         { -2, "Registro no encontrado" },
-        { -3, "Error de validación" },
-        { -4, "Error de autenticación" },
-        { -5, "Error de autorización" },
-        { -6, "Error de conexión" },
+        { -3, "Error de validaciï¿½n" },
+        { -4, "Error de autenticaciï¿½n" },
+        { -5, "Error de autorizaciï¿½n" },
+        { -6, "Error de conexiï¿½n" },
         { -7, "Error en el servicio" }
     };
 
     public static class RepositoryErrors
     {
-        // Teléfonos
-        public static readonly string GetPhones = "Error al obtener los teléfonos del contacto";
-        public static readonly string CreatePhone = "Error al crear el teléfono";
-        public static readonly string DeletePhone = "Error al eliminar el teléfono";
+        // Telï¿½fonos
+        public static readonly string GetPhones = "Error al obtener los telï¿½fonos del contacto";
+        public static readonly string CreatePhone = "Error al crear el telï¿½fono";
+        public static readonly string DeletePhone = "Error al eliminar el telï¿½fono";
 
         // Direcciones
         public static readonly string GetAddresses = "Error al obtener las direcciones";
-        public static readonly string CreateAddress = "Error al crear la dirección";
-        public static readonly string UpdateAddress = "Error al actualizar la dirección";
-        public static readonly string DeleteAddress = "Error al eliminar la dirección";
+        public static readonly string CreateAddress = "Error al crear la direcciï¿½n";
+        public static readonly string UpdateAddress = "Error al actualizar la direcciï¿½n";
+        public static readonly string DeleteAddress = "Error al eliminar la direcciï¿½n";
 
         // Correos
         public static readonly string GetEmails = "Error al obtener los correos";
@@ -39,7 +39,7 @@ public static class OperationMessages
         public static readonly string CreateContact = "Error al crear el contacto";
         public static readonly string UpdateContact = "Error al actualizar el contacto";
         public static readonly string DeleteContact = "Error al eliminar el contacto";
-        public static readonly string UpdateContactAuthorized = "Error al actualizar la autorización del contacto";
+        public static readonly string UpdateContactAuthorized = "Error al actualizar la autorizaciï¿½n del contacto";
 
         // Clientes
         public static readonly string GetClients = "Error al obtener los clientes";
@@ -69,9 +69,6 @@ public static class OperationMessages
         public static readonly string DeleteTelefonoContacto = "Error al eliminar el telefono del contacto";
         public static readonly string DeleteDireccionCliente = "Error al eliminar la direccion del cliente";
         public static readonly string GetCorreoPorIdContacto = "Error al obtener el correo del contacto";
-
-
-
 
     }
 
