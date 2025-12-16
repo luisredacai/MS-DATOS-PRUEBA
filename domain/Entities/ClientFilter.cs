@@ -1,5 +1,4 @@
 namespace domain.Entities;
-
 public class ClientFilter
 {
     public int? IdCliente { get; set; }

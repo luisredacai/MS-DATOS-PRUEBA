@@ -1,5 +1,4 @@
 namespace domain.Entities;
-
 public class CustomerProspectFilter
 {
     public int? IdTipoDocumento { get; set; }

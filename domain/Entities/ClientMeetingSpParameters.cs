@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientMeetingSpParameters
 {
     public const string COD_REUNION = "@COD_REUNION";

@@ -1,6 +1,4 @@
-﻿using System;
-
-public class BatchDetail
+﻿public class BatchDetail
 {
     public int job_type_id { get; set; }
     public int item_id { get; set; }
@@ -34,4 +32,3 @@ public class Payload
     public string VcRazonSocial { get; set; } = string.Empty;
     public string VcNumeroDocumento { get; set; } = string.Empty;
 }
-

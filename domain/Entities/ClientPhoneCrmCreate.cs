@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientPhoneCrmCreate
 {
     public int CodigoTelefono { get; set; }
@@ -21,4 +14,3 @@ public class ClientPhoneCrmCreate
     public string UsuarioActualizacion { get; set; }
     public string FechaActualizacion { get; set; }
 }
-

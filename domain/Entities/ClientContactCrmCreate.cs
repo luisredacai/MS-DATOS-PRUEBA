@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientContactCrmCreate
 {
     public int CodTipoSaludo { get; set; }
@@ -35,4 +28,3 @@ public class ClientContactCrmCreate
     public string DescApellidoMaterno { get; set; }
     public string DescPerfilLinkedin { get; set; }
 }
-

@@ -1,5 +1,4 @@
 namespace domain.Entities;
-
 public class UpdateClientType
 {
     public List<int> IdClientes { get; set; } = new List<int>();

@@ -1,5 +1,4 @@
 ﻿namespace domain.Entities;
-
 public class ResultadoWebServices
 {
     public int status { get; set; }

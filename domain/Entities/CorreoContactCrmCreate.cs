@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class CorreoContactCrmCreate
 {
     public int CodContacto { get; set; }
@@ -21,4 +14,3 @@ public class CorreoContactCrmCreate
     public int? FlgAccesoPortal { get; set; }
     public string Modules { get; set; }
 }
-

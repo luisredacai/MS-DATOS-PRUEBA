@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientAddressSpParameters
 {
     public const string DIRI_COD_DIRECCION = "@DIRI_COD_DIRECCION";
@@ -99,4 +92,3 @@ public class ClientAddressSpParameters
         };
     }
 }
-

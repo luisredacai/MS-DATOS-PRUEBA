@@ -1,5 +1,4 @@
 namespace domain.Entities;
-
 public class CustomerProspect
 {
     public int IdCliente { get; set; }

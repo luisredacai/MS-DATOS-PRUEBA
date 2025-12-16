@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace domain.Entities;
-
+﻿namespace domain.Entities;
 public class ClientAddressUpdate
 {
     public int CodDireccion { get; set; }
@@ -51,4 +44,3 @@ public class ClientAddressUpdate
     public string DescArchivo { get; set; }
     public string ArchivoCargado { get; set; }
 }
-

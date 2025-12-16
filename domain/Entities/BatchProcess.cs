@@ -1,5 +1,4 @@
 ﻿namespace domain.Entities;
-
 public class BatchProcess
 {
     public string batch_id { get; set; }

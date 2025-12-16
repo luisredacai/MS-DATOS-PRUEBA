@@ -1,5 +1,4 @@
 namespace domain.Entities;
-
 public class FiscalInformation
 {
     public int IdInformacionFiscal { get; set; }
