@@ -4,7 +4,7 @@ public static class StoredProcedureNames
 {
     public static class Indexes
     {
-        public static readonly int IndexNull = 0;
+        public static readonly int IndexNull;
         public static readonly int Index10 = 10;
         public static readonly int Index20 = 20;
         public static readonly int Index30 = 30;
