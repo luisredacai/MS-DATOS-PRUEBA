@@ -1,3 +1,4 @@
+namespace domain.Entities;
 public class OperationResult
 {
     public int CodResultado { get; set; }
