@@ -139,10 +139,10 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.DeleteCorreoContactoCrmAsync(clientcrm);
         return result;
     }
-    public async Task<ClientCrmGetCorreoContacto_Respuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
+    public async Task<ClientCrmGetCorreoContactoRespuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
     {
         ClientCrmGetCorreoContacto clientcrm = mapper.Map<ClientCrmGetCorreoContacto>(request);
-        ClientCrmGetCorreoContacto_Respuesta result = await clientcrmRepository.GetCorreoContactoCrmAsync(clientcrm);
+        ClientCrmGetCorreoContactoRespuesta result = await clientcrmRepository.GetCorreoContactoCrmAsync(clientcrm);
         return result;
     }
     public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
@@ -157,10 +157,10 @@ public class ClientCrmService : IClientCrmService
         OperationResult result = await clientcrmRepository.DeleteDireccionClienteCrmAsync(clientcrm);
         return result;
     }
-    public async Task<ClientCrmGetCorreoPorIdContacto_Respuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
+    public async Task<ClientCrmGetCorreoPorIdContactoRespuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
     {
         ClientCrmGetCorreoPorIdContacto clientcrm = mapper.Map<ClientCrmGetCorreoPorIdContacto>(request);
-        ClientCrmGetCorreoPorIdContacto_Respuesta result = await clientcrmRepository.GetCorreoPorIdContactoCrmAsync(clientcrm);
+        ClientCrmGetCorreoPorIdContactoRespuesta result = await clientcrmRepository.GetCorreoPorIdContactoCrmAsync(clientcrm);
         return result;
     }
 }
