@@ -9,7 +9,7 @@ public sealed class BatchDetailGeneric
     public int attempts { get; set; }
     public DateTime next_attempt_at { get; set; }
     public string lease { get; set; } = string.Empty;  // null permitido
-    public object payload { get; set; }
+    public object? payload { get; set; }
     public DateTime created_at { get; set; }
     public DateTime updated_at { get; set; }
 }
