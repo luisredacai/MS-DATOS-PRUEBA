@@ -206,10 +206,10 @@ public class ClientCrmController : Controller
 
     [AllowAnonymous]
     [HttpGet("get-correo-contacto-crm")]
-    [ProducesResponseType(typeof(ClientCrmGetCorreoContacto_Respuesta), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ClientCrmGetCorreoContactoRespuesta), StatusCodes.Status200OK)]
     public async Task<IActionResult> ClientCrmGetCorreoContacto([FromQuery] ClientCrmGetCorreoContacto request)
     {
-        ClientCrmGetCorreoContacto_Respuesta result = await clientcrmService.GetCorreoContactoCrmAsync(request);
+        ClientCrmGetCorreoContactoRespuesta result = await clientcrmService.GetCorreoContactoCrmAsync(request);
         return StatusCode(200, result);
     }
 
@@ -233,10 +233,10 @@ public class ClientCrmController : Controller
 
     [AllowAnonymous]
     [HttpGet("get-correo-por-id-contacto-crm")]
-    [ProducesResponseType(typeof(ClientCrmGetCorreoPorIdContacto_Respuesta), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ClientCrmGetCorreoPorIdContactoRespuesta), StatusCodes.Status200OK)]
     public async Task<IActionResult> ClientCrmGetCorreoPorIdContacto([FromQuery] ClientCrmGetCorreoPorIdContacto request)
     {
-        ClientCrmGetCorreoPorIdContacto_Respuesta result = await clientcrmService.GetCorreoPorIdContactoCrmAsync(request);
+        ClientCrmGetCorreoPorIdContactoRespuesta result = await clientcrmService.GetCorreoPorIdContactoCrmAsync(request);
         return StatusCode(200, result);
     }
 }
