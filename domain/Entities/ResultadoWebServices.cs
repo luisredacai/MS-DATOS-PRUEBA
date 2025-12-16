@@ -1,14 +1,13 @@
 ﻿namespace domain.Entities;
 public class ResultadoWebServices
 {
-    public int status { get; set; }
-    public string message { get; set; } = string.Empty;
-    public string data { get; set; } = string.Empty;
-    public string datosws { get; set; } = string.Empty;
-    public string wsUrl { get; set; } = string.Empty;
-    public string wsIdTicketProceso { get; set; } = string.Empty;
-    public string wsTicket { get; set; } = string.Empty;
-    public string wsResponsable { get; set; } = string.Empty;
-
-    public string wsresponse { get; set; } = string.Empty;
+    public int Status { get; set; }
+    public string Message { get; set; } = string.Empty;
+    public string Data { get; set; } = string.Empty;
+    public string DatosWs { get; set; } = string.Empty;
+    public string WsUrl { get; set; } = string.Empty;
+    public string WsIdTicketProceso { get; set; } = string.Empty;
+    public string WsTicket { get; set; } = string.Empty;
+    public string WsResponsable { get; set; } = string.Empty;
+    public string WsResponse { get; set; } = string.Empty;
 }
