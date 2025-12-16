@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # ms-on-crmon-customerservice-d
+=======
+# ms.on.masterbase.d
+>>>>>>> feature/implementacion_prospecto
 
 
 
@@ -15,14 +19,22 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
+<<<<<<< HEAD
 git remote add origin http://gitlab.optical.pe/BSS/Backend/ms-on-crmon-customerservice-d.git
+=======
+git remote add origin http://gitlab.optical.pe/ProyectosBase/Backend/ms.on.masterbase.d.git
+>>>>>>> feature/implementacion_prospecto
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
+<<<<<<< HEAD
 - [ ] [Set up project integrations](http://gitlab.optical.pe/BSS/Backend/ms-on-crmon-customerservice-d/-/settings/integrations)
+=======
+- [ ] [Set up project integrations](http://gitlab.optical.pe/ProyectosBase/Backend/ms.on.masterbase.d/-/settings/integrations)
+>>>>>>> feature/implementacion_prospecto
 
 ## Collaborate with your team
 

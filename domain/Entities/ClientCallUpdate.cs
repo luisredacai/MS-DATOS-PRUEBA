@@ -1,0 +1,22 @@
+﻿namespace domain.Entities;
+public class ClientCallUpdate
+{
+    public int CodLlamada { get; set; }
+    public string Asunto { get; set; }
+    public string Descripcion { get; set; }
+    public int CodTipoEstado { get; set; }
+    public int CodTipoLlamada { get; set; }
+    public string FechaInicio { get; set; }
+    public string FechaFin { get; set; }
+    public int DuracionHoras { get; set; }
+    public int DuracionMinutos { get; set; }
+    public int CodTipoRepetirFrecuencia { get; set; }
+    public int CodTipoHoraAlertaEmergente { get; set; }
+    public int CodTipoHoraAlertaCorreo { get; set; }
+    public int EstRegistro { get; set; }
+    public string UsuarioCreacion { get; set; }
+    public string FechaCreacion { get; set; }
+    public string UsuarioActualizacion { get; set; }
+    public string FechaActualizacion { get; set; }
+    public int IdContactoActividad { get; set; }
+}

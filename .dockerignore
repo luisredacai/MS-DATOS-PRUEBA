@@ -1,0 +1,51 @@
+# Build outputs
+bin/
+obj/
+out/
+artifacts/
+
+# User-specific / IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# Logs / temp
+*.log
+*.tlog
+*.tmp
+*.temp
+*.pid
+
+# Test / coverage
+TestResults/
+coverage/
+**/*.spec.ts
+**/*.test.ts
+
+# Node / frontend (por si tienes algo compartido)
+node_modules/
+dist/
+build/
+
+# Docker
+Dockerfile*
+docker-compose*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc docs/config que no necesitas en imagen
+README*
+*.md
+*.yml
+*.yaml
