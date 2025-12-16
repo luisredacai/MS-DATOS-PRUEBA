@@ -1,12 +1,12 @@
 ﻿namespace domain.Entities;
 public class ClientCrmSpParameters
 {
-    public const string CLII_COD_CLIENTE = "@CLII_COD_CLIENTE";
-    public string CLIV_RAZON_SOCIAL { get; set; }
-    public string CLIV_NOMBRE_COMERCIAL { get; set; }
+    public static readonly string CLII_COD_CLIENTE = "@CLII_COD_CLIENTE";
+    public string CLIV_RAZON_SOCIAL { get; set; } = string.Empty;
+    public string CLIV_NOMBRE_COMERCIAL { get; set; } = string.Empty;
     public int CLII_COD_TIPO_DOCUMENTO { get; set; }
-    public string CLIV_NUMERO_DOCUMENTO { get; set; }
-    public string CLIV_SIGLAS { get; set; }
+    public string CLIV_NUMERO_DOCUMENTO { get; set; } = string.Empty;
+    public string CLIV_SIGLAS { get; set; } = string.Empty;
     public string? CLID_ANIVERSARIO { get; set; }
     public int CLII_COD_TIPO_SECTOR { get; set; }
     public int CLII_COD_TIPO_CLIENTE { get; set; }
@@ -15,18 +15,18 @@ public class ClientCrmSpParameters
     public int CLII_COD_TIPO_CATEGORIA { get; set; }
     public int CLII_COD_TIPO_ESTADO_CLIENTE { get; set; }
     public int CLIB_EXCEPCION { get; set; }
-    public string CLIV_SITIO_WEB { get; set; }
-    public string CLIV_OBSERVACION { get; set; }
+    public string CLIV_SITIO_WEB { get; set; } = string.Empty;
+    public string CLIV_OBSERVACION { get; set; } = string.Empty;
     public int? CLII_COD_CLIENTE_PADRE { get; set; }
     public int CLIB_CATEGORIA_AUTOMATICA { get; set; }
     public int? CLII_CODIGO_CC { get; set; }
     public int? CLII_CODIGO_CP { get; set; }
-    public string CLII_ES_PROVINCIA { get; set; }
+    public string CLII_ES_PROVINCIA { get; set; } = string.Empty;
     public int CLII_EST_REGISTRO { get; set; }
-    public string CLIV_USUARIO_CREACION { get; set; }
-    public string CLID_FECHA_CREACION { get; set; }
-    public string CLIV_USUARIO_ACTUALIZACION { get; set; }
-    public string CLID_FECHA_ACTUALIZACION { get; set; }
+    public string CLIV_USUARIO_CREACION { get; set; } = string.Empty;
+    public string CLID_FECHA_CREACION { get; set; } = string.Empty;
+    public string CLIV_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
+    public string CLID_FECHA_ACTUALIZACION { get; set; } = string.Empty;
     public int CLII_NRO_TRABAJADORES { get; set; }
     public int? CLII_COD_CLIENTEORIGEN { get; set; }
     public int? CLII_COD_CLIENTECANAL { get; set; }

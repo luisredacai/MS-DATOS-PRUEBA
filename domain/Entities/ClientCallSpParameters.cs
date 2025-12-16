@@ -1,14 +1,14 @@
 ﻿namespace domain.Entities;
 public class ClientCallSpParameters
 {
-    public const string COD_LLAMADA = "@COD_LLAMADA";
+    public static readonly string COD_LLAMADA = "@COD_LLAMADA";
     public int ROLI_COD_CLIENTE { get; set; }
-    public string LLAV_ASUNTO { get; set; }
-    public string LLAV_DESCRIPCION { get; set; }
+    public string LLAV_ASUNTO { get; set; } = string.Empty;
+    public string LLAV_DESCRIPCION { get; set; } = string.Empty;
     public int LLAI_COD_TIPO_ESTADO { get; set; }
     public int LLAI_COD_TIPO_LLAMADA { get; set; }
-    public string LLAD_FECHA_INICIO { get; set; }
-    public string LLAD_FECHA_FIN { get; set; }
+    public string LLAD_FECHA_INICIO { get; set; } = string.Empty;
+    public string LLAD_FECHA_FIN { get; set; } = string.Empty;
     public int LLAI_DURACION_HORAS { get; set; }
     public int LLAI_DURACION_MINUTOS { get; set; }
     public int LLAI_COD_TIPO_REPETIR_FRECUENCIA { get; set; }
@@ -16,15 +16,15 @@ public class ClientCallSpParameters
     public int? LLAI_COD_TIPO_REPETIR { get; set; }
     public string? LLAD_REPETIR_FECHA_HASTA { get; set; }
     public int? LLAI_REPETIR_CANTIDAD { get; set; }
-    public string LLAV_REPETIR_DIAS_SEMANA { get; set; }
+    public string LLAV_REPETIR_DIAS_SEMANA { get; set; } = string.Empty;
     public int LLAI_COD_TIPO_HORA_ALERTA_EMERGENTE { get; set; }
     public int LLAI_COD_TIPO_HORA_ALERTA_CORREO { get; set; }
     public int? LLAI_COD_LLAMADA_PADRE { get; set; }
     public int LLAI_EST_REGISTRO { get; set; }
-    public string LLAV_USUARIO_CREACION { get; set; }
-    public string LLAD_FECHA_CREACION { get; set; }
-    public string LLAV_USUARIO_ACTUALIZACION { get; set; }
-    public string LLAD_FECHA_ACTUALIZACION { get; set; }
+    public string LLAV_USUARIO_CREACION { get; set; } = string.Empty;
+    public string LLAD_FECHA_CREACION { get; set; } = string.Empty;
+    public string LLAV_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
+    public string LLAD_FECHA_ACTUALIZACION { get; set; } = string.Empty;
     public int LLI_IDCONTACTO_ACTIVIDAD { get; set; }
     public static ClientCallSpParameters FromRequest(ClientCallCrmCreate request)
     {

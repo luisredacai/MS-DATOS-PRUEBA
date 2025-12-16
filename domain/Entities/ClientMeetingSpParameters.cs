@@ -1,15 +1,15 @@
 ﻿namespace domain.Entities;
 public class ClientMeetingSpParameters
 {
-    public const string COD_REUNION = "@COD_REUNION";
+    public static readonly string COD_REUNION = "@COD_REUNION";
     public int RORI_COD_CLIENTE { get; set; }
-    public string REUV_ASUNTO { get; set; }
-    public string REUV_DESCRIPCION { get; set; }
-    public string REUD_FECHA_INICIO { get; set; }
-    public string REUD_FECHA_FIN { get; set; }
+    public string REUV_ASUNTO { get; set; } = string.Empty;
+    public string REUV_DESCRIPCION { get; set; } = string.Empty;
+    public string REUD_FECHA_INICIO { get; set; } = string.Empty;
+    public string REUD_FECHA_FIN { get; set; } = string.Empty;
     public int REUI_DURACION_HORAS { get; set; }
     public int REUI_DURACION_MINUTOS { get; set; }
-    public string REUV_REPETIR_DIAS_SEMANA { get; set; }
+    public string REUV_REPETIR_DIAS_SEMANA { get; set; } = string.Empty;
     public int REUI_COD_TIPO_ESTADO { get; set; }
     public int REUI_COD_TIPO_REUNION { get; set; }
     public int REUI_COD_TIPO_REPETIR_FRECUENCIA { get; set; }
@@ -21,10 +21,10 @@ public class ClientMeetingSpParameters
     public int REUI_COD_TIPO_HORA_ALERTA_CORREO { get; set; }
     public int REUI_COD_REUNION_PADRE { get; set; }
     public int REUI_EST_REGISTRO { get; set; }
-    public string REUV_USUARIO_CREACION { get; set; }
-    public string REUD_FECHA_CREACION { get; set; }
-    public string REUV_USUARIO_ACTUALIZACION { get; set; }
-    public string REUD_FECHA_ACTUALIZACION { get; set; }
+    public string REUV_USUARIO_CREACION { get; set; } = string.Empty;
+    public string REUD_FECHA_CREACION { get; set; } = string.Empty;
+    public string REUV_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
+    public string REUD_FECHA_ACTUALIZACION { get; set; } = string.Empty;
     public int REUI_IDCONTACTO_ACTIVIDAD { get; set; }
     public int? direccionId { get; set; }
     public int flg_asignacion_reunion { get; set; }

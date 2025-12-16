@@ -38,9 +38,9 @@ public class ClientAddressUpdate
     public int? CodAnt { get; set; }
     public int? CantPisos { get; set; }
     public int? FlgDireccionFiscal { get; set; }
-    public string DescDireccionFiscal { get; set; }
+    public string DescDireccionFiscal { get; set; } = string.Empty;
     public int? FlgWinInfraestructura { get; set; }
     public int? NumPisoServicio { get; set; }
-    public string DescArchivo { get; set; }
-    public string ArchivoCargado { get; set; }
+    public string DescArchivo { get; set; } = string.Empty;
+    public string ArchivoCargado { get; set; } = string.Empty;
 }

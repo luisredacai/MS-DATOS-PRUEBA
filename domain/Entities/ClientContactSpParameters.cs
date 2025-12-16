@@ -1,33 +1,33 @@
 ﻿namespace domain.Entities;
 public class ClientContactSpParameters
 {
-    public const string RCCI_COD_CONTACTO = "@RCCI_COD_CONTACTO";
+    public static readonly string RCCI_COD_CONTACTO = "@RCCI_COD_CONTACTO";
     public int CONI_COD_TIPO_SALUDO { get; set; }
     public int RCCI_COD_CLIENTE { get; set; }
-    public string RCCV_COD_TIPO_CONTACTO { get; set; }
-    public string RCCV_CARGO { get; set; }
+    public string RCCV_COD_TIPO_CONTACTO { get; set; } = string.Empty;
+    public string RCCV_CARGO { get; set; } = string.Empty;
     public int? RCCB_REP_LEGAL { get; set; }
-    public string CONV_NOMBRES { get; set; }
-    public string CONV_APELLIDOS { get; set; }
-    public string CONV_NUMERO_DOCUMENTO { get; set; }
+    public string CONV_NOMBRES { get; set; } = string.Empty;
+    public string CONV_APELLIDOS { get; set; } = string.Empty;
+    public string CONV_NUMERO_DOCUMENTO { get; set; } = string.Empty;
     public int CONI_COD_TIPO_DOCUMENTO { get; set; }
     public string? COND_FECHA_NACIMIENTO { get; set; }
     public int? CONB_NO_LLAMAR { get; set; }
-    public string CONV_OBSERVACION { get; set; }
+    public string CONV_OBSERVACION { get; set; } = string.Empty;
     public int? CONTI_COD_INTRANET { get; set; }
     public int CONI_EST_REGISTRO { get; set; }
-    public string CONV_USUARIO_CREACION { get; set; }
-    public string COND_FECHA_CREACION { get; set; }
-    public string CONV_USUARIO_ACTUALIZACION { get; set; }
-    public string COND_FECHA_ACTUALIZACION { get; set; }
+    public string CONV_USUARIO_CREACION { get; set; } = string.Empty;
+    public string COND_FECHA_CREACION { get; set; } = string.Empty;
+    public string CONV_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
+    public string COND_FECHA_ACTUALIZACION { get; set; } = string.Empty;
     public int? flg_registro_masivo { get; set; }
     public int? flg_ver_portal { get; set; }
     public int? cod_tipo_cargo { get; set; }
-    public string desc_numero_partida { get; set; }
-    public string desc_numero_asiento { get; set; }
-    public string desc_apellido_paterno { get; set; }
-    public string desc_apellido_materno { get; set; }
-    public string desc_perfil_linkedin { get; set; }
+    public string desc_numero_partida { get; set; } = string.Empty;
+    public string desc_numero_asiento { get; set; } = string.Empty;
+    public string desc_apellido_paterno { get; set; } = string.Empty;
+    public string desc_apellido_materno { get; set; } = string.Empty;
+    public string desc_perfil_linkedin { get; set; } = string.Empty;
 
     public static ClientContactSpParameters FromRequest(ClientContactCrmCreate request)
     {

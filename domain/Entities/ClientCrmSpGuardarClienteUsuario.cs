@@ -1,8 +1,8 @@
 ﻿namespace domain.Entities;
 public class ClientCrmSpGuardarClienteUsuario
 {
-    public const string DES_MENSAJE_IMPORTADO = "@des_mensaje_importado";
-    public const string COD_RESPUESTA_IMPORTADO = "@cod_respuesta_importado";
+    public static readonly string DES_MENSAJE_IMPORTADO = "@des_mensaje_importado";
+    public static readonly string COD_RESPUESTA_IMPORTADO = "@cod_respuesta_importado";
     public int? PEI_USUARIOID_ACTUAL { get; set; }
     public int? PEI_CLIENTEID { get; set; }
     public int? PEI_POSTVENTAID { get; set; }
