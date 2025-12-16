@@ -5,7 +5,7 @@ public class ClientAddressSpParameters
     public int RCDI_COD_CLIENTE { get; set; }
     public string DIRV_ALIAS { get; set; } = string.Empty;
     public string DIRV_DIRECCION { get; set; } = string.Empty;
-    public string DIRC_UBIGEO { get; set; }
+    public string DIRC_UBIGEO { get; set; } = string.Empty;
     public decimal? DIRN_LATITUD { get; set; }
     public decimal? DIRN_LONGITUD { get; set; }
     public int? DIRI_COD_TIPO_VIA { get; set; }
