@@ -22,4 +22,8 @@ namespace infrastructure.Utils
         }));
         public static JsonDocument ExtractData(JsonDocument json) => JsonDocument.Parse(json.RootElement.GetProperty("data").GetRawText());
     }
+    public static class ConstantHelpers
+    {
+        public static readonly string Success = "Exito";
+    }
 }

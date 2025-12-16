@@ -82,7 +82,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito" 
+                DesResultado = ConstantHelpers.Success 
             };
         }
         catch (Exception ex)
@@ -120,7 +120,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito" };
+                DesResultado = ConstantHelpers.Success };
         }
         catch (Exception ex)
         {
@@ -210,7 +210,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -256,7 +256,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -300,7 +300,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -368,7 +368,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -513,7 +513,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -550,7 +550,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -577,7 +577,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -604,7 +604,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -717,7 +717,7 @@ public  class ClientCrmRepository:IClientCrmRepository
                parameters
            );
 
-            return new OperationResult { CodResultado = 0, DesResultado = "Exito" };
+            return new OperationResult { CodResultado = 0, DesResultado = ConstantHelpers.Success };
         }
         catch (Exception ex)
         {
@@ -739,7 +739,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -761,7 +761,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -783,7 +783,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
@@ -829,7 +829,7 @@ public  class ClientCrmRepository:IClientCrmRepository
 
             return new OperationResult {
                 CodResultado = 0,
-                DesResultado = "Exito"
+                DesResultado = ConstantHelpers.Success
             };
         }
         catch (Exception ex)
