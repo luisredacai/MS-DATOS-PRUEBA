@@ -790,30 +790,15 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteCorreoContacto, ex);
         }
     }
+
     public async Task<ClientCrmGetCorreoContactoRespuesta> GetCorreoContactoCrmAsync(ClientCrmGetCorreoContacto request)
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoContacto parameters = ClientCrmSpGetCorreoContacto.FromRequest(request);
-        string MensajeError = OperationMessages.RepositoryErrors.GetCorreoContacto;
-        
-        try
-        {
-            IEnumerable<ClientCrmGetCorreoContactoRespuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoContactoRespuesta>(
-               ClientCrmStore.SpGetCorreoContactoCrm,
-               parameters
-           );
-
-            if (!result.Any()){
-                MensajeError = "No se encontraron datos para ese Id de correo";
-                throw new InvalidOperationException(MensajeError);
-            }
-            return result?.FirstOrDefault();
-        }
-        catch (Exception ex)
-        {
-            throw new RepositoryException(MensajeError, ex);
-        }
+        return await GetAsync<ClientCrmGetCorreoContactoRespuesta>(ClientCrmStore.SpGetCorreoContactoCrm, parameters, OperationMessages.RepositoryErrors.GetCorreoContacto);
     }
+    
+
     public async Task<OperationResult> DeleteTelefonoContactoCrmAsync(ClientCrmDeleteTelefonoContacto request)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -878,23 +863,27 @@ public  class ClientCrmRepository:IClientCrmRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteDireccionCliente, ex);
         }
     }
+
     public async Task<ClientCrmGetCorreoPorIdContactoRespuesta> GetCorreoPorIdContactoCrmAsync(ClientCrmGetCorreoPorIdContacto request)
     {
         ArgumentNullException.ThrowIfNull(request);
         ClientCrmSpGetCorreoPorIdContacto parameters = ClientCrmSpGetCorreoPorIdContacto.FromRequest(request);
-        string MensajeError = OperationMessages.RepositoryErrors.GetCorreoPorIdContacto;
+        return await GetAsync<ClientCrmGetCorreoPorIdContactoRespuesta>(ClientCrmStore.SpGetCorreoPorIdContactoCrm, parameters, OperationMessages.RepositoryErrors.GetCorreoPorIdContacto);
+    }
 
+    public async Task<T1> GetAsync<T1>(string storeProcedure, object parameters, string MensajeError) 
+        where T1 : class
+    {
         try
         {
-            IEnumerable<ClientCrmGetCorreoPorIdContactoRespuesta> result = await dapperWrapper.QueryAsync<ClientCrmGetCorreoPorIdContactoRespuesta>(
-               ClientCrmStore.SpGetCorreoPorIdContactoCrm,
+            IEnumerable<T1> result = await dapperWrapper.QueryAsync<T1>(
+               storeProcedure,
                parameters
-           );
+            );
 
             if (!result.Any())
             {
-                MensajeError = "No se encontraron datos para ese Id de contacto";
-                throw new InvalidOperationException(MensajeError);
+                throw new InvalidOperationException("No se encontraron datos");
             }
 
             return result?.FirstOrDefault();
