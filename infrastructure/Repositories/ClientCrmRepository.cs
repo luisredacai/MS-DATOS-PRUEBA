@@ -50,7 +50,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateClientCrm, ex);
         }
     }
 
@@ -86,7 +86,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateCorreoClientCrm, ex);
         }
     }
 
@@ -123,7 +123,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreatePhoneClientCrm, ex);
         }
     }
 
@@ -159,7 +159,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateMeetingClientCrm, ex);
         }
     }
     public async Task<OperationResult> UpdateClientCrmAsync(ClientCrmUpdate request)
@@ -214,7 +214,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateClientCrm, ex);
         }
     }
 
@@ -260,7 +260,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateMeetingClientCrm, ex);
         }
     }
 
@@ -304,7 +304,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateMeetingClientCrm, ex);
         }
     }
 
@@ -372,7 +372,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateFactibility, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateAddress, ex);
         }
     }
 
@@ -407,7 +407,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateAddress, ex);
         }
     }
     
@@ -443,7 +443,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateContactCrm, ex);
         }
     }
 
@@ -479,7 +479,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateContactCrm, ex);
         }
     }
 
@@ -517,7 +517,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreateCorreoContactCrm, ex);
         }
     }
 
@@ -554,7 +554,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.CreatePhoneContactCrm, ex);
         }
     }
 
@@ -581,7 +581,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeleteCorreoClientCrm, ex);
         }
     }
 
@@ -608,7 +608,7 @@ public  class ClientCrmRepository:IClientCrmRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.ProspectoTempMasivo, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.DeletePhoneClientCrm, ex);
         }
     }
 

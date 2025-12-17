@@ -18,48 +18,8 @@ public static class OperationMessages
 
     public static class RepositoryErrors
     {
-        // Tel�fonos
-        public static readonly string GetPhones = "Error al obtener los tel�fonos del contacto";
-        public static readonly string CreatePhone = "Error al crear el tel�fono";
-        public static readonly string DeletePhone = "Error al eliminar el tel�fono";
-
-        // Direcciones
-        public static readonly string GetAddresses = "Error al obtener las direcciones";
         public static readonly string CreateAddress = "Error al crear la direcci�n";
-        public static readonly string UpdateAddress = "Error al actualizar la direcci�n";
-        public static readonly string DeleteAddress = "Error al eliminar la direcci�n";
-
-        // Correos
-        public static readonly string GetEmails = "Error al obtener los correos";
-        public static readonly string CreateEmail = "Error al crear el correo";
-        public static readonly string DeleteEmail = "Error al eliminar el correo";
-
-        // Contactos
-        public static readonly string GetContacts = "Error al obtener los contactos";
-        public static readonly string GetContact = "Error al obtener el contacto";
-        public static readonly string CreateContact = "Error al crear el contacto";
-        public static readonly string UpdateContact = "Error al actualizar el contacto";
-        public static readonly string DeleteContact = "Error al eliminar el contacto";
-        public static readonly string UpdateContactAuthorized = "Error al actualizar la autorizaci�n del contacto";
-
-        // Clientes
-        public static readonly string GetClients = "Error al obtener los clientes";
-        public static readonly string GetClient = "Error al obtener el cliente";
-        public static readonly string CreateClient = "Error al crear el cliente";
-        public static readonly string UpdateClient = "Error al actualizar el cliente";
-        public static readonly string ValidateClient = "Error al validar el cliente";
-        public static readonly string UpdatePotentialClient = "Error al actualizar el cliente potencial";
-
-        // Factibilidades
-        public static readonly string GetFeasibilites = "Error al obtener las factibilidades";
-        public static readonly string CreateFactibility = "Error al crear la factibilidad";
-        public static readonly string UpdateFactibility = "Error al actualizar la factibilidad";
-
-        public static readonly string ProspectoTempMasivo = "Error al procesar el prospecto masivo temporal";
-        public static readonly string ProspectoTempMasivoMigrar = "Error al migrar el/los prospecto masivo temporal a cliente";
-        public static readonly string ProspectoTempMasivoConsultar = "Error al consultar el prospecto masivo temporal";
-        public static readonly string ProspectoTempMasivoDelete = "Error al eliminar el prospecto masivo temporal";
-
+        public static readonly string UpdateAddress = "Error al actualizar la direccion";
         public static readonly string UpdateEstadoReunionPorCliente = "Error al actualizar la reunion del cliente";
         public static readonly string GuardarClientePorUsuario = "Error al asignar Vendedor/Postventa al cliente";
         public static readonly string GuardarClienteUsuario = "Error al asignar Vendedor/Postventa al cliente";
@@ -70,7 +30,19 @@ public static class OperationMessages
         public static readonly string DeleteTelefonoContacto = "Error al eliminar el telefono del contacto";
         public static readonly string DeleteDireccionCliente = "Error al eliminar la direccion del cliente";
         public static readonly string GetCorreoPorIdContacto = "Error al obtener el correo del contacto";
-
+        public static readonly string CreateClientCrm = "Error al crear el cliente";
+        public static readonly string UpdateClientCrm = "Error al actualizar el cliente";
+        public static readonly string CreateCorreoClientCrm = "Error al crear el cliente correo";
+        public static readonly string CreatePhoneClientCrm = "Error al crear el cliente telefono";
+        public static readonly string CreateMeetingClientCrm = "Error al crear el cliente reunion";
+        public static readonly string UpdateMeetingClientCrm = "Error al actualizar el cliente reunion";
+        public static readonly string CreateContactCrm = "Error al crear el contacto";
+        public static readonly string CreateCorreoContactCrm = "Error al crear el correo contacto";
+        public static readonly string CreatePhoneContactCrm = "Error al crear el telefono contacto";
+        public static readonly string CreateCallContactCrm = "Error al crear la llamada contacto";
+        public static readonly string UpdateCallContactCrm = "Error al update la llamada contacto";
+        public static readonly string DeleteCorreoClientCrm = "Error al eliminar el correo cliente";
+        public static readonly string DeletePhoneClientCrm = "Error al eliminar el telefono cliente";
     }
 
     public static OperationResult GetOperationResult(int code)
