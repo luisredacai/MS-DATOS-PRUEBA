@@ -18,8 +18,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPostgresWrapper, PostgresWrapper>();
         services.AddAutoMapper(typeof(MappingProfile));
 
-        services.AddScoped<IClientCrmService, ClientCrmService>();
-        services.AddScoped<IClientCrmRepository, ClientCrmRepository>();
+        services.AddScoped<IClientIntranetService, ClientIntranetService>();
+        services.AddScoped<IClientIntranetRepository, ClientIntranetRepository>();
 
         return services;
     }
