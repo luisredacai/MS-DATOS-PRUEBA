@@ -15,7 +15,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IDapperWrapper, DapperWrapper>();
         services.AddScoped<IMongoWrapper, MongoWrapper>();
-
+        services.AddScoped<IPostgresWrapper, PostgresWrapper>();
         services.AddAutoMapper(typeof(MappingProfile));
 
         services.AddScoped<IClientCrmService, ClientCrmService>();
