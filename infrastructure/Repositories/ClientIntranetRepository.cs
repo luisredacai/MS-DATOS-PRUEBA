@@ -57,7 +57,7 @@ public  class ClientIntranetRepository:IClientIntranetRepository
         }
         catch (Exception ex)
         {
-            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClientIntranet, ex);
+            throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateClientIntranet, ex);
         }
     }
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)

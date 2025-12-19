@@ -99,16 +99,19 @@ public static class DbParameters
 
     public static FunctionCallParameters FnFromModel(object model)
     {
-        ArgumentNullException.ThrowIfNull(model);
-
-        var dp = new DynamicParameters();
-        var propiedades = model.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
-        var names = new List<string>(propiedades.Length);
-
-        foreach (var prop in propiedades)
+        if (model == null)
         {
-            var valor = prop.GetValue(model);
-            var nombre = prop.Name;
+            throw new ArgumentNullException(nameof(model), "El modelo de parámetros no puede ser nulo.");
+        }
+
+        DynamicParameters dp = new DynamicParameters();
+        PropertyInfo[] propiedades = model.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
+        List<string> names = new List<string>(propiedades.Length);
+
+        foreach (PropertyInfo prop in propiedades)
+        {
+            object? valor = prop.GetValue(model);
+            string nombre = prop.Name;
 
             if (valor is DbParameterValue dbParam)
             {
@@ -118,9 +121,14 @@ public static class DbParameters
             {
                 dp.Add(nombre, valor);
             }
+
             names.Add(nombre);
         }
 
-        return new FunctionCallParameters { Parameters = dp, Names = names };
+        return new FunctionCallParameters
+        {
+            Parameters = dp,
+            Names = names
+        };
     }
 }
