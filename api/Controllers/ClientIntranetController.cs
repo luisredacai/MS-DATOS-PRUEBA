@@ -18,11 +18,11 @@ namespace api.Controllers
         }
         
         [AllowAnonymous]
-        [HttpPost("create-client-intranet")]
+        [HttpPost("update-client-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
-        public async Task<IActionResult> CreateClientIntranet([FromBody] ClientCrmCreate request)
+        public async Task<IActionResult> CreateClientIntranet([FromBody] ClientIntranetUpdate request)
         {
-            OperationResult result = await clientIntranetService.CreateClientIntranetAsync(request);
+            OperationResult result = await clientIntranetService.UpdateClientIntranetAsync(request);
             return StatusCode(StatusCodes.Status201Created, result);
         }
 

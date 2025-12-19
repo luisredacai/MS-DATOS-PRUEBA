@@ -47,8 +47,9 @@ public static class StoredProcedureNames
     public static class ClientIntranetStore
     {
         public static readonly string FnActualizarComercialPostventaCliente = "public.crm_actualizar_usuario_cliente";
+        public static readonly string FnActualizarMantenerCliente = "public.crm_mantener_cliente";
     }
-     
+
     public static class ClientStore
     {
         //SP para Cliente

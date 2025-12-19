@@ -46,6 +46,8 @@ public static class OperationMessages
 
 
         public static readonly string GuardarClientIntranet = "Error al actualizar el vendedor/postventa del cliente seleccionado";
+        public static readonly string UpdateClientIntranet = "Error al actualizar el cliente seleccionado";
+
     }
 
     public static OperationResult GetOperationResult(int code)

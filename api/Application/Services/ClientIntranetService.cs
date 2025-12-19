@@ -13,10 +13,10 @@ public class ClientIntranetService : IClientIntranetService
         this.mapper = mapper;
     }
 
-    public async Task<OperationResult> CreateClientIntranetAsync(ClientCrmCreate request)
+    public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
-        ClientCrmCreate clientcrm = mapper.Map<ClientCrmCreate>(request);
-        OperationResult result = await clientintranetRepository.CreateClientIntranetAsync(clientcrm);
+        ClientIntranetUpdate clientcrm = mapper.Map<ClientIntranetUpdate>(request);
+        OperationResult result = await clientintranetRepository.UpdateClientIntranetAsync(clientcrm);
         return result;
     }
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)

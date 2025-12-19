@@ -1,6 +1,7 @@
-﻿using System.Data;
-using Dapper;
+﻿using Dapper;
 using infrastructure.Utils;
+using System.Data;
+using System.Reflection;
 
 namespace infrastructure.Persistence.Helpers;
 
@@ -20,7 +21,22 @@ public sealed class FunctionCallParameters
     public required IReadOnlyList<string> Names { get; init; }
 }
 
+public static class DbTypeMapper
+{
+    public static object? PrepareValue(object? value)
+    {
+        return value switch
+        {
+            DateTime dt => new DbParameterValue(dt, DbType.Date),
+            DateOnly d => new DbParameterValue(d.ToDateTime(TimeOnly.MinValue), DbType.Date),
+            string s => s.Trim(),
+
+            _ => value
+        };
+    }
+}
 #endregion
+public record DbParameterValue(object Value, DbType Type);
 
 public static class DbParameters
 {
@@ -79,5 +95,32 @@ public static class DbParameters
         dp.Add("indice", indice, DbType.Int32);
 
         return dp;
+    }
+
+    public static FunctionCallParameters FnFromModel(object model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        var dp = new DynamicParameters();
+        var propiedades = model.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
+        var names = new List<string>(propiedades.Length);
+
+        foreach (var prop in propiedades)
+        {
+            var valor = prop.GetValue(model);
+            var nombre = prop.Name;
+
+            if (valor is DbParameterValue dbParam)
+            {
+                dp.Add(nombre, dbParam.Value, dbParam.Type);
+            }
+            else
+            {
+                dp.Add(nombre, valor);
+            }
+            names.Add(nombre);
+        }
+
+        return new FunctionCallParameters { Parameters = dp, Names = names };
     }
 }

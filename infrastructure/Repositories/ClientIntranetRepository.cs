@@ -6,6 +6,7 @@ using infrastructure.Exceptions;
 using infrastructure.Persistence;
 using infrastructure.Persistence.Helpers;
 using infrastructure.Utils;
+using Microsoft.VisualBasic;
 using System.Data;
 using static infrastructure.Utils.StoredProcedureNames;
 
@@ -21,9 +22,43 @@ public  class ClientIntranetRepository:IClientIntranetRepository
         this.dapperWrapper = postgresWrapper;
     }
 
-    public Task<OperationResult> CreateClientIntranetAsync(ClientCrmCreate request)
+    public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(request);
+
+        try
+        {
+            object parameters = new
+            {
+                _cod_cli = request.CodigoCliente,
+                _id_client_cp = request.IdClientCp,
+                _raz_soc = request.RazonSocial,
+                _nom_com = request.NombreComercial,
+                _descripcion = request.Observacion,
+                _sector = request.CodigoSector,
+                _territorio = request.CodigoTerritorio,
+                _tipo_cliente = request.TipoCliente,
+                _rubro = request.Rubro,
+                _nro_doc = request.NumeroDocumento,
+                _user = request.Usuario,
+                _usu_intra = request.UsuarioIntranet,
+                _web = request.SitioWeb,
+                _aniversario = DbTypeMapper.PrepareValue(DateOnly.ParseExact(request.FechaAniversario, "yyyyMMdd", null)),
+                _iddepartamento = request.IdDepartamento
+            };
+
+            FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
+            await dapperWrapper.QueryFunctionAsync<int>(
+                ClientIntranetStore.FnActualizarMantenerCliente,
+                parameterss
+            );
+
+            return new OperationResult { CodResultado = 0, DesResultado = ConstantHelpers.Success };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClientIntranet, ex);
+        }
     }
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
     {
