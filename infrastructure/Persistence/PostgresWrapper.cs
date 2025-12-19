@@ -1,57 +1,55 @@
-﻿using System.Data;
-using Dapper;
-using Microsoft.Extensions.Configuration;
-using Npgsql;
+﻿using Dapper;
+using infrastructure.Persistence.Factory;
+using infrastructure.Persistence.Helpers;
+using System.Data;
 
 namespace infrastructure.Persistence;
 
-public class PostgresWrapper : IPostgresWrapper
+public sealed class PostgresWrapper : IPostgresWrapper
 {
-    private readonly IConfiguration _configuration;
-    private readonly string _connectionStringKey;
+    private readonly IPostgresConnectionFactory connectionFactory;
 
-    public PostgresWrapper(
-        IConfiguration configuration,
-        string connectionStringKey = "ConnectionStrings:PostgresConnection")
+    public PostgresWrapper(IPostgresConnectionFactory connectionFactory)
+        => this.connectionFactory = connectionFactory;
+
+    public Task<IReadOnlyList<T>> QueryFunctionAsync<T>(
+        string functionProcedure,
+        object? parameters = null,
+        IDbTransaction? transaction = null,
+        CancellationToken cancellationToken = default)
+        => QueryAsync<T>(
+            PostgresCommandSpec.Function(functionProcedure, parameters),
+            transaction,
+            cancellationToken);
+
+    public Task<IReadOnlyList<T>> QueryProcedureAsync<T>(
+        string procedureProcedure,
+        object? parameters = null,
+        IDbTransaction? transaction = null,
+        CancellationToken cancellationToken = default)
+        => QueryAsync<T>(
+            PostgresCommandSpec.StoredProcedure(procedureProcedure, parameters),
+            transaction,
+            cancellationToken);
+
+    private async Task<IReadOnlyList<T>> QueryAsync<T>(
+           PostgresCommandSpec command,
+           IDbTransaction? transaction,
+           CancellationToken cancellationToken)
     {
-        _configuration = configuration;
-        _connectionStringKey = connectionStringKey;
-    }
+        CommandDefinition definition = PostgresHelper.BuildCommandDefinition(command, transaction, cancellationToken);
 
-    public async Task<IEnumerable<T>> QueryAsync<T>(string storedProcedure, object? parameters = null)
-    {
-        using NpgsqlConnection connection = await GetPostgresConnectionAsync();
-        var result = await connection.QueryAsync<T>(
-            storedProcedure,
-            parameters,
-            commandType: CommandType.StoredProcedure);
-        return result;
-    }
-
-
-    public async Task<IDbConnection> GetConnectionAsync()
-    {
-        return await GetPostgresConnectionAsync();
-    }
-
-    private async Task<NpgsqlConnection> GetPostgresConnectionAsync()
-    {
-        string connectionString = GetConnectionString();
-        NpgsqlConnection connection = new(connectionString);
-        await connection.OpenAsync();
-        return connection;
-    }
-
-    private string GetConnectionString()
-    {
-        string connectionString = _configuration[_connectionStringKey] ?? string.Empty;
-
-        if (string.IsNullOrEmpty(connectionString))
+        if (transaction?.Connection is IDbConnection txConn)
         {
-            throw new InvalidOperationException(
-                $"Connection string '{_connectionStringKey}' not found or is empty");
+            var txRows = await txConn.QueryAsync<T>(definition);
+            return txRows.AsList();
         }
 
-        return connectionString;
+        using IDbConnection connection =
+            await connectionFactory.CreateOpenConnectionAsync(cancellationToken);
+
+        var rows = await connection.QueryAsync<T>(definition);
+        return rows.AsList();
     }
+
 }

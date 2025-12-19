@@ -41,7 +41,14 @@ public static class StoredProcedureNames
         public static readonly string SpDeleteTelefonoContactoCrm = "CRM.v_SPU_CLIENTE_CONTACTO_TELEFONO_ELIMINAR";
         public static readonly string SpDeleteDireccionClienteCrm = "CRM.v_ELIMINA_DIRECCION";
         public static readonly string SpGetCorreoPorIdContactoCrm = "CRM.v_SPL_LISTAR_CORREO";
+
+
     }
+    public static class ClientIntranetStore
+    {
+        public static readonly string FnActualizarComercialPostventaCliente = "public.crm_actualizar_usuario_cliente";
+    }
+     
     public static class ClientStore
     {
         //SP para Cliente

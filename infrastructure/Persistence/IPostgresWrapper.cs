@@ -4,6 +4,15 @@ namespace infrastructure.Persistence;
 
 public interface IPostgresWrapper
 {
-    Task<IEnumerable<T>> QueryAsync<T>(string storedProcedure, object? parameters = null);
-    Task<IDbConnection> GetConnectionAsync();
+    Task<IReadOnlyList<T>> QueryFunctionAsync<T>(
+        string functionProcedure, 
+        object? parameters = null,
+        IDbTransaction? transaction = null,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<T>> QueryProcedureAsync<T>(
+        string procedureProcedure,
+        object? parameters = null,
+        IDbTransaction? transaction = null,
+        CancellationToken cancellationToken = default); 
 }

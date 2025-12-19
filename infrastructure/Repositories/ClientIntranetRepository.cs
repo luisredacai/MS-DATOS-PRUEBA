@@ -1,8 +1,10 @@
-﻿using domain.Common;
+﻿using Dapper;
+using domain.Common;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
 using infrastructure.Exceptions;
 using infrastructure.Persistence;
+using infrastructure.Persistence.Helpers;
 using infrastructure.Utils;
 using System.Data;
 using static infrastructure.Utils.StoredProcedureNames;
@@ -16,49 +18,37 @@ public  class ClientIntranetRepository:IClientIntranetRepository
         ArgumentNullException.ThrowIfNull(postgresWrapper);
         ArgumentNullException.ThrowIfNull(mongoWrapper);
 
-        this.dapperWrapper = dapperWrapper;
+        this.dapperWrapper = postgresWrapper;
     }
 
     public Task<OperationResult> CreateClientIntranetAsync(ClientCrmCreate request)
     {
         throw new NotImplementedException();
     }
-    //public async Task<OperationResult> CreateClientCrmAsync(ClientCrmCreate request)
-    //{
-    //    //ArgumentNullException.ThrowIfNull(request);
-    //    //ClientCrmSpParameters parameters = ClientCrmSpParameters.FromRequest(request);
+    public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
 
-    //    //string outputCliiCodCliente = ClientCrmSpParameters.CLII_COD_CLIENTE;
+        try
+        {
+            var parameters = DbParameters.Fn(
+                new FnArg("_cliente_id", request.ClienteId),
+                new FnArg("_comercial_str", request.Comercial),
+                new FnArg("_postventa_str", request.Postventa),
+                new FnArg("_bool_comercial_", request.Bcomercial),
+                new FnArg("_bool_postventa_", request.Bpostventa)
+            );
 
-    //    //try
-    //    //{
-    //    //    int newClientId = await dapperWrapper.QueryAsync<ClientCrmSpParameters, int>(
-    //    //        ClientCrmStore.SpCreaClienteCrm,
-    //    //        parameters,
-    //    //        p => p.Add(outputCliiCodCliente, dbType: DbType.Int32, direction: ParameterDirection.Output),
-    //    //        outputCliiCodCliente
-    //    //    );
+            await dapperWrapper.QueryFunctionAsync<OperationResult>(
+               ClientIntranetStore.FnActualizarComercialPostventaCliente,
+               parameters
+           );
 
-    //    //    if (newClientId > 0)
-    //    //    {
-    //    //        return new OperationResult
-    //    //        {
-    //    //            CodResultado = newClientId,
-    //    //            DesResultado = $"Cliente creado exitosamente. ID: {newClientId}"
-    //    //        };
-    //    //    }
-
-    //    //    return new OperationResult
-    //    //    {
-    //    //        CodResultado = 0,
-    //    //        DesResultado = "Fallo: No se generó un ID de cliente."
-    //    //    };
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        throw new RepositoryException(OperationMessages.RepositoryErrors.CreateClientCrm, ex);
-    //    }
-    //}
-
-
+            return new OperationResult { CodResultado = 0, DesResultado = ConstantHelpers.Success };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClientIntranet, ex);
+        }
+    }
 }

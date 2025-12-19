@@ -19,6 +19,12 @@ public class ClientIntranetService : IClientIntranetService
         OperationResult result = await clientintranetRepository.CreateClientIntranetAsync(clientcrm);
         return result;
     }
+    public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
+    {
+        ClientIntranetGuardar clientIntranet = mapper.Map<ClientIntranetGuardar>(request);
+        OperationResult result = await clientintranetRepository.GuardarClientIntranetAsync(clientIntranet);
+        return result;
+    }
 
  
 }

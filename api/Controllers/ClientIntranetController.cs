@@ -10,18 +10,28 @@ namespace api.Controllers
     [Tags("1. ClientsIntranet")]
     public class ClientIntranetController : Controller
     {
-        private readonly IClientIntranetService clientcrmService;
+        private readonly IClientIntranetService clientIntranetService;
 
         public ClientIntranetController(IClientIntranetService clientcrmService)
         {
-            this.clientcrmService = clientcrmService;
+            this.clientIntranetService = clientcrmService;
         }
+        
         [AllowAnonymous]
         [HttpPost("create-client-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
         public async Task<IActionResult> CreateClientIntranet([FromBody] ClientCrmCreate request)
         {
-            OperationResult result = await clientcrmService.CreateClientIntranetAsync(request);
+            OperationResult result = await clientIntranetService.CreateClientIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("guardar-client-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult>ClientIntranetGuardar([FromBody] ClientIntranetGuardar request)
+        {
+            OperationResult result = await clientIntranetService.GuardarClientIntranetAsync(request);
             return StatusCode(StatusCodes.Status201Created, result);
         }
     }

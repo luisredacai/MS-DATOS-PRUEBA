@@ -43,6 +43,9 @@ public static class OperationMessages
         public static readonly string UpdateCallContactCrm = "Error al update la llamada contacto";
         public static readonly string DeleteCorreoClientCrm = "Error al eliminar el correo cliente";
         public static readonly string DeletePhoneClientCrm = "Error al eliminar el telefono cliente";
+
+
+        public static readonly string GuardarClientIntranet = "Error al actualizar el vendedor/postventa del cliente seleccionado";
     }
 
     public static OperationResult GetOperationResult(int code)
