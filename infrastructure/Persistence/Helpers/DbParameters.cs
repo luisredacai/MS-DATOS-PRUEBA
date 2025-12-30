@@ -7,14 +7,8 @@ namespace infrastructure.Persistence.Helpers;
 
 #region Soporte para funciones PostgreSQL
 
-/// <summary>
-/// Representa un argumento de función PostgreSQL (nombre exacto + valor)
-/// </summary>
 public readonly record struct FnArg(string Name, object? Value);
 
-/// <summary>
-/// Wrapper para llamadas a funciones con argumentos nombrados
-/// </summary>
 public sealed class FunctionCallParameters
 {
     public required DynamicParameters Parameters { get; init; }
@@ -44,17 +38,9 @@ public static class DbParameters
     public static object Empty()
         => new DynamicParameters();
 
-    /// <summary>
-    /// Devuelve el objeto tal cual (útil cuando el wrapper no requiere metadata)
-    /// </summary>
     public static object FromObject(object parameters)
         => parameters;
 
-
-    /// <summary>
-    /// Crea parámetros nombrados para funciones PostgreSQL.
-    /// El nombre debe coincidir EXACTAMENTE con la firma de la función.
-    /// </summary>
     public static FunctionCallParameters Fn(params FnArg[] args)
     {
         var dp = new DynamicParameters();

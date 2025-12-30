@@ -26,5 +26,17 @@ public class ClientIntranetService : IClientIntranetService
         return result;
     }
 
- 
+    public async Task<OperationResult> KeepAddressIntranetAsync(KeepAddressUpdate request)
+    {
+        KeepAddressUpdate clientcrm = mapper.Map<KeepAddressUpdate>(request);
+        OperationResult result = await clientintranetRepository.KeepAddressIntranetAsync(clientcrm);
+        return result;
+    }
+
+    public async Task<OperationResult> KeepContactIntranetAsync(KeepContactCreate request)
+    {
+        KeepContactCreate clientcrm = mapper.Map<KeepContactCreate>(request);
+        OperationResult result = await clientintranetRepository.KeepContactIntranetAsync(clientcrm);
+        return result;
+    }
 }

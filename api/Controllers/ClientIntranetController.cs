@@ -20,9 +20,27 @@ namespace api.Controllers
         [AllowAnonymous]
         [HttpPost("update-client-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
-        public async Task<IActionResult> CreateClientIntranet([FromBody] ClientIntranetUpdate request)
+        public async Task<IActionResult> UpdateClientIntranet([FromBody] ClientIntranetUpdate request)
         {
             OperationResult result = await clientIntranetService.UpdateClientIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("keep-address-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult> KeepAddressIntranet([FromBody] KeepAddressUpdate request)
+        {
+            OperationResult result = await clientIntranetService.KeepAddressIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
+
+        [AllowAnonymous]
+        [HttpPost("keep-contact-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult> KeepContactIntranet([FromBody] KeepContactCreate request)
+        {
+            OperationResult result = await clientIntranetService.KeepContactIntranetAsync(request);
             return StatusCode(StatusCodes.Status201Created, result);
         }
 

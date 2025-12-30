@@ -60,6 +60,103 @@ public  class ClientIntranetRepository:IClientIntranetRepository
             throw new RepositoryException(OperationMessages.RepositoryErrors.UpdateClientIntranet, ex);
         }
     }
+
+
+    public async Task<OperationResult> KeepAddressIntranetAsync(KeepAddressUpdate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        try
+        {
+            object parameters = new
+            {
+                _cod_dir = request.CodDireccion,
+                _cod_dir_crm = request.CodDireccionCrm,
+                _cod_cli = request.CodCliente,
+                _direccion = request.Direccion,
+                _referencia = request.Referencia,
+                _ubigeo = request.Ubigeo,
+                _latitud = request.Latitud,
+                _longitud = request.Longitud,
+                _tipo_via = request.TipoVia,
+                _nombre_via = request.NombreVia,
+                _tipo_nro = request.TipoNumero,
+                _desc_nro = request.DescripcionNumero,
+                _fiscal = request.Fiscal
+            };
+
+            FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
+
+            await dapperWrapper.QueryFunctionAsync<int>(
+                ClientIntranetStore.FnActualizarMantenerDireccion,
+                parameterss
+            );
+
+            return new OperationResult
+            {
+                CodResultado = 0,
+                DesResultado = ConstantHelpers.Success
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(
+                OperationMessages.RepositoryErrors.UpdateClientIntranet,
+                ex
+            );
+        }
+    }
+
+    public async Task<OperationResult> KeepContactIntranetAsync(KeepContactCreate request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        try
+        {
+            object parameters = new
+            {
+                _cli_codigo = request.CliCodigo,
+                _cont_codigo = request.ContCodigo,
+                _cod_intra_cont = request.CodIntraContacto,
+                _cont_nombre = request.Nombre,
+                _cont_apellidos = request.Apellidos,
+                _cont_telefono1 = request.Telefono1,
+                _cont_telefono2 = request.Telefono2,
+                _cont_celular = request.Celular,
+                _cont_email = request.Email,
+                _cont_observacion = request.Observacion,
+                _cont_tipo = request.Tipo,
+                _cont_inactivo = request.Inactivo,
+                _cont_cargo = request.Cargo,
+                _cont_trato = request.Trato,
+                _cont_envio_email = request.EnvioEmail,
+                _cont_usrreg = request.UsuarioRegistro,
+                _estcontacto = request.EstadoContacto
+            };
+
+            FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
+
+            await dapperWrapper.QueryFunctionAsync<int>(
+                ClientIntranetStore.FnActualizarMantenerContacto,
+                parameterss
+            );
+
+            return new OperationResult
+            {
+                CodResultado = 0,
+                DesResultado = ConstantHelpers.Success
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(
+                OperationMessages.RepositoryErrors.UpdateClientIntranet,
+                ex
+            );
+        }
+    }
+
+
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
     {
         ArgumentNullException.ThrowIfNull(request);
