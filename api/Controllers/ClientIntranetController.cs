@@ -44,14 +44,14 @@ namespace api.Controllers
             return StatusCode(StatusCodes.Status201Created, result);
         }
 
-        //[AllowAnonymous]
-        //[HttpPost("keep-contact-intranet")]
-        //[ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
-        //public async Task<IActionResult> KeepContactIntranet([FromBody] KeepContactCreate request)
-        //{
-        //    OperationResult result = await clientIntranetService.KeepContactIntranetAsync(request);
-        //    return StatusCode(StatusCodes.Status201Created, result);
-        //}
+        [AllowAnonymous]
+        [HttpPost("insert-product-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult> InsertProductIntranet([FromBody] ProductInsert request)
+        {
+            OperationResult result = await clientIntranetService.InsertProductIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
 
         [AllowAnonymous]
         [HttpPost("guardar-client-intranet")]

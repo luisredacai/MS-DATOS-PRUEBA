@@ -15,8 +15,8 @@ public class ClientIntranetService : IClientIntranetService
 
     public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
-        ClientIntranetUpdate clientcrm = mapper.Map<ClientIntranetUpdate>(request);
-        OperationResult result = await clientintranetRepository.UpdateClientIntranetAsync(clientcrm);
+        ClientIntranetUpdate clientIntranet = mapper.Map<ClientIntranetUpdate>(request);
+        OperationResult result = await clientintranetRepository.UpdateClientIntranetAsync(clientIntranet);
         return result;
     }
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
@@ -28,15 +28,22 @@ public class ClientIntranetService : IClientIntranetService
 
     public async Task<OperationResult> KeepAddressIntranetAsync(KeepAddressUpdate request)
     {
-        KeepAddressUpdate clientcrm = mapper.Map<KeepAddressUpdate>(request);
-        OperationResult result = await clientintranetRepository.KeepAddressIntranetAsync(clientcrm);
+        KeepAddressUpdate clientIntranet = mapper.Map<KeepAddressUpdate>(request);
+        OperationResult result = await clientintranetRepository.KeepAddressIntranetAsync(clientIntranet);
         return result;
     }
 
     public async Task<OperationResult> KeepContactIntranetAsync(KeepContactCreate request)
     {
-        KeepContactCreate clientcrm = mapper.Map<KeepContactCreate>(request);
-        OperationResult result = await clientintranetRepository.KeepContactIntranetAsync(clientcrm);
+        KeepContactCreate clientIntranet = mapper.Map<KeepContactCreate>(request);
+        OperationResult result = await clientintranetRepository.KeepContactIntranetAsync(clientIntranet);
+        return result;
+    }
+
+    public async Task<OperationResult> InsertProductIntranetAsync(ProductInsert request)
+    {
+        ProductInsert clientIntranet = mapper.Map<ProductInsert>(request);
+        OperationResult result = await clientintranetRepository.InsertProductIntranetAsync(clientIntranet);
         return result;
     }
 }

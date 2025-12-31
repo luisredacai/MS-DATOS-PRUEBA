@@ -157,7 +157,7 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
     public async Task<OperationResult>GuardarClientIntranetAsync(ClientIntranetGuardar request)
     {
-        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(request); 
 
         try
         {
@@ -174,6 +174,37 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
             await dapperWrapper.QueryFunctionAsync<int>(
                ClientIntranetStore.FnActualizarComercialPostventaCliente,
+               parameterss
+           );
+
+            return new OperationResult
+            {
+                CodResultado = 0,
+                DesResultado = ConstantHelpers.Success
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException(OperationMessages.RepositoryErrors.GuardarClientIntranet, ex);
+        }
+    }
+
+    public async Task<OperationResult> InsertProductIntranetAsync(ProductInsert request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        try
+        {
+            object parameters = new
+            {
+                _tab_descripcion = request.Descripcion,
+                _tab_descripcion_breve = request.DescripcionBreve
+            };
+
+            FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
+
+            await dapperWrapper.QueryFunctionAsync<int>(
+               ClientIntranetStore.FnInsertarProductoCrm,
                parameterss
            );
 

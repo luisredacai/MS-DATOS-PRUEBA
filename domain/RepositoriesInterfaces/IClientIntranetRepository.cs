@@ -7,5 +7,6 @@ public interface IClientIntranetRepository
     Task<OperationResult> GuardarClientIntranetAsync(ClientIntranetGuardar request);
     Task<OperationResult> KeepAddressIntranetAsync(KeepAddressUpdate request);
     Task<OperationResult> KeepContactIntranetAsync(KeepContactCreate request);
+    Task<OperationResult> InsertProductIntranetAsync(ProductInsert request);
 }
 
