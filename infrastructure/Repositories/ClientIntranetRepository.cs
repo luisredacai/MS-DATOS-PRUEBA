@@ -1,4 +1,4 @@
-﻿using Dapper;
+﻿
 using domain.Common;
 using domain.Entities;
 using domain.RepositoriesInterfaces;
@@ -6,8 +6,6 @@ using infrastructure.Exceptions;
 using infrastructure.Persistence;
 using infrastructure.Persistence.Helpers;
 using infrastructure.Utils;
-using Microsoft.VisualBasic;
-using System.Data;
 using static infrastructure.Utils.StoredProcedureNames;
 
 namespace infrastructure.Repositories;
@@ -163,20 +161,27 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
         try
         {
-            var parameters = DbParameters.Fn(
-                new FnArg("_cliente_id", request.ClienteId),
-                new FnArg("_comercial_str", request.Comercial),
-                new FnArg("_postventa_str", request.Postventa),
-                new FnArg("_bool_comercial_", request.Bcomercial),
-                new FnArg("_bool_postventa_", request.Bpostventa)
-            );
+            object parameters = new
+            {
+                _cliente_id = request.ClienteId,
+                _comercial_str = request.Comercial,
+                _postventa_str = request.Postventa,
+                _bool_comercial_ = request.Bcomercial,
+                _bool_postventa_ = request.Bpostventa
+            };
 
-            await dapperWrapper.QueryFunctionAsync<OperationResult>(
+            FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
+
+            await dapperWrapper.QueryFunctionAsync<int>(
                ClientIntranetStore.FnActualizarComercialPostventaCliente,
-               parameters
+               parameterss
            );
 
-            return new OperationResult { CodResultado = 0, DesResultado = ConstantHelpers.Success };
+            return new OperationResult
+            {
+                CodResultado = 0,
+                DesResultado = ConstantHelpers.Success
+            };
         }
         catch (Exception ex)
         {
