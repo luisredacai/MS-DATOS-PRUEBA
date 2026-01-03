@@ -134,14 +134,16 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
             FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
 
-            await dapperWrapper.QueryFunctionAsync<int>(
+            IReadOnlyList<int> resultadoLista = await dapperWrapper.QueryFunctionAsync<int>(
                 ClientIntranetStore.FnActualizarMantenerContacto,
                 parameterss
             );
 
+            int resultado = resultadoLista.FirstOrDefault();
+
             return new OperationResult
             {
-                CodResultado = 0,
+                CodResultado = resultado,
                 DesResultado = ConstantHelpers.Success
             };
         }
@@ -203,14 +205,16 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
             FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
 
-            await dapperWrapper.QueryFunctionAsync<int>(
+            IReadOnlyList<int> resultadoLista = await dapperWrapper.QueryFunctionAsync<int>(
                ClientIntranetStore.FnInsertarProductoCrm,
                parameterss
            );
 
+            int resultado = resultadoLista.FirstOrDefault();
+
             return new OperationResult
             {
-                CodResultado = 0,
+                CodResultado = resultado,
                 DesResultado = ConstantHelpers.Success
             };
         }
