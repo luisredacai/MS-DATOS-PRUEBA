@@ -46,12 +46,14 @@ public  class ClientIntranetRepository:IClientIntranetRepository
             };
 
             FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
-            await dapperWrapper.QueryFunctionAsync<int>(
+            IReadOnlyList<int> resultadoLista = await dapperWrapper.QueryFunctionAsync<int>(
                 ClientIntranetStore.FnActualizarMantenerCliente,
                 parameterss
             );
 
-            return new OperationResult { CodResultado = 0, DesResultado = ConstantHelpers.Success };
+            int resultado = resultadoLista.FirstOrDefault();
+
+            return new OperationResult { CodResultado = resultado, DesResultado = ConstantHelpers.Success };
         }
         catch (Exception ex)
         {
@@ -85,14 +87,16 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
             FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
 
-            await dapperWrapper.QueryFunctionAsync<int>(
+            IReadOnlyList<int> resultadoLista = await dapperWrapper.QueryFunctionAsync<int>(
                 ClientIntranetStore.FnActualizarMantenerDireccion,
                 parameterss
             );
 
+            int resultado = resultadoLista.FirstOrDefault();
+
             return new OperationResult
             {
-                CodResultado = 0,
+                CodResultado = resultado,
                 DesResultado = ConstantHelpers.Success
             };
         }
@@ -174,7 +178,7 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
             FunctionCallParameters parameterss = DbParameters.FnFromModel(parameters);
 
-            await dapperWrapper.QueryFunctionAsync<int>(
+            await dapperWrapper.QueryFunctionAsync<object>(
                ClientIntranetStore.FnActualizarComercialPostventaCliente,
                parameterss
            );
