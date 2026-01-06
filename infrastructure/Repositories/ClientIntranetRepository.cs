@@ -12,14 +12,38 @@ namespace infrastructure.Repositories;
 public  class ClientIntranetRepository:IClientIntranetRepository
 {
     private readonly IPostgresWrapper dapperWrapper;
-    public ClientIntranetRepository(IPostgresWrapper postgresWrapper, IMongoWrapper mongoWrapper)
+    private readonly IDapperWrapper dapperWrappersqlserver;
+    public ClientIntranetRepository(IPostgresWrapper postgresWrapper, IMongoWrapper mongoWrapper, IDapperWrapper dapperWrappersqlserver)
     {
         ArgumentNullException.ThrowIfNull(postgresWrapper);
         ArgumentNullException.ThrowIfNull(mongoWrapper);
-
+        ArgumentNullException.ThrowIfNull(dapperWrappersqlserver);
         this.dapperWrapper = postgresWrapper;
+        this.dapperWrappersqlserver = dapperWrappersqlserver;
     }
 
+    public async Task<ClientCrmGetRespuesta> GetClientIntranetAsync(ClientConsult request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            CLII_COD_CLIENTE = request.CodCliente
+        };
+
+        IEnumerable<ClientCrmGetRespuesta> result = await dapperWrappersqlserver.QueryAsync<ClientCrmGetRespuesta>(
+            ClientIntranetStore.FnGetCliente,
+            parameters
+        );
+
+        ClientCrmGetRespuesta? entity = result.FirstOrDefault();
+        if (entity is null)
+        {
+            throw new InvalidOperationException(OperationMessages.RepositoryErrors.GetCorreoContacto);
+        }
+
+        return entity;
+    }
     public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
         ArgumentNullException.ThrowIfNull(request);

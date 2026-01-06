@@ -18,11 +18,20 @@ namespace api.Controllers
         }
         
         [AllowAnonymous]
-        [HttpPut("update-client-intranet")]
+        [HttpPut("guardar-client-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
         public async Task<IActionResult> UpdateClientIntranet([FromBody] ClientIntranetUpdate request)
         {
             OperationResult result = await clientIntranetService.UpdateClientIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
+
+        [AllowAnonymous]
+        [HttpGet("Get-client-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult> GetClientIntranet([FromQuery] ClientConsult request)
+        {
+            ClientCrmGetRespuesta result = await clientIntranetService.GetClientIntranetAsync(request);
             return StatusCode(StatusCodes.Status201Created, result);
         }
 
@@ -54,7 +63,7 @@ namespace api.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("guardar-client-intranet")]
+        [HttpPost("update-clientcomercial-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
         public async Task<IActionResult>ClientIntranetGuardar([FromBody] ClientIntranetGuardar request)
         {
