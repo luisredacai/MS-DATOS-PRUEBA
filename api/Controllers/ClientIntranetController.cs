@@ -63,7 +63,7 @@ namespace api.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("update-clientcomercial-intranet")]
+        [HttpPut("update-clientcomercial-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
         public async Task<IActionResult>ClientIntranetGuardar([FromBody] ClientIntranetGuardar request)
         {
