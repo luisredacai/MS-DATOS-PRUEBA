@@ -18,7 +18,7 @@ namespace api.Controllers
         }
         
         [AllowAnonymous]
-        [HttpPost("update-client-intranet")]
+        [HttpPut("update-client-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
         public async Task<IActionResult> UpdateClientIntranet([FromBody] ClientIntranetUpdate request)
         {
