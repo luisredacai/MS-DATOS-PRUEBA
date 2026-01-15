@@ -19,6 +19,13 @@ public class ClientIntranetService : IClientIntranetService
         ClientCrmGetRespuesta result = await clientintranetRepository.GetClientIntranetAsync(clientIntranet);
         return result;
     }
+
+    public async Task<DireccionGetRespuesta> GetDireccionIntranetAsync(DireccionConsult request)
+    {    
+        DireccionConsult clientIntranet = mapper.Map<DireccionConsult>(request);
+        DireccionGetRespuesta result = await clientintranetRepository.GetDireccionIntranetAsync(clientIntranet);
+        return result;
+    }
     public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
         ClientIntranetUpdate clientIntranet = mapper.Map<ClientIntranetUpdate>(request);

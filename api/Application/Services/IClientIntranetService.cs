@@ -9,4 +9,5 @@ public interface IClientIntranetService
     Task<OperationResult> KeepContactIntranetAsync(KeepContactCreate request);
     Task<OperationResult> InsertProductIntranetAsync(ProductInsert request);
     Task<ClientCrmGetRespuesta> GetClientIntranetAsync(ClientConsult request);
+    Task<DireccionGetRespuesta> GetDireccionIntranetAsync(DireccionConsult request);
 }

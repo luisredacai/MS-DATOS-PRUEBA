@@ -35,6 +35,14 @@ namespace api.Controllers
             return StatusCode(StatusCodes.Status201Created, result);
         }
 
+        [HttpGet("Get-direccion-intranet")]
+        [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]
+        public async Task<IActionResult> GetDireccionIntranet([FromQuery] DireccionConsult request)
+        {
+            DireccionGetRespuesta result = await clientIntranetService.GetDireccionIntranetAsync(request);
+            return StatusCode(StatusCodes.Status201Created, result);
+        }
+
         [AllowAnonymous]
         [HttpPost("keep-address-intranet")]
         [ProducesResponseType(typeof(OperationResult), StatusCodes.Status201Created)]

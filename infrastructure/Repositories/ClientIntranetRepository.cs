@@ -44,6 +44,33 @@ public  class ClientIntranetRepository:IClientIntranetRepository
 
         return entity;
     }
+
+    public async Task<DireccionGetRespuesta> GetDireccionIntranetAsync(DireccionConsult request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        object parameters = new
+        {
+            RCDI_COD_DIRECCION = request.CodDireccion
+        };
+
+        IEnumerable<DireccionGetRespuesta> result = await dapperWrappersqlserver.QueryAsync<DireccionGetRespuesta>(
+            ClientIntranetStore.FnGetDireccion,
+            parameters
+        );
+
+        DireccionGetRespuesta? entity = result.FirstOrDefault();
+        if (entity is null)
+        {
+            throw new InvalidOperationException(OperationMessages.RepositoryErrors.GetCorreoContacto);
+        }
+
+        return entity;
+    }
+
+
+
+
     public async Task<OperationResult> UpdateClientIntranetAsync(ClientIntranetUpdate request)
     {
         ArgumentNullException.ThrowIfNull(request);

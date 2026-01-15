@@ -18,7 +18,7 @@ public class ClientCrmGetRespuesta
     public string CLIV_RAZON_SOCIAL { get; set; } = string.Empty;
     public string CLIV_NOMBRE_COMERCIAL { get; set; } = string.Empty;
 
-    public decimal? TIPV_EQUIV_PORCENTAJE { get; set; }
+    public string? TIPV_EQUIV_PORCENTAJE { get; set; }
 
     public string? USUV_COD_USUARIO { get; set; }
     public string? USUV_COD_USUARIO_INTRANET { get; set; }

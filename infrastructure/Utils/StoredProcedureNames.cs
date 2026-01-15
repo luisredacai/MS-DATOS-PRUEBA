@@ -22,6 +22,7 @@ public static class StoredProcedureNames
         public static readonly string FnActualizarMantenerContacto = "public.crm_mantener_contacto";
         public static readonly string FnInsertarProductoCrm = "public.sp_insertar_producto_crm";
         public static readonly string FnGetCliente = "CRM.v_SPL_INTRANET_CLIENTE";
+        public static readonly string FnGetDireccion = "CRM.v_SPL_DIRECCION_INTRANET";
     }
 
 }
